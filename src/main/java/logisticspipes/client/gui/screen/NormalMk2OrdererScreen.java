@@ -53,7 +53,7 @@ public class NormalMk2OrdererScreen extends NormalOrdererScreen<OrdererMk2Menu> 
         guiGraphics.fill(right - 37, bottom - 45, right - 21, bottom - 29, Color.getValue(Color.DARKER_GREY));
 
         if (!pipe.getDisk().isEmpty()) {
-            guiGraphics.item(pipe.getDisk(), right - 36, bottom - 44);
+            guiGraphics.item(pipe.getDisk(), right - 37, bottom - 45);
             macroButton.active = true;
         } else {
             macroButton.active = false;
@@ -65,7 +65,7 @@ public class NormalMk2OrdererScreen extends NormalOrdererScreen<OrdererMk2Menu> 
         double x = event.x();
         double y = event.y();
         int k = event.button();
-        if (x >= right - 39 && x < right - 19 && y >= bottom - 47 && y < bottom - 27) {
+        if (!hasSubGui() && x >= right - 39 && x < right - 19 && y >= bottom - 47 && y < bottom - 27) {
             ClientPacketDistributor.sendToServer(new DropDiskMessage(pipe.getPos()));
             return true;
         } else {

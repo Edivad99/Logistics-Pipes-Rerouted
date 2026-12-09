@@ -49,41 +49,12 @@ public class GuiDiskPopup extends SubGuiScreen {
 
             @Override
             public int getSize() {
-                diskProvider.getDisk().update(
-                    DataComponents.CUSTOM_DATA,
-                    CustomData.EMPTY,
-                    customData -> {
-                        CompoundTag tag = customData.copyTag();
-                        if (!tag.contains("macroList")) {
-                            ListTag list = new ListTag();
-                            tag.put("macroList", list);
-                        }
-                        return CustomData.of(tag);
-                    }
-                );
-
-                var tag = Objects.requireNonNull(diskProvider.getDisk().get(DataComponents.CUSTOM_DATA)).copyTag();
-                ListTag list = tag.getListOrEmpty("macroList");
-                return list.size();
+                return macroList().size();
             }
 
             @Override
             public String getTextAt(int index) {
-                diskProvider.getDisk().update(
-                    DataComponents.CUSTOM_DATA,
-                    CustomData.EMPTY,
-                    customData -> {
-                        CompoundTag tag = customData.copyTag();
-                        if (!tag.contains("macroList")) {
-                            ListTag list = new ListTag();
-                            tag.put("macroList", list);
-                        }
-                        return CustomData.of(tag);
-                    }
-                );
-
-                var tag = Objects.requireNonNull(diskProvider.getDisk().get(DataComponents.CUSTOM_DATA)).copyTag();
-                ListTag list = tag.getListOrEmpty("macroList");
+                ListTag list = macroList();
                 if (index < list.size()) {
                     return list.getCompoundOrEmpty(index).getStringOr("name", "");
                 }
@@ -95,6 +66,15 @@ public class GuiDiskPopup extends SubGuiScreen {
                 return 0xFFFFFF;
             }
         });
+    }
+
+    /**
+     * The macros saved on the disk, empty when it has none or the disk has been taken out.
+     */
+    private ListTag macroList() {
+        return diskProvider.getDisk().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+            .copyTag()
+            .getListOrEmpty("macroList");
     }
 
     @Override
