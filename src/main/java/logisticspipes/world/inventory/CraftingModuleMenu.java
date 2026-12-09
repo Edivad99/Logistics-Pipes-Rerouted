@@ -63,17 +63,17 @@ public class CraftingModuleMenu extends ModuleMenu {
 
         for (int slot = 0; slot < 9; slot++) {
             if (layout.fuzzy()) {
-                addFuzzyDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.CONTAINER, crafter.inputFuzzy(slot));
+                addFuzzyDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.INPUT, crafter.inputFuzzy(slot));
             } else {
-                addDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.CONTAINER);
+                addDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.INPUT);
             }
         }
 
         final int outputY = layout.advancedSatellite() ? 105 : 55;
         if (layout.fuzzy()) {
-            addFuzzyDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.CONTAINER, crafter.outputFuzzy());
+            addFuzzyDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.RESULT, crafter.outputFuzzy());
         } else {
-            addDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.CONTAINER);
+            addDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.RESULT);
         }
 
         for (int slot = 0; slot < layout.fluidSlots(); slot++) {

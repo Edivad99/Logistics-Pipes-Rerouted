@@ -1,11 +1,13 @@
 package logisticspipes.utils.gui;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import lombok.Getter;
 
+import logisticspipes.Translations;
 import logisticspipes.pipes.PipeLogisticsChassis;
 import logisticspipes.world.item.ItemModule;
 
@@ -26,5 +28,10 @@ public class ModuleSlot extends RestrictedSlot {
     public void onTake(Player player, ItemStack itemStack) {
         ItemModule.saveModuleData(player.level(), itemStack, pipe.getSubModule(moduleIndex), player.registryAccess());
         super.onTake(player, itemStack);
+    }
+
+    @Override
+    public Component getNarrationName() {
+        return Component.translatable(Translations.Narration.MODULE_SLOT);
     }
 }

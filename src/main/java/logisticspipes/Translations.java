@@ -4,10 +4,6 @@ import java.util.Locale;
 
 import net.minecraft.resources.Identifier;
 
-/**
- * Every translation key the mod looks up, so a key is spelt once. The English text for each lives
- * in {@code LPLanguageProvider}.
- */
 public final class Translations {
 
     private Translations() {
@@ -45,12 +41,10 @@ public final class Translations {
         private Tooltip() {
         }
 
-        /** The name of what an upgrade applies to, an {@code UpgradeTarget}. */
         public static String upgradeTarget(Enum<?> target) {
             return makeKey("tooltip", "upgrade.target." + target.name().toLowerCase(Locale.ROOT));
         }
 
-        /** Line {@code line} (from 1) of the extended tooltip of the item with this description id. */
         public static String itemTip(String descriptionId, int line) {
             return descriptionId + ".tip" + line;
         }
@@ -67,7 +61,6 @@ public final class Translations {
         private Chat() {
         }
 
-        /** The message shown when one HUD glasses switch is flipped. */
         public static String hudSetting(Enum<?> setting, boolean enabled) {
             return makeKey("chat", "hud." + setting.name().toLowerCase(Locale.ROOT)
                 + (enabled ? ".enabled" : ".disabled"));
@@ -238,21 +231,29 @@ public final class Translations {
         private Screen() {
         }
 
-        /** Keyed by the constant's name, so {@code SatelliteNamingResult} and friends need no key field. */
         public static String enumValue(String type, Enum<?> value) {
             return makeKey("screen", type + "." + value.name().toLowerCase(Locale.ROOT));
         }
 
-        /** Program compiler categories are identifiers, and addons may add their own. */
         public static String compilerCategory(Identifier category) {
             return category.toLanguageKey("compiler_category");
         }
     }
 
-    /** What Jade and The One Probe say about a pipe. */
+    public static final class Narration {
+
+        public static final String FILTER_SLOT = makeKey("narration", "slot.filter");
+        public static final String FLUID_SLOT = makeKey("narration", "slot.fluid");
+        public static final String MODULE_SLOT = makeKey("narration", "slot.module");
+        public static final String UPGRADE_SLOT = makeKey("narration", "slot.upgrade");
+        public static final String SNEAKY_UPGRADE_SLOT = makeKey("narration", "slot.sneaky_upgrade");
+
+        private Narration() {
+        }
+    }
+
     public static final class Probe {
 
-        /** Names the provider's switch in Jade's settings; Jade derives the key from the provider's id. */
         public static final String JADE_CONFIG_PIPE = "config.jade.plugin_" + LPConstants.ID + ".pipe";
 
         public static final String UPGRADES = makeKey("probe", "general.upgrades");

@@ -265,11 +265,11 @@ public class FluidIdentifier implements Comparable<FluidIdentifier> {
     }
 
     /**
-     * Whether this identity denotes a fluid that can actually sit in a tank, i.e. neither the empty
-     * fluid nor the flowing variant of a source fluid.
+     * Whether this identity denotes a fluid that can actually sit in a tank, i.e. anything but the
+     * empty fluid.
      */
     public boolean isSelectable() {
-        return fluid != Fluids.EMPTY && fluid.isSource(fluid.defaultFluidState());
+        return fluid != Fluids.EMPTY;
     }
 
     /* Identity */

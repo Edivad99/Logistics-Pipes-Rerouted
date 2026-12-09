@@ -1,10 +1,12 @@
 package logisticspipes.utils.gui;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
+import logisticspipes.Translations;
 import logisticspipes.interfaces.ISlotCheck;
 import logisticspipes.interfaces.ISlotUpgradeManager;
 import logisticspipes.pipes.upgrades.IPipeUpgrade;
@@ -29,5 +31,10 @@ public class UpgradeSlot extends RestrictedSlot {
     @Nullable
     public IPipeUpgrade getUpgrade() {
         return manager.getUpgrade(upgradeSlotId);
+    }
+
+    @Override
+    public Component getNarrationName() {
+        return Component.translatable(Translations.Narration.UPGRADE_SLOT);
     }
 }

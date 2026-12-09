@@ -21,17 +21,17 @@ public class AutoCraftingMenu extends DummyMenu {
                 final int slot = y * 3 + x;
                 if (fuzzy) {
                     addFuzzyDummySlot(blockEntity.matrix, slot, 35 + x * 18, 10 + y * 18,
-                        Slot.Section.CONTAINER, blockEntity.inputFuzzy(slot));
+                        Slot.Section.INPUT, blockEntity.inputFuzzy(slot));
                 } else {
-                    addDummySlot(blockEntity.matrix, slot, 35 + x * 18, 10 + y * 18, Slot.Section.CONTAINER);
+                    addDummySlot(blockEntity.matrix, slot, 35 + x * 18, 10 + y * 18, Slot.Section.INPUT);
                 }
             }
         }
         if (fuzzy) {
-            addFuzzyUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.CONTAINER,
+            addFuzzyUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.RESULT,
                 blockEntity.outputFuzzy());
         } else {
-            addUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.CONTAINER);
+            addUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.RESULT);
         }
         for (int y = 0; y < 2; y++) {
             for (int x = 0; x < 9; x++) {

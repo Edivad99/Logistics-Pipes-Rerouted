@@ -1,8 +1,11 @@
 package logisticspipes.utils.gui;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
+
+import logisticspipes.Translations;
 
 public class FluidSlot extends Slot {
 
@@ -17,5 +20,10 @@ public class FluidSlot extends Slot {
     @Override
     public boolean mayPickup(Player par1Player) {
         return false;
+    }
+
+    @Override
+    public Component getNarrationName() {
+        return Component.translatable(Translations.Narration.FLUID_SLOT);
     }
 }

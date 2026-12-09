@@ -144,7 +144,7 @@ public abstract class OrdererScreen<T extends OrdererMenu> extends LogisticsBase
     }
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
         // Deliberately not in extractLabels: that runs inside a pose translated by (leftPos, topPos),
         // which would apply the gui origin to the screen coords ItemDisplay reports.
         ItemTooltip tip = itemDisplay != null ? itemDisplay.getToolTip() : null;

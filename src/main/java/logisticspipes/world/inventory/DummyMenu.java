@@ -521,7 +521,7 @@ public abstract class DummyMenu extends AbstractContainerMenu implements IJeiScr
 
         // Player "hotbar"
         for (int row = 0; row < 9; row++) {
-            Slot slot = new Slot(inventory, row, xOffset + row * 18, yOffset + 58, Slot.Section.INVENTORY);
+            Slot slot = new Slot(inventory, row, xOffset + row * 18, yOffset + 58, Slot.Section.HOTBAR);
             addSlot(slot);
             transferBottom.add(slot);
         }

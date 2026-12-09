@@ -555,7 +555,7 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
     }
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
         // Guarded on showRequest because renderItemArea is what refreshes the hovered item, and it
         // only runs while the request panel is open -- without this the last hovered item would
         // linger as a tooltip after the panel is collapsed.

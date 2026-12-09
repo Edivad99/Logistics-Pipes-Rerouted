@@ -259,7 +259,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
                     }
                 }
             }
-            renderToolTips(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
+            renderToolTips(guiGraphics);
         }
         Runnable run = renderAtTheEnd.poll();
         while (run != null) {
@@ -485,7 +485,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
      * <p>
      * Only called when no popup is open; a popup draws its own tooltips.
      */
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override

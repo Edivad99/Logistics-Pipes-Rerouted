@@ -1,10 +1,14 @@
 package logisticspipes.utils.gui;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 
 import lombok.Setter;
+import org.jspecify.annotations.Nullable;
+
+import logisticspipes.Translations;
 
 public class DummySlot extends Slot {
 
@@ -26,5 +30,11 @@ public class DummySlot extends Slot {
             return super.getMaxStackSize();
         }
         return 0;
+    }
+
+    @Override
+    public @Nullable Component getNarrationName() {
+        // Inputs and results already read as such from their group; only bare filters need a name.
+        return getSection() == Section.CONTAINER ? Component.translatable(Translations.Narration.FILTER_SLOT) : null;
     }
 }

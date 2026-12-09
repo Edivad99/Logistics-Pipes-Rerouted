@@ -18,6 +18,7 @@ import logisticspipes.LPConfigs;
 import logisticspipes.LPConstants;
 import logisticspipes.Translations;
 import logisticspipes.Translations.Chat;
+import logisticspipes.Translations.Narration;
 import logisticspipes.Translations.Probe;
 import logisticspipes.Translations.Screen;
 import logisticspipes.Translations.Tooltip;
@@ -54,6 +55,7 @@ public class LPLanguageProvider extends LanguageProvider {
         addTooltips();
         addChat();
         addScreens();
+        addNarration();
         addProbe();
         addConfig();
         checkEveryItemIsNamed();
@@ -504,6 +506,14 @@ public class LPLanguageProvider extends LanguageProvider {
 
     private void addChassis(Supplier<? extends Item> item, int tier, String capacity) {
         addItem(item, "Logistics Chassis Mk" + tier, "Type: Mixed", "- Can hold " + capacity + " by default.");
+    }
+
+    private void addNarration() {
+        add(Narration.FILTER_SLOT, "Filter");
+        add(Narration.FLUID_SLOT, "Fluid");
+        add(Narration.MODULE_SLOT, "Module");
+        add(Narration.UPGRADE_SLOT, "Upgrade");
+        add(Narration.SNEAKY_UPGRADE_SLOT, "Sneaky upgrade");
     }
 
     private void addProbe() {

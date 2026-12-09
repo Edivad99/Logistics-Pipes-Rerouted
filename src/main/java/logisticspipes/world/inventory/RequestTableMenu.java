@@ -37,10 +37,10 @@ public class RequestTableMenu extends DummyMenu {
         slot = 0;
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
-                addDummySlot(table.matrix, slot++, column * 18 + 20, row * 18 + 15, Slot.Section.CONTAINER);
+                addDummySlot(table.matrix, slot++, column * 18 + 20, row * 18 + 15, Slot.Section.INPUT);
             }
         }
-        addCallableSlotHandler(table.resultInv, 0, 101, 33, Slot.Section.CONTAINER, table::getResultForClick);
+        addCallableSlotHandler(table.resultInv, 0, 101, 33, Slot.Section.RESULT, table::getResultForClick);
         addNormalSlot(table.toSortInv, 0, 164, 51, Slot.Section.CONTAINER);
         addNormalSlot(table.diskInv, 0, 164, 25, Slot.Section.CONTAINER);
         addNormalSlotsForPlayerInventory(inventory, 21, 151);
