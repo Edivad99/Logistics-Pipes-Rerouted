@@ -12,8 +12,10 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
+import logisticspipes.LPConstants;
 import logisticspipes.LogisticsPipes;
 import logisticspipes.Translations;
 import logisticspipes.client.gui.popup.GuiEditCCAccessTable;
@@ -115,8 +117,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
             ClientPacketDistributor.sendToServer(new RequestSecurityStationCCIdsMessage(tile.getBlockPos()));
         });
         addRenderableWidget(btnEditTable);
-        // ComputerCraft not available on 1.20.1 (former dummy isCC() was always false) — CC widgets only in DEBUG.
-        if (!LogisticsPipes.isDEBUG()) {
+        if (!showCCSettings()) {
             checkAllowCC.visible = false;
             btnEditTable.visible = false;
         }
@@ -207,7 +208,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
             0xFF404040, false);
         guiGraphics.text(font, tile.getSecId() == null ? "null" : tile.getSecId().toString(), 32, 25, 0xFF404040,
             false);
-        if (LogisticsPipes.isDEBUG()) {
+        if (showCCSettings()) {
             guiGraphics.text(font,
                 Component.translatable(Translations.Screen.SECURITY_STATION_ALLOW_CC_ACCESS).append(":"),
                 10, 46, 0xFF404040, false);
@@ -284,5 +285,10 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
     public void refreshCheckBoxes() {
         checkAllowCC.setState(tile.allowCC);
         checkAutoDestroy.setState(tile.allowAutoDestroy);
+    }
+
+    /** The CC settings only matter when CC: Tweaked is there to ask for them, or in DEBUG. */
+    private static boolean showCCSettings() {
+        return ModList.get().isLoaded(LPConstants.COMPUTERCRAFT_MOD_ID) || LogisticsPipes.isDEBUG();
     }
 }
