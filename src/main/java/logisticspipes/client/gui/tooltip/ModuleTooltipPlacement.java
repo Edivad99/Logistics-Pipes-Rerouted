@@ -79,7 +79,7 @@ public final class ModuleTooltipPlacement {
 
     private static String plainText(FormattedText text) {
         StringBuilder builder = new StringBuilder();
-        text.visit(part -> {
+        text.visitWithoutResult(part -> {
             builder.append(part);
             return Optional.empty();
         });

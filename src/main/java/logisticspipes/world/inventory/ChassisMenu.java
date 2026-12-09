@@ -49,16 +49,16 @@ public class ChassisMenu extends DummyMenu {
 
         addNormalSlotsForPlayerInventory(inventory, 19, 10 + 20 * size);
         for (int slot = 0; slot < size; slot++) {
-            addModuleSlot(slot, moduleInventory, 18, 9 + 20 * slot, pipe);
+            addModuleSlot(moduleInventory, slot, 18, 9 + 20 * slot, Slot.Section.CONTAINER, pipe);
         }
 
         if (hasUpgradeModuleUpgrade) {
             for (int slot = 0; slot < size; slot++) {
                 final int moduleSlot = slot;
                 final ModuleUpgradeManager upgrades = pipe.getModuleUpgradeManager(slot);
-                upgradeSlots.add(addUpgradeSlot(0, upgrades, 0, 145, 9 + slot * 20,
+                upgradeSlots.add(addUpgradeSlot(upgrades, 0, 145, 9 + slot * 20, Slot.Section.CONTAINER, 0,
                     stack -> allowsUpgrade(stack, pipe, moduleSlot)));
-                upgradeSlots.add(addUpgradeSlot(1, upgrades, 1, 165, 9 + slot * 20,
+                upgradeSlots.add(addUpgradeSlot(upgrades, 1, 165, 9 + slot * 20, Slot.Section.CONTAINER, 1,
                     stack -> allowsUpgrade(stack, pipe, moduleSlot)));
             }
         }

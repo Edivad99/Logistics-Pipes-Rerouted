@@ -156,7 +156,7 @@ public class GuiDiskPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         guiGraphics.text(minecraft.font, "Disk", xCenter - (minecraft.font.width("Disk") / 2), guiTop + 10, 0xFFFFFFFF,
             true);
@@ -174,7 +174,7 @@ public class GuiDiskPopup extends SubGuiScreen {
 
         //guiGraphics.fill(guiLeft + 6, guiTop + 46, right - 6, bottom - 30, Color.getValue(Color.GREY));
 
-        textList.extractGuiBackground(guiGraphics, mouseX, mouseY);
+        textList.extractGuiBackground(guiGraphics);
 
         if (editName) {
             int lineX = guiLeft + 15 + minecraft.font.width(name1);

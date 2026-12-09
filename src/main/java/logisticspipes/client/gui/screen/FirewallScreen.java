@@ -37,7 +37,7 @@ public class FirewallScreen extends LogisticsBaseGuiScreen<FirewallMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 33, topPos + 175);
         for (int x = 0; x < 6; x++) {
@@ -48,8 +48,8 @@ public class FirewallScreen extends LogisticsBaseGuiScreen<FirewallMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.FIREWALL_TITLE), 45, 8, 0xFF404040,
             false);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.FIREWALL_FILTER).append(":"),

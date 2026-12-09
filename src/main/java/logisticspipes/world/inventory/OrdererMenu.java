@@ -1,8 +1,6 @@
 package logisticspipes.world.inventory;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 
@@ -10,6 +8,7 @@ import lombok.Getter;
 
 import logisticspipes.network.RemotePipeTarget;
 import logisticspipes.pipes.basic.CoreRoutedPipe;
+import logisticspipes.utils.ExtraDataMenuProvider;
 
 /**
  * The request screen, which has no slots of its own.
@@ -42,10 +41,9 @@ public class OrdererMenu extends DummyMenu {
      */
     public static void open(ServerPlayer player, CoreRoutedPipe pipe) {
         final RemotePipeTarget target = targetOf(pipe);
-        player.openMenu(new SimpleMenuProvider(
+        player.openMenu(ExtraDataMenuProvider.of(
                 (containerId, inventory, viewer) ->
                         new OrdererMenu(LPMenuTypes.ORDERER.get(), containerId, inventory, target),
-                Component.empty()),
-            buffer -> RemotePipeTarget.STREAM_CODEC.encode(buffer, target));
+                buffer -> RemotePipeTarget.STREAM_CODEC.encode(buffer, target)));
     }
 }

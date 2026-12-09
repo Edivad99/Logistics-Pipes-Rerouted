@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -92,7 +92,7 @@ public final class LPGuiGraphics {
     private static void doDrawSlotBackground(GuiGraphicsExtractor guiGraphics, int x, int y,
         Identifier slotDiskTexture) {
         LPGuiGraphics.zLevel = 0;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, slotDiskTexture, x, y, 0.0f, 0.0f, 18, 18, 18, 18);
+        guiGraphics.blit(GuiPipeline.TEXTURED, slotDiskTexture, x, y, 0.0f, 0.0f, 18, 18, 18, 18);
     }
 
     public static void drawSlotDiskBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
@@ -109,28 +109,28 @@ public final class LPGuiGraphics {
 
     public static void drawBigSlotBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
         LPGuiGraphics.zLevel = 0;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LPGuiGraphics.BIG_SLOT_TEXTURE, x, y, 0.0f, 0.0f, 26, 26, 26,
+        guiGraphics.blit(GuiPipeline.TEXTURED, LPGuiGraphics.BIG_SLOT_TEXTURE, x, y, 0.0f, 0.0f, 26, 26, 26,
             26);
     }
 
     public static void drawSmallSlotBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
         LPGuiGraphics.zLevel = 0;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LPGuiGraphics.SMALL_SLOT_TEXTURE, x, y, 0.0f, 0.0f, 8, 8, 8, 8);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LPGuiGraphics.SMALL_SLOT_TEXTURE, x, y, 0.0f, 0.0f, 8, 8, 8, 8);
     }
 
     public static void renderIconAt(GuiGraphicsExtractor guiGraphics, int x, int y, float zLevel,
         TextureAtlasSprite icon) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x, y, 16, 16);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, icon, x, y, 16, 16);
     }
 
     public static void drawLockBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
         LPGuiGraphics.zLevel = 0;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LPGuiGraphics.LOCK_ICON, x, y, 0.0f, 0.0f, 14, 15, 14, 15);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LPGuiGraphics.LOCK_ICON, x, y, 0.0f, 0.0f, 14, 15, 14, 15);
     }
 
     private static void drawTexture16by16(GuiGraphicsExtractor guiGraphics, int x, int y, Identifier tex) {
         LPGuiGraphics.zLevel = 0;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, 0.0f, 0.0f, 16, 16, 16, 16);
+        guiGraphics.blit(GuiPipeline.TEXTURED, tex, x, y, 0.0f, 0.0f, 16, 16, 16, 16);
     }
 
     public static void drawLinesBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
@@ -171,7 +171,7 @@ public final class LPGuiGraphics {
         try {
             drawGuiBackGroundLayers(
                 (texture, x, y, u, v, w, h, texW, texH) ->
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, texW, texH),
+                    guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, texW, texH),
                 guiLeft, guiTop, right, bottom, displayTop, displayLeft, displayBottom, displayRight);
         } finally {
         }

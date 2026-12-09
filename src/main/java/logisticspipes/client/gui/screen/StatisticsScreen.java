@@ -105,11 +105,11 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         drawBG(guiGraphics);
-        getActiveTab().draw(guiGraphics, mouseX, mouseY);
+        getActiveTab().draw(guiGraphics);
 
-        super.extractGuiBackground(guiGraphics, mouseX, mouseY, f);
+        super.extractGuiBackground(guiGraphics);
     }
 
     private void drawBG(GuiGraphicsExtractor guiGraphics) {
@@ -157,9 +157,9 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
-        getActiveTab().drawForegroundLayer(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+        getActiveTab().drawForegroundLayer(guiGraphics);
     }
 
     @Override
@@ -185,9 +185,9 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
 
         void init();
 
-        void draw(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY);
+        void draw(GuiGraphicsExtractor guiGraphics);
 
-        default void drawForegroundLayer(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        default void drawForegroundLayer(GuiGraphicsExtractor guiGraphics) {
         }
 
         default void checkButtons() {
@@ -274,7 +274,7 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        public void draw(GuiGraphicsExtractor guiGraphics) {
             taskNameLabel = null;
             graphTexts.clear();
             graphTextPos.clear();
@@ -425,7 +425,7 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
         }
 
         @Override
-        public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics) {
             guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.STATISTICS_TRACK_AMOUNT),
                 10, 28, Color.getValue(Color.DARKER_GREY), false);
             if (taskNameLabel != null) {
@@ -465,7 +465,7 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
         @Override
         public void checkButtons() {
             for (AbstractButton button : BUTTONS) {
-                button.visible = getActiveTab() == this;
+                button.setVisible(getActiveTab() == this);
                 if (button == removeButton) {
                     button.active = itemDisplay.getSelectedItem() != null;
                 }
@@ -631,13 +631,13 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
         }
 
         @Override
-        public void draw(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        public void draw(GuiGraphicsExtractor guiGraphics) {
             itemDisplay.renderItemArea(guiGraphics, 0.0f);
             itemDisplay.renderPageNumber(guiGraphics, right - 50, topPos + 66);
         }
 
         @Override
-        public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics) {
             guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.STATISTICS_CRAFTING), 10, 28,
                 Color.getValue(Color.DARKER_GREY), false);
             // Item tooltip omitted — tab has no hovered-item lookup at this point
@@ -660,7 +660,7 @@ public class StatisticsScreen extends LogisticsBaseGuiScreen<StatisticsMenu> {
         @Override
         public void checkButtons() {
             for (AbstractButton button : BUTTONS) {
-                button.visible = getActiveTab() == this;
+                button.setVisible(getActiveTab() == this);
             }
         }
 

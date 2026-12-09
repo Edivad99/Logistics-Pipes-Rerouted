@@ -3,6 +3,7 @@ package logisticspipes.world.inventory;
 import java.util.EnumSet;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import logisticspipes.modules.ModuleItemSink;
 import logisticspipes.network.ModuleTarget;
@@ -31,10 +32,10 @@ public class ItemSinkMenu extends ModuleMenu {
         for (int slot = 0; slot < 9; slot++) {
             int x = FILTER_X + slot * 18;
             if (fuzzy) {
-                addFuzzyDummySlot(slot, module.getFilterInventory(), x, FILTER_Y, module.getSlotFuzzyFlags(slot),
-                    USED_FLAGS);
+                addFuzzyDummySlot(module.getFilterInventory(), slot, x, FILTER_Y, Slot.Section.CONTAINER,
+                    module.getSlotFuzzyFlags(slot), USED_FLAGS);
             } else {
-                addDummySlot(slot, module.getFilterInventory(), x, FILTER_Y);
+                addDummySlot(module.getFilterInventory(), slot, x, FILTER_Y, Slot.Section.CONTAINER);
             }
         }
     }

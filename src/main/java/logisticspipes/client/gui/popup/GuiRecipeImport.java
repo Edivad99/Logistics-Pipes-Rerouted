@@ -125,7 +125,9 @@ public class GuiRecipeImport extends SubGuiScreen {
     }
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float par3) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         // Grid items (3×3)
         for (int i = 0; i < 9; i++) {
             Candidates c = grid[i];
@@ -162,7 +164,7 @@ public class GuiRecipeImport extends SubGuiScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(font, Component.translatable(Translations.Screen.SELECT_ORE_DICT),
             guiLeft + 10, guiTop + 6, 0xFF404040, false);
         // Render items in 3×3 crafting grid preview
@@ -192,7 +194,7 @@ public class GuiRecipeImport extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         guiGraphics.text(font, Component.translatable(Translations.Screen.SELECT_ORE_DICT),
             guiLeft + 10, guiTop + 6, 0xFF404040, false);

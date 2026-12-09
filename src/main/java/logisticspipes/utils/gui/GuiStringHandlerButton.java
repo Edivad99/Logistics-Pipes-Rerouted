@@ -19,7 +19,7 @@ public class GuiStringHandlerButton extends Button {
      * variant; the point of this class is the message refresh in front of it.
      */
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         setMessage(handler.getContent());
         extractDefaultSprite(guiGraphics);
         extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));

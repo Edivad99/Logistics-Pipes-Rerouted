@@ -121,7 +121,7 @@ public abstract class OrdererScreen<T extends OrdererMenu> extends LogisticsBase
     }
 
     @Override
-    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
 
         itemDisplay.renderPageNumber(guiGraphics, right - 47, topPos + 6);
@@ -133,8 +133,8 @@ public abstract class OrdererScreen<T extends OrdererMenu> extends LogisticsBase
     }
 
     @Override
-    public void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    public void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, title, minecraft.font.width(title) / 2, 6, 0xFF404040, false);
         if (popupCheck != null && popupCheck.getState()) {
             guiGraphics.text(minecraft.font, "Popup", 25, bottom - topPos - 56, 0xFF404040, false);

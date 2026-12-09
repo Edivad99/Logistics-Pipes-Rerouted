@@ -1,6 +1,7 @@
 package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import logisticspipes.modules.ModuleProvider;
 import logisticspipes.network.ModuleTarget;
@@ -19,7 +20,8 @@ public class ProviderMenu extends ModuleMenu {
         addNormalSlotsForPlayerInventory(inventory, PLAYER_INVENTORY_X, PLAYER_INVENTORY_Y);
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
-                addDummySlot(column + row * 3, module.filterInventory, FILTER_X + column * 18, FILTER_Y + row * 18);
+                addDummySlot(module.filterInventory, column + row * 3, FILTER_X + column * 18,
+                    FILTER_Y + row * 18, Slot.Section.CONTAINER);
             }
         }
     }

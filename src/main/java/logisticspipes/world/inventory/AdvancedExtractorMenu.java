@@ -1,6 +1,7 @@
 package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -22,7 +23,7 @@ public class AdvancedExtractorMenu extends ModuleMenu {
         this.extractor = extractor;
         addNormalSlotsForPlayerInventory(inventory, 8, 60);
         for (int slot = 0; slot < 9; slot++) {
-            addDummySlot(slot, extractor.getFilterInventory(), 8 + slot * 18, 18);
+            addDummySlot(extractor.getFilterInventory(), slot, 8 + slot * 18, 18, Slot.Section.CONTAINER);
         }
     }
 }

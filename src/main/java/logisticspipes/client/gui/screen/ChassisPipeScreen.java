@@ -72,13 +72,13 @@ public class ChassisPipeScreen extends LogisticsBaseGuiScreen<ChassisMenu> {
                 upA.setPressListener(b -> ClientPacketDistributor.sendToServer(
                     new OpenUpgradeConfigMessage(upgradeSlots.get(idxA).index)));
                 upgradeConfig[idxA] = addRenderableWidget(upA);
-                upgradeConfig[idxA].visible = chassisPipe.getModuleUpgradeManager(i).hasGuiUpgrade(0);
+                upgradeConfig[idxA].setVisible(chassisPipe.getModuleUpgradeManager(i).hasGuiUpgrade(0));
                 final int idxB = i * 2 + 1;
                 SmallGuiButton upB = new SmallGuiButton(120 + i, leftPos + 182, topPos + 12 + i * 20, 10, 10, "!");
                 upB.setPressListener(b -> ClientPacketDistributor.sendToServer(
                     new OpenUpgradeConfigMessage(upgradeSlots.get(idxB).index)));
                 upgradeConfig[idxB] = addRenderableWidget(upB);
-                upgradeConfig[idxB].visible = chassisPipe.getModuleUpgradeManager(i).hasGuiUpgrade(1);
+                upgradeConfig[idxB].setVisible(chassisPipe.getModuleUpgradeManager(i).hasGuiUpgrade(1));
             }
         }
     }
@@ -92,21 +92,21 @@ public class ChassisPipeScreen extends LogisticsBaseGuiScreen<ChassisMenu> {
         ItemStack module = moduleInventory.getItem(slot);
         LogisticsModule subModule = chassisPipe.getSubModule(slot);
         if (module.isEmpty() || subModule == null) {
-            moduleConfigButtons.get(slot).visible = false;
+            moduleConfigButtons.get(slot).setVisible(false);
         } else {
-            moduleConfigButtons.get(slot).visible = subModule.hasGui();
+            moduleConfigButtons.get(slot).setVisible(subModule.hasGui());
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         for (int i = 0; i < chassisPipe.getChassisSize(); i++) {
             updateModuleConfigButtonVisibility(i);
         }
         if (hasUpgradeModuleUpgrade) {
             for (int i = 0; i < upgradeConfig.length; i++) {
-                upgradeConfig[i].visible = chassisPipe.getModuleUpgradeManager(i / 2).hasGuiUpgrade(i % 2);
+                upgradeConfig[i].setVisible(chassisPipe.getModuleUpgradeManager(i / 2).hasGuiUpgrade(i % 2));
             }
         }
         for (int i = 0; i < chassisPipe.getChassisSize(); i++) {
@@ -132,7 +132,7 @@ public class ChassisPipeScreen extends LogisticsBaseGuiScreen<ChassisMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         for (int i = 0; i < chassisPipe.getChassisSize(); i++) {
             LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 17, topPos + 8 + 20 * i);

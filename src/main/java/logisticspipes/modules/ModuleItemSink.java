@@ -313,7 +313,7 @@ public class ModuleItemSink extends LogisticsModule
     public void writeMenuData(RegistryFriendlyByteBuf buffer) {
         buffer.writeBoolean(hasFuzzyUpgradeForScreen());
         TagValueOutput moduleOutput = TagValueOutput.createWithContext(
-            ProblemReporter.DISCARDING, buffer.registryAccess());
+            ProblemReporter.DISCARDING, buffer.registries());
         serialize(moduleOutput);
         buffer.writeNbt(moduleOutput.buildResult());
     }

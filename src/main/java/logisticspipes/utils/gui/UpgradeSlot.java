@@ -15,17 +15,15 @@ public class UpgradeSlot extends RestrictedSlot {
     protected final ISlotUpgradeManager manager;
     protected final int upgradeSlotId;
 
-    protected UpgradeSlot(Container iinventory, ISlotUpgradeManager manager, int upgradeSlotId, int i, int j, int k,
-        ISlotCheck slotCheck) {
-        super(iinventory, i, j, k, slotCheck);
+    protected UpgradeSlot(Container container, int slot, int x, int y, Section section, ISlotUpgradeManager manager,
+        int upgradeSlotId, ISlotCheck slotCheck) {
+        super(container, slot, x, y, section, slotCheck);
         this.manager = manager;
         this.upgradeSlotId = upgradeSlotId;
     }
 
-    public UpgradeSlot(ISlotUpgradeManager manager, int upgradeSlotId, int i, int j, int k, ISlotCheck check) {
-        super(manager.getInv(), i, j, k, check);
-        this.manager = manager;
-        this.upgradeSlotId = upgradeSlotId;
+    public UpgradeSlot(ISlotUpgradeManager manager, int slot, int x, int y, Section section, int upgradeSlotId, ISlotCheck slotCheck) {
+        this(manager.getInv(), slot, x, y, section, manager, upgradeSlotId, slotCheck);
     }
 
     @Nullable

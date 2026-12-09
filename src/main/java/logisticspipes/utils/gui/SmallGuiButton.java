@@ -66,7 +66,7 @@ public class SmallGuiButton extends AbstractButton {
      * style, which is how {@code AbstractButton} applies {@code getLabelTextColor} too.</p>
      */
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         extractDefaultSprite(guiGraphics);
         Component message = getMessage().copy().withStyle(style -> style.withColor(getLabelTextColor()));
         guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE)

@@ -84,7 +84,7 @@ public class SneakyConfigurationPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.fill(bounds.x, bounds.y, bounds.x + bounds.width, bounds.y + bounds.height, 0xff000000);
 
         guiGraphics.text(font, Component.translatable(Translations.Screen.PIPE_CONTROLLER_SNEAKY_TITLE),
@@ -127,7 +127,7 @@ public class SneakyConfigurationPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
     }
 

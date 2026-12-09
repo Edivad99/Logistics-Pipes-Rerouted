@@ -4,18 +4,17 @@ import java.util.Optional;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import logisticspipes.LPConstants;
 import logisticspipes.modules.AsyncAdvancedExtractor;
 import logisticspipes.network.ModuleTarget;
+import logisticspipes.utils.ExtraDataMenuProvider;
 import logisticspipes.world.inventory.SneakyDirectionMenu;
 
 /**
@@ -42,15 +41,14 @@ public record OpenSneakyDirectionGuiMessage(ModuleTarget target) implements Cust
         }
         // Opened in place of the module's own screen, so the menu is named here rather than asked
         // of the module.
-        player.openMenu(new SimpleMenuProvider(
-                (containerId, inventory, viewer) ->
-                    new SneakyDirectionMenu(containerId, inventory, message.target, module),
-                Component.empty()),
+        player.openMenu(ExtraDataMenuProvider.of(
+            (containerId, inventory, viewer) ->
+                new SneakyDirectionMenu(containerId, inventory, message.target, module),
             buffer -> {
                 ModuleTarget.STREAM_CODEC.encode(buffer, message.target);
                 ByteBufCodecs.optional(Direction.STREAM_CODEC)
                     .encode(buffer, Optional.ofNullable(module.getSneakyDirection()));
-            });
+            }));
     }
 
     @Override

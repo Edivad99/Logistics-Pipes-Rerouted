@@ -132,7 +132,7 @@ public class GuiAddChannelPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         drawTitle(guiGraphics);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.CHANNEL_NAME),

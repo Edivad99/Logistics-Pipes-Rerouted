@@ -141,38 +141,38 @@ public abstract class SubGuiScreen extends Screen implements ISubGuiController, 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         // Background is drawn by extractGuiBackground() — suppress Screen's renderMenuBackground overlay
     }
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public final void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         // The popup used to lift itself above the screen underneath by translating z by SUB_GUI_Z.
         // 1.21.6 made the GUI pose 2D, and depth is now a property of the render state: a stratum
         // renders entirely after every stratum before it, which is exactly what this needs -- and
         // it nests correctly for popups on top of popups, since each one opens its own.
         guiGraphics.nextStratum();
-        extractGuiBackground(guiGraphics, mouseX, mouseY);
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.extractLabels(guiGraphics, mouseX, mouseY);
+        extractGuiBackground(guiGraphics);
+        super.extractRenderState(guiGraphics);
+        this.extractLabels(guiGraphics);
         if (subGui != null) {
             if (!subGui.hasSubGui()) {
                 // Same intent as in LogisticsBaseGuiScreen<?>: dim what this popup covers, nothing else.
                 extractTransparentBackground(guiGraphics);
             }
             // Nested popups stack: each one lifts itself another step above the one it covers.
-            subGui.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            subGui.extractRenderState(guiGraphics);
         }
-        renderToolTips(guiGraphics, mouseX, mouseY, partialTicks);
+        renderToolTips(guiGraphics);
     }
 
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float par3) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
     }
 
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
     }
 
-    protected abstract void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY);
+    protected abstract void extractGuiBackground(GuiGraphicsExtractor guiGraphics);
 
     @Override
     public void resize(int width, int height) {

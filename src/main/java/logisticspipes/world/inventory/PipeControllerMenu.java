@@ -54,16 +54,16 @@ public class PipeControllerMenu extends DummyMenu {
 
         final Slot[] slots = new Slot[18];
         for (int slot = 0; slot < 9; slot++) {
-            slots[slot] = addUpgradeSlot(slot, upgrades, slot, 10 + slot * 18, 42,
+            slots[slot] = addUpgradeSlot(upgrades, slot, 10 + slot * 18, 42, Slot.Section.CONTAINER, slot,
                 stack -> allowsUpgrade(stack, pipe));
         }
         for (int slot = 0; slot < 9; slot++) {
-            slots[slot + 9] = addSneakyUpgradeSlot(slot, upgrades, slot + 9, 10 + slot * 18, 88,
-                stack -> allowsSneakyUpgrade(stack, pipe));
+            slots[slot + 9] = addSneakyUpgradeSlot(upgrades, slot + 9, slot, 10 + slot * 18, 88,
+                Slot.Section.CONTAINER, stack -> allowsSneakyUpgrade(stack, pipe));
         }
         upgradeSlots = List.of(slots);
 
-        securitySlot = addStaticRestrictedSlot(0, upgrades.secInv, 10, 42,
+        securitySlot = addStaticRestrictedSlot(upgrades.secInv, 0, 10, 42, Slot.Section.CONTAINER,
             stack -> isAuthorizedCard(stack, pipe), 1);
 
         if (inventory.player instanceof ServerPlayer) {

@@ -66,7 +66,7 @@ public class GuiRequestPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         if (mWidth == 0) {
             int lWidth = 0;
             for (String msg : text) {
@@ -82,7 +82,7 @@ public class GuiRequestPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         for (int i = 0; i < text.length; i++) {
             if (text[i] == null) {
                 continue;

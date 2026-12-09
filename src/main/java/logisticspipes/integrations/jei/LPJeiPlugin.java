@@ -9,7 +9,6 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
-import mezz.jei.api.runtime.IJeiRuntime;
 
 import logisticspipes.LPConstants;
 import logisticspipes.client.gui.screen.LogisticsBaseGuiScreen;
@@ -46,15 +45,5 @@ public class LPJeiPlugin implements IModPlugin {
             new RecipeTransferHandler<>(AutoCraftingMenu.class, transferHelper), RecipeTypes.CRAFTING);
         registration.addRecipeTransferHandler(
             new RecipeTransferHandler<>(RequestTableMenu.class, transferHelper), RecipeTypes.CRAFTING);
-    }
-
-    @Override
-    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        JEIPluginLoader.setRuntime(jeiRuntime);
-    }
-
-    @Override
-    public void onRuntimeUnavailable() {
-        JEIPluginLoader.clearRuntime();
     }
 }

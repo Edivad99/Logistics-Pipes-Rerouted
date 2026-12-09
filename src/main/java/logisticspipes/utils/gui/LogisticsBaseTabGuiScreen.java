@@ -49,7 +49,7 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouse_x, int mouse_y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         for (int i = 0; i < tabList.size(); i++) {
             LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos + (25 * i) + 2, topPos - 2, leftPos + 27 + (25 * i),
                 topPos + 35, 0.0f, false, true, true, false, true);
@@ -71,7 +71,7 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
             }
         }
 
-        super.extractGuiBackground(guiGraphics, mouse_x, mouse_y, f);
+        super.extractGuiBackground(guiGraphics);
     }
 
     @Override
@@ -118,8 +118,8 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         for (int i = 0; i < tabList.size(); i++) {
             if (current_Tab == i) {
                 tabList.get(i).renderForegroundContent(guiGraphics);
@@ -205,7 +205,7 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
 
         public void checkButton(AbstractButton button, boolean isTabActive) {
             if (TAB_BUTTONS.contains(button)) {
-                button.visible = isTabActive;
+                button.setVisible(isTabActive);
             }
         }
 

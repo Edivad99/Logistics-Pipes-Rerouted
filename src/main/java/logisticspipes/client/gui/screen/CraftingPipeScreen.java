@@ -330,8 +330,8 @@ public class CraftingPipeScreen extends ModuleBaseScreen<CraftingModuleMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.CRAFTING_INPUTS), 18, 7, 0xFF404040,
             false);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.INVENTORY), 10,
@@ -349,7 +349,7 @@ public class CraftingPipeScreen extends ModuleBaseScreen<CraftingModuleMenu> {
                 if (!satellitePipeLabel.isTextEqual(craftingModule.clientSideSatelliteNames.satelliteName())) {
                     satellitePipeLabel.setText(craftingModule.clientSideSatelliteNames.satelliteName());
                 }
-                satellitePipeLabel.draw(guiGraphics, mouseX - leftPos, mouseY - topPos);
+                satellitePipeLabel.draw(guiGraphics, guiGraphics.mouseX() - leftPos, guiGraphics.mouseY() - topPos);
             }
             guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.CRAFTING_PRIORITY).append(":"),
                 123, 75, 0xFF404040, false);
@@ -366,7 +366,7 @@ public class CraftingPipeScreen extends ModuleBaseScreen<CraftingModuleMenu> {
                         satellitePipeLabels[i].setText(
                             craftingModule.clientSideSatelliteNames.advancedSatelliteNames().get(i));
                     }
-                    satellitePipeLabels[i].draw(guiGraphics, mouseX - leftPos, mouseY - topPos);
+                    satellitePipeLabels[i].draw(guiGraphics, guiGraphics.mouseX()- leftPos, guiGraphics.mouseY() - topPos);
                 }
             }
             guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.CRAFTING_OUTPUT), 77, 90,
@@ -380,7 +380,7 @@ public class CraftingPipeScreen extends ModuleBaseScreen<CraftingModuleMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics,
             leftPos, topPos, leftPos + panelWidth - (hasByproductExtractor ? 40 : 0), topPos + panelHeight, 0.0f, true,
             true, true, true, true);

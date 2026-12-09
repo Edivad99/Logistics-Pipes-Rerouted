@@ -68,7 +68,7 @@ public class GuiSecurityStationPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         label(guiGraphics, Component.translatable(Translations.Screen.SECURITY_STATION_PLAYER)
             .append(": " + playerName), 10);

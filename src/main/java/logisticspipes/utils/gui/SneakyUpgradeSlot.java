@@ -5,7 +5,7 @@ import logisticspipes.pipes.upgrades.UpgradeManager;
 
 public class SneakyUpgradeSlot extends UpgradeSlot {
 
-    public SneakyUpgradeSlot(UpgradeManager manager, int upgradeSlotId, int i, int j, int k, ISlotCheck slotCheck) {
-        super(manager.sneakyInv, manager, upgradeSlotId, i, j, k, slotCheck);
+    public SneakyUpgradeSlot(UpgradeManager manager, int upgradeSlotId, int slot, int x, int y, Section section, ISlotCheck slotCheck) {
+        super(manager, slot, x, y, section, upgradeSlotId, slotCheck);
     }
 }

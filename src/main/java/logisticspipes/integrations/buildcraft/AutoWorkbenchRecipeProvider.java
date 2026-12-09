@@ -12,6 +12,7 @@ import logisticspipes.api.property.BitSetProperty;
 import logisticspipes.crafting.ICraftingRecipeProvider;
 import logisticspipes.inventory.IItemIdentifierInventory;
 import logisticspipes.inventory.SlotAccess;
+import logisticspipes.utils.ExtraDataMenuProvider;
 
 /**
  * Lets a crafting pipe import the recipe of a BuildCraft Auto Workbench next to it, and open it.
@@ -40,10 +41,10 @@ public class AutoWorkbenchRecipeProvider implements ICraftingRecipeProvider {
             return false;
         }
         BlockPos pos = blockEntity.getBlockPos();
-        return player.openMenu(menuProvider, buf -> {
+        return player.openMenu(new ExtraDataMenuProvider(menuProvider, buf -> {
             buf.writeInt(slotSize);
             buf.writeBlockPos(pos);
-        }).isPresent();
+        })).isPresent();
     }
 
     @Override

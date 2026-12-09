@@ -1,6 +1,7 @@
 package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -18,7 +19,7 @@ public class FluidTerminusMenu extends DummyMenu {
         super(LPMenuTypes.FLUID_TERMINUS.get(), containerId, inventory.player, pipe.getContainer());
         this.pipe = pipe;
         for (int slot = 0; slot < pipe.getSinkInv().getContainerSize(); slot++) {
-            addFluidSlot(slot, pipe.getSinkInv(), 10 + slot * 18, 19);
+            addFluidSlot(pipe.getSinkInv(), slot, 10 + slot * 18, 19, Slot.Section.CONTAINER);
         }
         addNormalSlotsForPlayerInventory(inventory, 10, 45);
     }

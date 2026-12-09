@@ -42,17 +42,17 @@ public class LogisticsCraftingTableScreen extends LogisticsBaseGuiScreen<AutoCra
         SmallGuiButton upBtn = new SmallGuiButton(0, leftPos + 144, topPos + 25, 15, 10, "/\\");
         upBtn.setPressListener(b -> ClientPacketDistributor.sendToServer(
             new CycleCraftingRecipeMessage(crafter.getBlockPos(), false)));
-        (cycleButtons[0] = addRenderableWidget(upBtn)).visible = false;
+        (cycleButtons[0] = addRenderableWidget(upBtn)).setVisible(false);
         SmallGuiButton dnBtn = new SmallGuiButton(1, leftPos + 144, topPos + 37, 15, 10, "\\/");
         dnBtn.setPressListener(b -> ClientPacketDistributor.sendToServer(
             new CycleCraftingRecipeMessage(crafter.getBlockPos(), true)));
-        (cycleButtons[1] = addRenderableWidget(dnBtn)).visible = false;
+        (cycleButtons[1] = addRenderableWidget(dnBtn)).setVisible(false);
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int iA, int jA, float fA) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         for (AbstractButton cycleButton : cycleButtons) {
-            cycleButton.visible = crafter.targetType != null;
+            cycleButton.setVisible(crafter.targetType != null);
         }
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);

@@ -11,8 +11,8 @@ public class DummySlot extends Slot {
     @Setter
     private boolean redirectCall = false;
 
-    public DummySlot(Container container, int i, int j, int k) {
-        super(container, i, j, k);
+    public DummySlot(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Override

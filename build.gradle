@@ -187,7 +187,7 @@ dependencies {
     // The full jar too, for the one internal class used: AECraftingCalculation runs AE2's own crafting
     // calculation to the end, which the API only offers spread over ticks.
     compileOnly "org.appliedenergistics:appliedenergistics2:$ae2_version"
-    localRuntime "org.appliedenergistics:appliedenergistics2:$ae2_version"
+    //localRuntime "org.appliedenergistics:appliedenergistics2:$ae2_version"
 
     compileOnly("com.refinedmods.refinedstorage:refinedstorage-neoforge:$rs_version") {
         transitive = false
@@ -200,9 +200,9 @@ dependencies {
     //}
 
     // The "forge" artifacts are CC: Tweaked's NeoForge build.
-    compileOnly "cc.tweaked:cc-tweaked-$minecraft_version-core-api:$cct_version"
-    compileOnly "cc.tweaked:cc-tweaked-$minecraft_version-common-api:$cct_version"
-    compileOnly "cc.tweaked:cc-tweaked-$minecraft_version-forge-api:$cct_version"
+    compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:$cct_version"
+    compileOnly "cc.tweaked:cc-tweaked-26.3-common-api:$cct_version"
+    compileOnly "cc.tweaked:cc-tweaked-26.3-forge-api:$cct_version"
     //localRuntime "cc.tweaked:cc-tweaked-$minecraft_version-forge:$cct_version"
 
     compileOnly "maven.modrinth:tesseract:$tesseract_version"

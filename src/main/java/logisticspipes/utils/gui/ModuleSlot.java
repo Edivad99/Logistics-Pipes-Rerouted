@@ -16,10 +16,10 @@ public class ModuleSlot extends RestrictedSlot {
     @Getter
     private final int moduleIndex;
 
-    public ModuleSlot(Container iinventory, int i, int j, int k, PipeLogisticsChassis pipe) {
-        super(iinventory, i, j, k, ItemModule.class);
+    public ModuleSlot(Container container, int slot, int x, int y, Section section, PipeLogisticsChassis pipe) {
+        super(container, slot, x, y, section, ItemModule.class);
         this.pipe = pipe;
-        moduleIndex = i;
+        moduleIndex = slot;
     }
 
     @Override

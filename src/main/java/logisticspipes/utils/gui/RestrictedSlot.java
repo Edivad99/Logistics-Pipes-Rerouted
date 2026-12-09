@@ -14,20 +14,20 @@ public class RestrictedSlot extends Slot {
     private final @Nullable Item item;
     private final @Nullable ISlotCheck slotCheck;
 
-    public RestrictedSlot(Container container, int slot, int x, int y, Class<? extends Item> itemClass) {
-        super(container, slot, x, y);
+    public RestrictedSlot(Container container, int slot, int x, int y, Section section, Class<? extends Item> itemClass) {
+        super(container, slot, x, y, section);
         this.item = null;
         slotCheck = itemStack -> !itemStack.isEmpty() && itemClass.isAssignableFrom(itemStack.getItem().getClass());
     }
 
-    public RestrictedSlot(Container container, int slot, int x, int y, Item item) {
-        super(container, slot, x, y);
+    public RestrictedSlot(Container container, int slot, int x, int y, Section section, Item item) {
+        super(container, slot, x, y, section);
         this.item = item;
         slotCheck = null;
     }
 
-    public RestrictedSlot(Container container, int slot, int x, int y, ISlotCheck slotCheck) {
-        super(container, slot, x, y);
+    public RestrictedSlot(Container container, int slot, int x, int y, Section section, ISlotCheck slotCheck) {
+        super(container, slot, x, y, section);
         item = null;
         this.slotCheck = slotCheck;
     }

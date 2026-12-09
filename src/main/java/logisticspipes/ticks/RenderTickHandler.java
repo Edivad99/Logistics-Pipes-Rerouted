@@ -82,7 +82,7 @@ public class RenderTickHandler {
             // 1.21.11 folded RenderStateShard and CompositeState into RenderSetup: the shards are
             // now named builder steps, and the two booleans that used to be
             // positional arguments of create() moved in here as well.
-            RenderSetup.builder(LPRenderTypes.GHOST_ENTITY_PIPELINE)
+            RenderSetup.nonOitBuilder(LPRenderTypes.GHOST_ENTITY_PIPELINE)
                 .affectsCrumbling()
                 .sortOnUpload()
                 .withTexture("Sampler0", texture)

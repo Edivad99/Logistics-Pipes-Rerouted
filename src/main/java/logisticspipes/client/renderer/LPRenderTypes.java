@@ -1,14 +1,13 @@
 package logisticspipes.client.renderer;
 
-import java.util.Optional;
-import java.util.OptionalDouble;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -18,28 +17,31 @@ import net.minecraft.util.Util;
 
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.textures.FilterMode;
 
 import logisticspipes.LPConstants;
 
 /**
- * The render pipelines and types LP's untextured world geometry draws through.
+ * The render pipelines and render types LP's own geometry draws through.
  *
- * <p>Up to 1.21.4 these draws set their own GL state — {@code RenderSystem.setShader},
- * {@code enableBlend}, {@code defaultBlendFunc}, {@code depthMask}, {@code disableDepthTest} —
- * and pushed the mesh straight to the GPU with {@code BufferUploader.drawWithShader}. 1.21.5
- * removed all of it: state is now declared once in a {@link RenderPipeline}, and geometry goes
- * through a {@link RenderType} and a buffer source. Both pipelines below reuse vanilla's
- * {@code core/position_color} shader through {@link RenderPipelines#DEBUG_FILLED_SNIPPET},
- * which already carries the translucent blend function and the POSITION_COLOR/QUADS format.</p>
+ * <p>A {@link RenderPipeline} declares the GPU state of a draw: shaders, bind groups, vertex
+ * format, blending, depth test and culling. A {@link RenderType} pairs a pipeline with the
+ * textures and the lightmap or overlay it samples, and is what geometry is submitted with.</p>
+ *
+ * <p>The pipelines start from the private snippets below, which set up the shader, its bind
+ * groups and the vertex format; each pipeline then adds its own blending, depth and culling.
+ * None of these render types takes part in order-independent transparency, so each one is built
+ * with {@link RenderSetup#nonOitBuilder} and only has the pipeline for the normal pass.</p>
  */
 public final class LPRenderTypes {
 
@@ -47,10 +49,63 @@ public final class LPRenderTypes {
     }
 
     /**
-     * Translucent and drawn from both sides, with the depth test off so the geometry draws over the
-     * world — what {@code RenderSystem.disableDepthTest()} bought the HUD's routing lasers.
+     * Flat coloured quads: {@code core/position_color}, translucent, depth-tested without writing
+     * depth, drawn from both sides.
      */
-    public static final RenderPipeline OVERLAY_PIPELINE = RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+    private static final RenderPipeline.Snippet DEBUG_FILLED_SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        .withVertexShader("core/position_color")
+        .withFragmentShader("core/position_color")
+        .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withCull(false)
+        .buildSnippet();
+
+    /** Textured particle quads: {@code core/particle}, sampling the texture and the lightmap, with fog. */
+    private static final RenderPipeline.Snippet PARTICLE_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/particle")
+        .withFragmentShader("core/particle")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER2)
+        .withVertexBinding(0, DefaultVertexFormat.PARTICLE)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .buildSnippet();
+
+    /**
+     * Entity-format quads: {@code core/entity}, sampling the texture and the lightmap, with fog and
+     * directional lighting.
+     */
+    private static final RenderPipeline.Snippet ENTITY_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/entity")
+        .withFragmentShader("core/entity")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .withBindGroupLayout(BindGroupLayouts.LIGHTING)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+        .buildSnippet();
+
+    /** Textured, tinted quads: {@code core/position_tex_color}, translucent. */
+    private static final RenderPipeline.Snippet GUI_TEXTURED_SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        .withVertexShader("core/position_tex_color")
+        .withFragmentShader("core/position_tex_color")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .buildSnippet();
+
+    /**
+     * Translucent and drawn from both sides, with the depth test off so the geometry draws over the
+     * world. Used by the HUD's routing lasers.
+     */
+    public static final RenderPipeline OVERLAY_PIPELINE = RenderPipeline.builder(DEBUG_FILLED_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/overlay"))
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
         .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
@@ -58,10 +113,10 @@ public final class LPRenderTypes {
         .build();
 
     /**
-     * The power lasers' textured, additive geometry: LP1 drew it with {@code GL_SRC_ALPHA, GL_ONE},
-     * depth writes off and culling off, since its crossed quads are seen from either face.
+     * The power lasers' textured geometry: additive blending ({@code SRC_ALPHA, ONE}), no depth
+     * writes, and no culling, since the beam's crossed quads are seen from either face.
      */
-    public static final RenderPipeline POWER_LASER_PIPELINE = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
+    public static final RenderPipeline POWER_LASER_PIPELINE = RenderPipeline.builder(PARTICLE_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/power_laser"))
         .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
@@ -69,24 +124,21 @@ public final class LPRenderTypes {
         .build();
 
     /**
-     * Additive particle blending with the depth buffer left alone -- what the spark particle used
-     * to get from {@code RenderStateShard.PARTICLE_SHADER} plus {@code LIGHTNING_TRANSPARENCY} plus
-     * {@code COLOR_WRITE}. Those shards are gone: shader, blend and write mask are pipeline
-     * properties now. {@code BlendFunction.LIGHTNING} is the same SRC_ALPHA/ONE function the
-     * lightning transparency shard applied.
+     * The spark particle: additive blending ({@code BlendFunction.LIGHTNING}, {@code SRC_ALPHA, ONE})
+     * with the depth test on and depth writes off, so sparks glow over each other without hiding
+     * what lies behind them.
      */
-    public static final RenderPipeline ADDITIVE_PARTICLE_PIPELINE = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
+    public static final RenderPipeline ADDITIVE_PARTICLE_PIPELINE = RenderPipeline.builder(PARTICLE_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/additive_particle"))
         .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
         .build();
 
     /**
-     * Translucent entity rendering with back-face culling left on -- vanilla's
-     * {@code ENTITY_TRANSLUCENT} turns culling off, which is the one thing the ghost pipe preview
-     * did not want.
+     * The ghost pipe preview: translucent entity rendering with back-face culling on, so only the
+     * faces turned towards the player are drawn and the preview's far side does not show through.
      */
-    public static final RenderPipeline GHOST_ENTITY_PIPELINE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+    public static final RenderPipeline GHOST_ENTITY_PIPELINE = RenderPipeline.builder(ENTITY_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/ghost_entity"))
         .withShaderDefine("ALPHA_CUTOUT", 0.1F)
         .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
@@ -94,8 +146,8 @@ public final class LPRenderTypes {
         .build();
 
     /**
-     * The high-speed tubes' own entity-cutout pipeline: vanilla's {@code ENTITY_CUTOUT} minus its
-     * {@code PER_FACE_LIGHTING} define, plus {@code NO_CARDINAL_LIGHTING}.
+     * The high-speed tubes: alpha-cutout entity rendering, drawn from both sides, with
+     * {@code NO_CARDINAL_LIGHTING} instead of per-face lighting.
      *
      * <p>The tube OBJs do not wind their faces consistently — the same reason {@code PipeQuadBaker}
      * bakes the pipe frame with {@code shade = false} — so which of a quad's two sides counts as
@@ -103,11 +155,11 @@ public final class LPRenderTypes {
      * and picks between the two by {@code gl_FrontFacing}, so on a no-cull draw an arbitrary
      * winding decides the brightness and one side of a tube comes out dark. Giving every vertex
      * the same normal cannot help: the shader negates it for whatever it calls the back face.
-     * {@code NO_CARDINAL_LIGHTING} drops the directional term altogether — the flat, unshaded
-     * result the pipe frame already gets, and the immediate-mode counterpart of
-     * {@code shade = false}. The lightmap still applies, so tubes still darken in the dark.</p>
+     * {@code NO_CARDINAL_LIGHTING} drops the directional term altogether, giving the same flat,
+     * unshaded result as the pipe frame's {@code shade = false}. The lightmap still applies, so
+     * tubes still darken in the dark.</p>
      */
-    public static final RenderPipeline TUBE_CUTOUT_PIPELINE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+    public static final RenderPipeline TUBE_CUTOUT_PIPELINE = RenderPipeline.builder(ENTITY_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/tube_cutout"))
         .withShaderDefine("ALPHA_CUTOUT", 0.1F)
         .withShaderDefine("NO_CARDINAL_LIGHTING")
@@ -117,12 +169,11 @@ public final class LPRenderTypes {
         .build();
 
     /**
-     * Textured, translucent, drawn over whatever is already there. Replaces
-     * {@code RenderType.guiTexturedOverlay}, which 1.21.6 removed along with every other
-     * {@code RenderType.gui*}: the side-config preview needs it outside a GuiGraphicsExtractor, so LP has to
-     * declare the pipeline itself.
+     * Textured, translucent, with the depth test off so it draws over whatever is already there.
+     * The side-config preview uses it to mark block faces in its 3D scene, which is drawn outside
+     * a {@code GuiGraphicsExtractor}.
      */
-    public static final RenderPipeline TEXTURED_OVERLAY_PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+    public static final RenderPipeline TEXTURED_OVERLAY_PIPELINE = RenderPipeline.builder(GUI_TEXTURED_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/textured_overlay"))
         .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
         .build();
@@ -130,11 +181,10 @@ public final class LPRenderTypes {
     /**
      * Flat coloured geometry for the world-space HUD panels: translucent, depth-tested so the world
      * still occludes them, but not depth-writing. The panels stack many coplanar layers within a
-     * fraction of a block, and letting each one write depth makes the next fail the depth test and
-     * come out stippled -- the problem the old GuiGraphicsExtractor path worked around by spreading the
-     * layers apart in z.
+     * fraction of a block, and letting each one write depth would make the next fail the depth
+     * test and come out stippled.
      */
-    public static final RenderPipeline HUD_FILL_PIPELINE = RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+    public static final RenderPipeline HUD_FILL_PIPELINE = RenderPipeline.builder(DEBUG_FILLED_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/hud_fill"))
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
@@ -142,19 +192,19 @@ public final class LPRenderTypes {
         .build();
 
     /** As {@link #HUD_FILL_PIPELINE}, textured. */
-    public static final RenderPipeline HUD_TEXTURED_PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+    public static final RenderPipeline HUD_TEXTURED_PIPELINE = RenderPipeline.builder(GUI_TEXTURED_SNIPPET)
         .withLocation(LPConstants.rl("pipeline/hud_textured"))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
         .withCull(false)
         .build();
 
     /**
-     * Culled cutout entity geometry on the block atlas. 26.2 removed {@code Sheets.cutoutBlockSheet()};
-     * this is what it returned.
+     * Culled alpha-cutout entity geometry on the block atlas, for pipe and block-entity parts drawn
+     * with block textures.
      */
     public static final RenderType CUTOUT_BLOCK_SHEET = RenderTypes.entityCutoutCull(TextureAtlas.LOCATION_BLOCKS);
 
-    /** As {@link #CUTOUT_BLOCK_SHEET}, for the removed {@code Sheets.translucentBlockSheet()}. */
+    /** As {@link #CUTOUT_BLOCK_SHEET}, translucent. */
     public static final RenderType TRANSLUCENT_BLOCK_SHEET =
         RenderTypes.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS);
 
@@ -165,41 +215,38 @@ public final class LPRenderTypes {
     public static final Function<Identifier, RenderType> POWER_LASER = Util.memoize(
         texture -> RenderType.create(
             LPConstants.rl("power_laser").toString(),
-            RenderSetup.builder(POWER_LASER_PIPELINE)
+            RenderSetup.nonOitBuilder(POWER_LASER_PIPELINE)
                 .withTexture("Sampler0", texture, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST))
                 .useLightmap()
                 .createRenderSetup()));
 
     public static final RenderType OVERLAY = RenderType.create(
         LPConstants.rl("overlay").toString(),
-        RenderSetup.builder(OVERLAY_PIPELINE)
+        RenderSetup.nonOitBuilder(OVERLAY_PIPELINE)
             .createRenderSetup());
 
-    /**
-     * Pipelines have to be handed to the pipeline registry before anything can draw through
-     * them; wired up from {@code ClientManager}.
-     */
+    /** Flat coloured geometry for the world-space HUD panels. */
     public static final RenderType HUD_FILL = RenderType.create(
         LPConstants.rl("hud_fill").toString(),
-        RenderSetup.builder(HUD_FILL_PIPELINE)
+        RenderSetup.nonOitBuilder(HUD_FILL_PIPELINE)
             .createRenderSetup());
 
     /** Textured HUD geometry bound to a given texture; memoized so each texture keeps one type. */
     public static final Function<Identifier, RenderType> HUD_TEXTURED = Util.memoize(
         texture -> RenderType.create(
             LPConstants.rl("hud_textured").toString(),
-            RenderSetup.builder(HUD_TEXTURED_PIPELINE)
+            RenderSetup.nonOitBuilder(HUD_TEXTURED_PIPELINE)
                 .withTexture("Sampler0", texture)
                 .createRenderSetup()));
 
     /**
-     * The tube body bound to its standalone PNG; memoized so each texture keeps one type.
-     * Mirrors vanilla's {@code entityCutout} render setup — only the pipeline differs.
+     * The tube body bound to its standalone PNG, with the lightmap, the overlay and the
+     * block-breaking animation; memoized so each texture keeps one type.
      */
     public static final Function<Identifier, RenderType> TUBE_CUTOUT = Util.memoize(
         texture -> RenderType.create(
             LPConstants.rl("tube_cutout").toString(),
-            RenderSetup.builder(TUBE_CUTOUT_PIPELINE)
+            RenderSetup.nonOitBuilder(TUBE_CUTOUT_PIPELINE)
                 .withTexture("Sampler0", texture)
                 .useLightmap()
                 .useOverlay()
@@ -210,7 +257,7 @@ public final class LPRenderTypes {
     public static final Function<Identifier, RenderType> TEXTURED_OVERLAY = Util.memoize(
         texture -> RenderType.create(
             LPConstants.rl("textured_overlay").toString(),
-            RenderSetup.builder(TEXTURED_OVERLAY_PIPELINE)
+            RenderSetup.nonOitBuilder(TEXTURED_OVERLAY_PIPELINE)
                 .withTexture("Sampler0", texture)
                 .createRenderSetup()));
 
@@ -219,11 +266,9 @@ public final class LPRenderTypes {
      * leaves the storage empty. For geometry LP draws after the level, outside the level's own
      * frame.
      *
-     * <p>Up to 26.2 this was {@code FeatureRenderDispatcher#renderAllFeatures(storage)}, which
-     * found its target through {@code RenderSystem}'s output overrides. 26.3 removed those: the
-     * caller prepares the frame and opens the render pass that names the textures to draw into,
-     * the way {@code GameRenderer} does for the item in hand. The dispatcher only has one frame,
-     * so this must not be called while the level's own frame is being rendered.</p>
+     * <p>The submitted geometry is prepared as a frame of the feature dispatcher, then drawn in a
+     * render pass on the main target's colour and depth textures. The dispatcher only has one
+     * frame, so this must not be called while the level's own frame is being rendered.</p>
      */
     public static void drawNow(SubmitNodeStorage storage) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -234,22 +279,26 @@ public final class LPRenderTypes {
             }
             try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
-                .createRenderPass(() -> "LogisticsPipes features", target.getColorTextureView(), Optional.empty(),
-                    target.getDepthTextureView(), OptionalDouble.empty())) {
+                .createRenderPass(() -> "LogisticsPipes features", RenderPassLayouts.COLOR_DEPTH,
+                    target.getColorTextureView(), target.getDepthTextureView())) {
                 RenderSystem.bindDefaultUniforms(renderPass);
                 FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
             }
         }
     }
 
+    /**
+     * Registers the pipelines so they are compiled ahead of time, for passes on a colour and
+     * depth target. Wired up from {@code ClientManager}.
+     */
     public static void register(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(POWER_LASER_PIPELINE);
-        event.registerPipeline(OVERLAY_PIPELINE);
-        event.registerPipeline(ADDITIVE_PARTICLE_PIPELINE);
-        event.registerPipeline(GHOST_ENTITY_PIPELINE);
-        event.registerPipeline(TUBE_CUTOUT_PIPELINE);
-        event.registerPipeline(TEXTURED_OVERLAY_PIPELINE);
-        event.registerPipeline(HUD_FILL_PIPELINE);
-        event.registerPipeline(HUD_TEXTURED_PIPELINE);
+        event.registerStaticPipeline(POWER_LASER_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(OVERLAY_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ADDITIVE_PARTICLE_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(GHOST_ENTITY_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(TUBE_CUTOUT_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(TEXTURED_OVERLAY_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(HUD_FILL_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(HUD_TEXTURED_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
     }
 }

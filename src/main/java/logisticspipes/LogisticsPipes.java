@@ -247,7 +247,7 @@ public class LogisticsPipes {
 
     @SubscribeEvent
     public void registerCommands(RegisterCommandsEvent event) {
-        LogisticsPipesCommand.register(event.getDispatcher(), event.getBuildContext());
+        LogisticsPipesCommand.register(event.getDispatcher());
     }
 
     public static boolean isTesting() {

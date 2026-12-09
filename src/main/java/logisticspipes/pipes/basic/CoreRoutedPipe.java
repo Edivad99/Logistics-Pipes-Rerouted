@@ -30,7 +30,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -112,6 +111,7 @@ import logisticspipes.transport.LPTravelingItem.LPTravelingItemServer;
 import logisticspipes.transport.PipeTransportLogistics;
 import logisticspipes.util.PipeConfigTools;
 import logisticspipes.utils.CacheHolder;
+import logisticspipes.utils.ExtraDataMenuProvider;
 import logisticspipes.utils.FluidIdentifierStack;
 import logisticspipes.utils.OrientationsUtil;
 import logisticspipes.utils.PlayerCollectionList;
@@ -831,11 +831,10 @@ public abstract class CoreRoutedPipe extends CoreUnroutedPipe
             if (!player.level().isClientSide()) {
                 if (permissions == null || permissions.allows(SecurityPermission.OPEN_NETWORK_MONITOR)) {
                     if (player instanceof ServerPlayer serverPlayer) {
-                        serverPlayer.openMenu(new SimpleMenuProvider(
-                                (containerId, inventory, viewer) ->
-                                    new PipeControllerMenu(containerId, inventory, this),
-                                Component.empty()),
-                            buffer -> buffer.writeBlockPos(getPos()));
+                        serverPlayer.openMenu(ExtraDataMenuProvider.of(
+                            (containerId, inventory, viewer) ->
+                                new PipeControllerMenu(containerId, inventory, this),
+                            buffer -> buffer.writeBlockPos(getPos())));
                     }
                 } else {
                     player.sendOverlayMessage(Component.translatable(Translations.Chat.PERMISSION_DENIED));

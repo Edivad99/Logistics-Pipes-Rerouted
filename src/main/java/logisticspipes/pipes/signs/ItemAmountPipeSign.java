@@ -5,11 +5,9 @@ import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -25,6 +23,7 @@ import logisticspipes.routing.ExitRoute;
 import logisticspipes.routing.IRouter;
 import logisticspipes.routing.PipeRoutingConnectionType;
 import logisticspipes.routing.ServerRouter;
+import logisticspipes.utils.ExtraDataMenuProvider;
 import logisticspipes.utils.ISimpleInventoryEventHandler;
 import logisticspipes.utils.item.ItemIdentifier;
 import logisticspipes.utils.item.ItemIdentifierInventory;
@@ -66,13 +65,12 @@ public final class ItemAmountPipeSign implements IPipeSign, ISimpleInventoryEven
     @Override
     public void activate(Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(new SimpleMenuProvider(
-                    (containerId, inventory, _) -> new ItemAmountSignMenu(containerId, inventory, pipe, dir),
-                    Component.empty()),
+            serverPlayer.openMenu(ExtraDataMenuProvider.of(
+                (containerId, inventory, _) -> new ItemAmountSignMenu(containerId, inventory, pipe, dir),
                 buffer -> {
                     buffer.writeBlockPos(pipe.getPos());
                     Direction.STREAM_CODEC.encode(buffer, dir);
-                });
+                }));
         }
     }
 

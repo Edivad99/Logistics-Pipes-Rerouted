@@ -10,13 +10,14 @@ public class StaticRestrictedSlot extends RestrictedSlot {
 
     int limit;
 
-    public StaticRestrictedSlot(Container iinventory, int i, int j, int k, Item item, int stackLimit) {
-        super(iinventory, i, j, k, item);
+    public StaticRestrictedSlot(Container container, int slot, int x, int y, Section section, Item item, int stackLimit) {
+        super(container, slot, x, y, section, item);
         limit = stackLimit;
     }
 
-    public StaticRestrictedSlot(Container iinventory, int i, int j, int k, ISlotCheck slotCheck, int stackLimit) {
-        super(iinventory, i, j, k, slotCheck);
+    public StaticRestrictedSlot(Container container, int slot, int x, int y, Section section, ISlotCheck slotCheck,
+        int stackLimit) {
+        super(container, slot, x, y, section, slotCheck);
         limit = stackLimit;
     }
 

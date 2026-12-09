@@ -85,7 +85,7 @@ public class PipeControllerScreen extends LogisticsBaseTabGuiScreen<PipeControll
             for (int i = 0; i < upgradeConfig.length; i++) {
                 upgradeConfig[i] = addRenderableWidget(
                     new SmallGuiButton(20 + i, leftPos + 13 + x, topPos + 61 + y, 10, 10, "!"));
-                upgradeConfig[i].visible = pipe.getOriginalUpgradeManager().hasGuiUpgrade(i);
+                upgradeConfig[i].setVisible(pipe.getOriginalUpgradeManager().hasGuiUpgrade(i));
                 x += 18;
                 if (x > 160 && y == 0) {
                     x = 0;
@@ -98,7 +98,7 @@ public class PipeControllerScreen extends LogisticsBaseTabGuiScreen<PipeControll
         public void checkButton(AbstractButton button, boolean isTabActive) {
             super.checkButton(button, isTabActive);
             for (int i = 0; i < upgradeConfig.length; i++) {
-                upgradeConfig[i].visible &= pipe.getOriginalUpgradeManager().hasGuiUpgrade(i);
+                upgradeConfig[i].setVisible(upgradeConfig[i].isVisible() && pipe.getOriginalUpgradeManager().hasGuiUpgrade(i));
             }
         }
 

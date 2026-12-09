@@ -84,7 +84,7 @@ public class SelectItemOutOfList extends SubGuiScreen implements IItemSearch {
     }
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float par3) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
         ItemTooltip tip = itemDisplay != null ? itemDisplay.getToolTip() : null;
         if (tip != null) {
             guiGraphics.setTooltipForNextFrame(minecraft.font, tip.stack(), tip.screenX(), tip.screenY());
@@ -92,11 +92,11 @@ public class SelectItemOutOfList extends SubGuiScreen implements IItemSearch {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         guiGraphics.text(font, Component.translatable(Translations.Screen.SELECT_TYPE),
             guiLeft + 8, guiTop + 6, 0xFF404040, false);

@@ -313,7 +313,7 @@ public abstract class DummyMenu extends AbstractContainerMenu implements IJeiScr
                 } else if (stack.getCount() > 1) {
                     stack.shrink(1);
                 }
-                stack.setCount(Math.min(slot.getMaxStackSize(), Math.max(1, stack.getCount())));
+                stack.setCount(Math.clamp(stack.getCount(), 1, slot.getMaxStackSize()));
                 slot.set(stack);
             }
             return;
@@ -415,105 +415,105 @@ public abstract class DummyMenu extends AbstractContainerMenu implements IJeiScr
         return super.addSlot(slot);
     }
 
-    protected Slot addRestrictedSlot(int slotId, Container inventory, int xCoord, int yCoord, @Nullable Item item) {
-        return addSlot(new RestrictedSlot(inventory, slotId, xCoord, yCoord, item));
+    protected Slot addRestrictedSlot(Container container, int slot, int x, int y, Slot.Section section, @Nullable Item item) {
+        return addSlot(new RestrictedSlot(container, slot, x, y, section, item));
     }
 
-    protected Slot addRestrictedSlot(int slotId, Container inventory, int xCoord, int yCoord, ISlotCheck slotCheck) {
-        return addSlot(new RestrictedSlot(inventory, slotId, xCoord, yCoord, slotCheck));
+    protected Slot addRestrictedSlot(Container container, int slot, int x, int y, Slot.Section section, ISlotCheck slotCheck) {
+        return addSlot(new RestrictedSlot(container, slot, x, y, section, slotCheck));
     }
 
     /** A slot that shows a stack without holding one, for filters and recipe grids. */
-    protected Slot addDummySlot(int slotId, Container inventory, int xCoord, int yCoord) {
-        return addSlot(new DummySlot(inventory, slotId, xCoord, yCoord));
+    protected Slot addDummySlot(Container container, int slot, int x, int y, Slot.Section section) {
+        return addSlot(new DummySlot(container, slot, x, y, section));
     }
 
-    protected Slot addFuzzyDummySlot(int slotId, Container inventory, int xCoord, int yCoord, IBitSet fuzzyFlags) {
-        return addSlot(new FuzzyDummySlot(inventory, slotId, xCoord, yCoord, fuzzyFlags));
+    protected Slot addFuzzyDummySlot(Container container, int slot, int x, int y, Slot.Section section, IBitSet fuzzyFlags) {
+        return addSlot(new FuzzyDummySlot(container, slot, x, y, section, fuzzyFlags));
     }
 
-    protected Slot addFuzzyDummySlot(int slotId, Container inventory, int xCoord, int yCoord, IBitSet fuzzyFlags,
-        EnumSet<FuzzyFlag> usedFlags) {
-        return addSlot(new FuzzyDummySlot(inventory, slotId, xCoord, yCoord, fuzzyFlags, usedFlags));
+    protected Slot addFuzzyDummySlot(Container container, int slot, int x, int y, Slot.Section section,
+        IBitSet fuzzyFlags, EnumSet<FuzzyFlag> usedFlags) {
+        return addSlot(new FuzzyDummySlot(container, slot, x, y, section, fuzzyFlags, usedFlags));
     }
 
     /** The player's hotbar, shown but not reachable -- the screen only needs to display it. */
-    protected void addRestrictedHotbarForPlayerInventory(Inventory inventory, int xOffset, int yOffset) {
+    protected void addRestrictedHotbarForPlayerInventory(Inventory inventory, int x, int y) {
         for (int slot = 0; slot < 9; slot++) {
-            addSlot(new UnmodifiableSlot(inventory, slot, xOffset + slot * 18, yOffset));
+            addSlot(new UnmodifiableSlot(inventory, slot, x + slot * 18, y, Slot.Section.HOTBAR));
         }
     }
 
     /** The player's armour, likewise shown but not reachable. */
-    protected void addRestrictedArmorForPlayerInventory(Inventory inventory, int xOffset, int yOffset) {
+    protected void addRestrictedArmorForPlayerInventory(Inventory inventory, int x, int y) {
         for (int slot = 0; slot < 4; slot++) {
-            addSlot(new UnmodifiableSlot(inventory, slot + 36, xOffset, yOffset - slot * 18));
+            addSlot(new UnmodifiableSlot(inventory, slot + 36, x, y - slot * 18, Slot.Section.EQUIPMENT));
         }
     }
 
     /** A slot that shows a fluid as its item form, and is never taken from. */
-    protected Slot addFluidSlot(int slotId, Container inventory, int xCoord, int yCoord) {
-        return addSlot(new FluidSlot(inventory, slotId, xCoord, yCoord));
+    protected Slot addFluidSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        return addSlot(new FluidSlot(container, slot, x, y, section));
     }
 
     /** A slot the player can take from but not put into, such as a crafting result. */
-    protected Slot addUnmodifiableSlot(int slotId, Container inventory, int xCoord, int yCoord) {
-        return addSlot(new UnmodifiableSlot(inventory, slotId, xCoord, yCoord));
+    protected Slot addUnmodifiableSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        return addSlot(new UnmodifiableSlot(container, slot, x, y, section));
     }
 
-    protected Slot addFuzzyUnmodifiableSlot(int slotId, Container inventory, int xCoord, int yCoord,
+    protected Slot addFuzzyUnmodifiableSlot(Container inventory, int slot, int x, int y, Slot.Section section,
         IBitSet fuzzyFlags) {
-        return addSlot(new FuzzyUnmodifiableSlot(inventory, slotId, xCoord, yCoord, fuzzyFlags));
+        return addSlot(new FuzzyUnmodifiableSlot(inventory, slot, x, y, section, fuzzyFlags));
     }
 
     /** A slot whose click is answered by the pipe rather than by moving the stack. */
-    protected Slot addCallableSlotHandler(int slotId, Container inventory, int xCoord, int yCoord,
+    protected Slot addCallableSlotHandler(Container container, int slot, int x, int y, Slot.Section section,
         ISlotClick handler) {
-        return addSlot(new HandleableSlot(inventory, slotId, xCoord, yCoord, handler));
+        return addSlot(new HandleableSlot(container, slot, x, y, section, handler));
     }
 
     /** A slot holding one of a pipe's sneaky upgrades, which live in their own inventory. */
-    protected Slot addSneakyUpgradeSlot(int slotId, UpgradeManager manager, int upgradeSlotId, int xCoord,
-        int yCoord, ISlotCheck slotCheck) {
-        Slot slot = addSlot(new SneakyUpgradeSlot(manager, upgradeSlotId, slotId, xCoord, yCoord, slotCheck));
-        transferTop.add(slot);
-        return slot;
+    protected Slot addSneakyUpgradeSlot(UpgradeManager manager, int upgradeSlotId, int slot, int x, int y,
+        Slot.Section section, ISlotCheck slotCheck) {
+        Slot upgradeSlot = addSlot(new SneakyUpgradeSlot(manager, upgradeSlotId, slot, x, y, section, slotCheck));
+        transferTop.add(upgradeSlot);
+        return upgradeSlot;
     }
 
     /** A restricted slot that also caps how much it holds. */
-    protected Slot addStaticRestrictedSlot(int slotId, Container inventory, int xCoord, int yCoord,
+    protected Slot addStaticRestrictedSlot(Container container, int slot, int x, int y, Slot.Section section,
         ISlotCheck slotCheck, int stackLimit) {
-        return addSlot(new StaticRestrictedSlot(inventory, slotId, xCoord, yCoord, slotCheck, stackLimit));
+        return addSlot(new StaticRestrictedSlot(container, slot, x, y, section, slotCheck, stackLimit));
     }
 
     /** A chassis module slot, which writes the module's settings back into the item when taken. */
-    protected Slot addModuleSlot(int slotId, Container inventory, int xCoord, int yCoord,
+    protected Slot addModuleSlot(Container container, int slot, int x, int y, Slot.Section section,
         PipeLogisticsChassis pipe) {
-        Slot slot = addSlot(new ModuleSlot(inventory, slotId, xCoord, yCoord, pipe));
-        transferTop.add(slot);
-        return slot;
+        Slot moduleSlot = addSlot(new ModuleSlot(container, slot, x, y, section, pipe));
+        transferTop.add(moduleSlot);
+        return moduleSlot;
     }
 
     /** A slot holding one of a module's or a pipe's upgrades. */
-    protected Slot addUpgradeSlot(int slotId, ISlotUpgradeManager manager, int upgradeSlotId, int xCoord,
-        int yCoord, ISlotCheck slotCheck) {
-        Slot slot = addSlot(new UpgradeSlot(manager, upgradeSlotId, slotId, xCoord, yCoord, slotCheck));
-        transferTop.add(slot);
-        return slot;
+    protected Slot addUpgradeSlot(ISlotUpgradeManager manager, int slot, int x, int y, Slot.Section section,
+        int upgradeSlotId, ISlotCheck slotCheck) {
+        Slot upgradeSlot = addSlot(new UpgradeSlot(manager, slot, x, y, section, upgradeSlotId, slotCheck));
+        transferTop.add(upgradeSlot);
+        return upgradeSlot;
     }
 
     /** An ordinary slot, which quick-move can also reach. */
-    protected Slot addNormalSlot(int slotId, Container inventory, int xCoord, int yCoord) {
-        Slot slot = addSlot(new Slot(inventory, slotId, xCoord, yCoord));
-        transferTop.add(slot);
-        return slot;
+    protected Slot addNormalSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        Slot newSlot = addSlot(new Slot(container, slot, x, y, section));
+        transferTop.add(newSlot);
+        return newSlot;
     }
 
     protected void addNormalSlotsForPlayerInventory(Inventory inventory, int xOffset, int yOffset) {
         // Player "backpack"
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                Slot slot = new Slot(inventory, column + row * 9 + 9, xOffset + column * 18, yOffset + row * 18);
+                Slot slot = new Slot(inventory, column + row * 9 + 9, xOffset + column * 18, yOffset + row * 18, Slot.Section.INVENTORY);
                 addSlot(slot);
                 transferBottom.add(slot);
             }
@@ -521,7 +521,7 @@ public abstract class DummyMenu extends AbstractContainerMenu implements IJeiScr
 
         // Player "hotbar"
         for (int row = 0; row < 9; row++) {
-            Slot slot = new Slot(inventory, row, xOffset + row * 18, yOffset + 58);
+            Slot slot = new Slot(inventory, row, xOffset + row * 18, yOffset + 58, Slot.Section.INVENTORY);
             addSlot(slot);
             transferBottom.add(slot);
         }

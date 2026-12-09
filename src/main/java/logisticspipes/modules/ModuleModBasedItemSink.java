@@ -182,7 +182,7 @@ public class ModuleModBasedItemSink extends LogisticsModule
     @Override
     public void writeMenuData(RegistryFriendlyByteBuf buffer) {
         TagValueOutput moduleOutput = TagValueOutput.createWithContext(
-            ProblemReporter.DISCARDING, buffer.registryAccess());
+            ProblemReporter.DISCARDING, buffer.registries());
         serialize(moduleOutput);
         buffer.writeNbt(moduleOutput.buildResult());
     }

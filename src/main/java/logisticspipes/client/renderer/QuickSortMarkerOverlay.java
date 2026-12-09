@@ -4,8 +4,8 @@ import java.util.Collection;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -47,7 +47,7 @@ public final class QuickSortMarkerOverlay {
                 continue;
             }
             if (marked.contains(slot.index)) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SELECTION,
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SELECTION,
                         SPRITE_WIDTH, SPRITE_HEIGHT, INSET, INSET,
                         screen.getLeftPos() + slot.x - 3,
                         screen.getTopPos() + slot.y - 3,

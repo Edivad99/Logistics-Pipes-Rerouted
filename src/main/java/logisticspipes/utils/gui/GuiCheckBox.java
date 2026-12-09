@@ -3,10 +3,10 @@ package logisticspipes.utils.gui;
 import java.util.function.Consumer;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -39,12 +39,14 @@ public class GuiCheckBox extends AbstractButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (visible) {
+            int mouseX = guiGraphics.mouseX();
+            int mouseY = guiGraphics.mouseY();
             boolean hover = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
             Identifier tex = LPConstants.rl(
                 "textures/gui/checkbox-" + (state ? "on" : "out") + (hover ? "-mouse" : "") + ".png");
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, tex, getX(), getY(), 0, 0, width, height, width, height);
+            guiGraphics.blit(GuiPipeline.TEXTURED, tex, getX(), getY(), 0, 0, width, height, width, height);
         }
     }
 

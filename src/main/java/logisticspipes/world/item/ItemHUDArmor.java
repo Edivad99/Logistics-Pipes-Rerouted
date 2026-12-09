@@ -1,10 +1,8 @@
 package logisticspipes.world.item;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +12,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 
 import logisticspipes.api.IHUDArmor;
+import logisticspipes.utils.ExtraDataMenuProvider;
 import logisticspipes.world.inventory.HudSettingsMenu;
 
 public class ItemHUDArmor extends Item implements IHUDArmor {
@@ -48,10 +47,9 @@ public class ItemHUDArmor extends Item implements IHUDArmor {
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer) {
                 final int slot = player.getInventory().getSelectedSlot();
-                serverPlayer.openMenu(new SimpleMenuProvider(
-                                (containerId, inventory, viewer) -> new HudSettingsMenu(containerId, inventory, slot),
-                                Component.empty()),
-                        buffer -> buffer.writeVarInt(slot));
+                serverPlayer.openMenu(ExtraDataMenuProvider.of(
+                        (containerId, inventory, viewer) -> new HudSettingsMenu(containerId, inventory, slot),
+                        buffer -> buffer.writeVarInt(slot)));
             }
         }
     }

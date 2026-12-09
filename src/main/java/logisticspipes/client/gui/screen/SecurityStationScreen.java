@@ -77,7 +77,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
         btnMinusMinus.setPressListener(b -> ClientPacketDistributor.sendToServer(
             new SecurityCardActionMessage(tile.getBlockPos(), CardAction.CLEAR)));
         addRenderableWidget(btnMinusMinus);
-        btnMinusMinus.visible = false;
+        btnMinusMinus.setVisible(false);
         btnMinus = new SmallGuiButton(1, leftPos + 10, topPos + 139, 30, 20, "-");
         btnMinus.setPressListener(b -> ClientPacketDistributor.sendToServer(
             new SecurityCardActionMessage(tile.getBlockPos(), CardAction.TAKE_ONE)));
@@ -90,7 +90,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
         btnPlusPlus.setPressListener(b -> ClientPacketDistributor.sendToServer(
             new SecurityCardActionMessage(tile.getBlockPos(), CardAction.GIVE_STACK)));
         addRenderableWidget(btnPlusPlus);
-        btnPlusPlus.visible = false;
+        btnPlusPlus.setVisible(false);
         btnOpen = new SmallGuiButton(4, leftPos + 241, topPos + 217, 30, 10,
             Component.translatable(Translations.Screen.OPEN));
         btnOpen.setPressListener(b -> {
@@ -117,8 +117,8 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
         addRenderableWidget(btnEditTable);
         // ComputerCraft not available on 1.20.1 (former dummy isCC() was always false) — CC widgets only in DEBUG.
         if (!LogisticsPipes.isDEBUG()) {
-            checkAllowCC.visible = false;
-            btnEditTable.visible = false;
+            checkAllowCC.setVisible(false);
+            btnEditTable.setVisible(false);
         }
         btnAuthorize = new SmallGuiButton(7, leftPos + 55, topPos + 95, 70, 20,
             Component.translatable(Translations.Screen.SECURITY_STATION_AUTHORIZE));
@@ -166,7 +166,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 11, topPos + 176);
         LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 81, topPos + 140);
@@ -201,8 +201,8 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(font, Component.translatable(Translations.Screen.SECURITY_STATION_TITLE), 105, 10,
             0xFF404040, false);
         guiGraphics.text(font, tile.getSecId() == null ? "null" : tile.getSecId().toString(), 32, 25, 0xFF404040,

@@ -9,7 +9,7 @@ import java.util.Objects;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -195,7 +195,7 @@ public class LogisticsHUDRenderer {
         if (displayHUD() && displayCross) {
             int width = mc.getWindow().getGuiScaledWidth();
             int height = mc.getWindow().getGuiScaledHeight();
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, CROSSHAIR_SPRITE, (width - 15) / 2,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, CROSSHAIR_SPRITE, (width - 15) / 2,
                 (height - 15) / 2, 15, 15, 0xFF000000);
         }
     }

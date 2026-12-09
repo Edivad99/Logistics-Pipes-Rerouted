@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -147,14 +148,12 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     }
 
     /**
-     * Vanilla decides whether a click counts as outside the GUI -- which is what throws the carried
-     * stack away -- from the fields rather than from the getters above, so it needs its own
-     * override.
+     * Whether a click lands outside the panel -- which is what throws the carried stack away.
      */
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-        return mouseX < guiLeft || mouseY < guiTop
-            || mouseX >= guiLeft + panelWidth || mouseY >= guiTop + panelHeight;
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        return mouseX < leftPos || mouseY < topPos
+            || mouseX >= leftPos + panelWidth || mouseY >= topPos + panelHeight;
     }
 
     @Override
@@ -163,6 +162,8 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
         buttonList.clear();
         leftPos = width / 2 - panelWidth / 2 + xCenterOffset;
         topPos = height / 2 - panelHeight / 2 + yCenterOffset;
+        // super.init() placed the slot widgets against vanilla's panel position; place them against LP's.
+        updateSlotWidgets();
 
         right = width / 2 + panelWidth / 2 + xCenterOffset;
         bottom = height / 2 + panelHeight / 2 + yCenterOffset;
@@ -209,9 +210,9 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
      * underneath them without any ordering care of LP's own.
      */
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        extractGuiBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        extractGuiBackground(guiGraphics);
     }
 
     /**
@@ -225,25 +226,25 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
      * <p>Same name and argument order as {@code SubGuiScreen.extractGuiBackground}, which is the
      * matching hook on the popup side.</p>
      */
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         renderExtensions(guiGraphics);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        currentDrawScreenMouseX = mouseX;
-        currentDrawScreenMouseY = mouseY;
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        currentDrawScreenMouseX = guiGraphics.mouseX();
+        currentDrawScreenMouseY = guiGraphics.mouseY();
         checkButtons();
         if (subGui != null) {
-            // The mouse is reported as (0,0) so nothing underneath the popup highlights or shows a
+            // The mouse is hidden from the screen underneath, so nothing there highlights or shows a
             // tooltip while the popup has the pointer.
-            super.extractRenderState(guiGraphics, 0, 0, partialTicks);
-            subGui.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            guiGraphics.extractWithoutMouse(() -> super.extractRenderState(guiGraphics));
+            subGui.extractRenderState(guiGraphics);
         } else {
-            super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            super.extractRenderState(guiGraphics);
             for (IRenderSlot slot : slots) {
-                int localMouseX = mouseX - leftPos;
-                int localMouseY = mouseY - topPos;
+                int localMouseX = guiGraphics.mouseX() - leftPos;
+                int localMouseY = guiGraphics.mouseY() - topPos;
                 int mouseXMax = localMouseX - slot.getSize();
                 int mouseYMax = localMouseY - slot.getSize();
                 if (slot.getXPos() < localMouseX && slot.getXPos() > mouseXMax && slot.getYPos() < localMouseY
@@ -252,13 +253,13 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
                         if (slot.getToolTipText() != null && !slot.getToolTipText().isEmpty()) {
                             ArrayList<String> list = new ArrayList<>();
                             list.add(slot.getToolTipText());
-                            LPGuiGraphics.drawToolTip(guiGraphics, mouseX, mouseY, list, ChatFormatting.WHITE);
+                            LPGuiGraphics.drawToolTip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), list,
+                                ChatFormatting.WHITE);
                         }
                     }
                 }
             }
-            this.extractTooltip(guiGraphics, mouseX, mouseY);
-            renderToolTips(guiGraphics, mouseX, mouseY, partialTicks);
+            renderToolTips(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
         }
         Runnable run = renderAtTheEnd.poll();
         while (run != null) {
@@ -272,22 +273,14 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
         extensionControllerRight.render(guiGraphics, leftPos + panelWidth, topPos);
     }
 
-    /**
-     * Vanilla's per-slot entry point. LP1 hooked the equivalent {@code drawSlot(Slot)} to skip slots that are
-     * covered by an open GUI extension and to stamp the fuzzy-flag markers on top; the 1.20.1 port left that
-     * method behind as dead code, so neither happened and every slot of the container got drawn.
-     */
+    /** Gives every slot of the menu an {@link LPSlotWidget}, so the screen decides which slots are present. */
     @Override
-    protected void extractSlot(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY) {
-        if (!shouldRenderSlot(slot)) {
-            return;
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new LPSlotWidget(slot));
         }
-        super.extractSlot(guiGraphics, slot, mouseX, mouseY);
-        // The fuzzy markers and their hover panel belong to the screen underneath, so they stay hidden while a
-        // popup is up -- otherwise they would draw over it.
-        if (subGui == null) {
-            onRenderSlot(guiGraphics, slot);
-        }
+        setSlotWidgets(widgets);
     }
 
     /**
@@ -299,13 +292,11 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     }
 
     /**
-     * Vanilla routes every slot hit-test through here: the hover highlight in {@code render}, and
-     * {@code findSlot}, which backs slot clicks, releases and drags. Filtering it in one place is what keeps a
-     * hidden slot from staying hoverable and clickable where it is not drawn.
+     * Whether the cursor is on {@code slot}: the slot must be present, and the cursor inside the same 18x18
+     * area its {@link SlotWidget} reacts to. Coordinates are screen coordinates.
      */
-    @Override
     protected boolean isHovering(Slot slot, double mouseX, double mouseY) {
-        return shouldRenderSlot(slot) && super.isHovering(slot, mouseX, mouseY);
+        return shouldRenderSlot(slot) && isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY);
     }
 
     private void onRenderSlot(GuiGraphicsExtractor guiGraphics, Slot slot) {
@@ -423,6 +414,37 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     }
 
     /**
+     * A slot widget that follows {@link #shouldRenderSlot}: while its slot is not present the widget is not
+     * visible, so it is neither drawn nor highlighted, shows no tooltip, and takes no hover, click or drag.
+     * After drawing the slot it adds the fuzzy-flag markers; they belong to the screen underneath, so they
+     * stay hidden while a popup is up -- otherwise they would draw over it.
+     */
+    private class LPSlotWidget extends SlotWidget {
+
+        LPSlotWidget(Slot slot) {
+            super(slot, LogisticsBaseGuiScreen.this.minecraft, imageWidth, leftPos, topPos,
+                SlotWidget.defaultTooltip(LogisticsBaseGuiScreen.this.minecraft));
+        }
+
+        @Override
+        public boolean isVisible() {
+            return super.isVisible() && shouldRenderSlot(slot());
+        }
+
+        @Override
+        protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+            super.extractWidgetRenderState(guiGraphics);
+            if (slot().isActive() && subGui == null) {
+                // The markers are laid out relative to the panel, like the slot's own position.
+                guiGraphics.pose().pushMatrix();
+                guiGraphics.pose().translate(leftPos, topPos);
+                onRenderSlot(guiGraphics, slot());
+                guiGraphics.pose().popMatrix();
+            }
+        }
+    }
+
+    /**
      * The areas this screen paints outside its own panel, so JEI can move its ingredient list out
      * of the way. Only the side extension panels for now; they are the only thing drawn outside.
      */
@@ -435,10 +457,10 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     protected void checkButtons() {
         for (AbstractWidget button : buttonList) {
             if (extensionControllerLeft.renderButtonControlled(button)) {
-                button.visible = extensionControllerLeft.renderButton(button);
+                button.setVisible(extensionControllerLeft.renderButton(button));
             }
             if (extensionControllerRight.renderButtonControlled(button)) {
-                button.visible = extensionControllerRight.renderButton(button);
+                button.setVisible(extensionControllerRight.renderButton(button));
             }
         }
     }
@@ -467,12 +489,12 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        if (mouseX < leftPos) {
-            extensionControllerLeft.mouseOver(mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        if (guiGraphics.mouseX() < leftPos) {
+            extensionControllerLeft.mouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         }
-        if (mouseX > leftPos + panelWidth) {
-            extensionControllerRight.mouseOver(mouseX, mouseY);
+        if (guiGraphics.mouseX() > leftPos + panelWidth) {
+            extensionControllerRight.mouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         }
         for (IRenderSlot slot : slots) {
             if (slot instanceof IItemTextureRenderSlot itemTextureRenderSlot) {
@@ -619,7 +641,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
 
     private boolean mouseCanPressButton(int par1, int par2) {
         for (AbstractWidget b : buttonList) {
-            if (b.visible && b.isMouseOver(par1, par2)) {
+            if (b.isVisible() && b.isMouseOver(par1, par2)) {
                 return true;
             }
         }

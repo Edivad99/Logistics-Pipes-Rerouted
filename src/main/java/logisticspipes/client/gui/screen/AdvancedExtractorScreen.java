@@ -1,7 +1,7 @@
 package logisticspipes.client.gui.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -60,17 +60,17 @@ public class AdvancedExtractorScreen extends ModuleBaseScreen<AdvancedExtractorM
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(minecraft.font, advancedExtractor.getFilterInventory().getName(), 8, 6, 0xFF404040, false);
         guiGraphics.text(minecraft.font, "Inventory", 8, panelHeight - 92, 0xFF404040, false);
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         // texture: LogisticsBaseGuiScreen.ITEMSINK
         int j = leftPos;
         int k = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LogisticsBaseGuiScreen.ITEMSINK, j, k, 0.0f, 0.0f, panelWidth,
+        guiGraphics.blit(GuiPipeline.TEXTURED, LogisticsBaseGuiScreen.ITEMSINK, j, k, 0.0f, 0.0f, panelWidth,
             panelHeight, 256, 256);
     }
 

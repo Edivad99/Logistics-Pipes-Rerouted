@@ -1,6 +1,7 @@
 package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -19,7 +20,7 @@ public class FreqCardMenu extends DummyMenu {
     public FreqCardMenu(int containerId, Inventory inventory, IFreqCardHolder pipe) {
         super(LPMenuTypes.FREQ_CARD.get(), containerId, inventory.player, ((CoreUnroutedPipe) pipe).getContainer());
         this.pipe = pipe;
-        addRestrictedSlot(0, pipe.getFreqCardInventory(), 82, 15, LPItems.ITEM_CARD.get());
+        addRestrictedSlot(pipe.getFreqCardInventory(), 0, 82, 15, Slot.Section.CONTAINER, LPItems.ITEM_CARD.get());
         addNormalSlotsForPlayerInventory(inventory, 10, 45);
     }
 }

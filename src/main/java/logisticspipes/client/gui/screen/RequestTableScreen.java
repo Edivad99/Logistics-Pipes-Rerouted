@@ -177,9 +177,9 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
         macroButton.active = false;
 
         (cycleButtons[0] = addRenderableWidget(
-            wire(new SmallGuiButton(21, leftPos + 124, topPos + 30, 15, 10, "⏶"), 21))).visible = false;
+            wire(new SmallGuiButton(21, leftPos + 124, topPos + 30, 15, 10, "⏶"), 21))).setVisible(false);
         (cycleButtons[1] = addRenderableWidget(
-            wire(new SmallGuiButton(22, leftPos + 124, topPos + 42, 15, 10, "⏷"), 22))).visible = false;
+            wire(new SmallGuiButton(22, leftPos + 124, topPos + 42, 15, 10, "⏷"), 22))).setVisible(false);
 
         if (search == null) {
             search = new InputBar(font, this, leftPos + 205, bottom - 78, 200, 15);
@@ -203,18 +203,19 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
                 widget.setX(widget.getX() + 105);
             }
             hideShowButton.setX(hideShowButton.getX() + 90);
+            updateScreenPositions();
             hideShowButton.setMessage(Component.translatable(Translations.Screen.ORDERER_SHOW));
             for (AbstractWidget widget : hideWhileSmall) {
-                widget.visible = false;
+                widget.setVisible(false);
             }
-            macroButton.visible = false;
+            macroButton.setVisible(false);
         }
     }
 
     @Override
-    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         for (AbstractButton cycleButton : cycleButtons) {
-            cycleButton.visible = table.targetType != null;
+            cycleButton.setVisible(table.targetType != null);
         }
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right - (showRequest ? 0 : 105), bottom, 0.0f,
             true);
@@ -480,12 +481,14 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
                 }
                 hideShowButton.setX(hideShowButton.getX() + 90);
             }
+            // The slot widgets follow the panel's new left edge.
+            updateScreenPositions();
             hideShowButton.setMessage(Component.translatable(
                 showRequest ? Translations.Screen.ORDERER_HIDE : Translations.Screen.ORDERER_SHOW));
             for (AbstractWidget widget : hideWhileSmall) {
-                widget.visible = showRequest;
+                widget.setVisible(showRequest);
             }
-            macroButton.visible = showRequest;
+            macroButton.setVisible(showRequest);
             orderIdForButton = -1;
         } else if (id == 100) {
             extensionControllerLeft.retract();
@@ -566,8 +569,8 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
     }
 
     @Override
-    public void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    public void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         if (super.hasSubGui()) {
             return;
         }

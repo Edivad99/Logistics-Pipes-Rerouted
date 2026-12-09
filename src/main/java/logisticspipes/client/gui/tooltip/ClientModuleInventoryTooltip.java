@@ -6,8 +6,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -91,7 +91,7 @@ public class ClientModuleInventoryTooltip implements ClientTooltipComponent {
         for (int index = 0; index < items.size(); index++) {
             int slotX = x + index % columns * SLOT_SIZE;
             int slotY = y + index / columns * SLOT_SIZE;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, slotX, slotY, SLOT_SIZE, SLOT_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, slotX, slotY, SLOT_SIZE, SLOT_SIZE);
             ItemStack stack = items.get(index);
             if (!stack.isEmpty()) {
                 graphics.item(stack, slotX + SLOT_BORDER, slotY + SLOT_BORDER, index);

@@ -1,10 +1,13 @@
 package logisticspipes.world.item;
 
+import java.util.Optional;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -13,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 import lombok.Getter;
@@ -83,10 +86,13 @@ public class ItemLogisticsPipe extends LogisticsItem {
                         }
 
                         BlockState newBlockState = level.getBlockState(pos);
-                        SoundType soundtype = newBlockState.getBlock().getSoundType(newBlockState, level, pos, player);
-                        level.playSound(player, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-                            (soundtype.getVolume() + 1.0F) / 2.0F,
-                            soundtype.getPitch() * 0.8F);
+                        BlockSoundSet sounds = newBlockState.getSounds(level, pos, player);
+                        Optional<Holder<SoundEvent>> placeSound = sounds.placeSound();
+                        if (placeSound.isPresent()) {
+                            level.playSound(player, pos, placeSound.get(), SoundSource.BLOCKS,
+                                (sounds.volume() + 1.0F) / 2.0F,
+                                sounds.pitch() * 0.8F);
+                        }
 
                         itemstack.shrink(1);
                     }
@@ -126,11 +132,13 @@ public class ItemLogisticsPipe extends LogisticsItem {
                         }
 
                         BlockState newBlockState = level.getBlockState(placeAt);
-                        SoundType soundtype = newBlockState.getBlock()
-                            .getSoundType(newBlockState, level, placeAt, player);
-                        level.playSound(player, placeAt, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-                            (soundtype.getVolume() + 1.0F) / 2.0F,
-                            soundtype.getPitch() * 0.8F);
+                        BlockSoundSet sounds = newBlockState.getSounds(level, placeAt, player);
+                        Optional<Holder<SoundEvent>> placeSound = sounds.placeSound();
+                        if (placeSound.isPresent()) {
+                            level.playSound(player, placeAt, placeSound.get(), SoundSource.BLOCKS,
+                                (sounds.volume() + 1.0F) / 2.0F,
+                                sounds.pitch() * 0.8F);
+                        }
 
                         itemstack.shrink(1);
                     }

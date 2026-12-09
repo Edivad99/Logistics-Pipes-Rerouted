@@ -46,8 +46,8 @@ public class NormalMk2OrdererScreen extends NormalOrdererScreen<OrdererMk2Menu> 
     }
 
     @Override
-    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        super.extractGuiBackground(guiGraphics, i, j, f);
+    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractGuiBackground(guiGraphics);
 
         guiGraphics.fill(right - 39, bottom - 47, right - 19, bottom - 27, Color.getValue(Color.BLACK));
         guiGraphics.fill(right - 37, bottom - 45, right - 21, bottom - 29, Color.getValue(Color.DARKER_GREY));

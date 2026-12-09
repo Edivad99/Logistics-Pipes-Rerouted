@@ -14,7 +14,7 @@ public class FreqCardContentScreen extends LogisticsBaseGuiScreen<FreqCardMenu> 
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 10, topPos + 45);
         LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 81, topPos + 14);

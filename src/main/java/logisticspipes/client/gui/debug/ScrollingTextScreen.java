@@ -7,7 +7,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -86,11 +85,11 @@ public abstract class ScrollingTextScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         final List<Component> lines = lines();
         final int visible = visibleLines();
         final int maxScroll = Math.max(0, lines.size() - visible);
-        scroll = follow ? maxScroll : Mth.clamp(scroll, 0, maxScroll);
+        scroll = follow ? maxScroll : Math.clamp(scroll, 0, maxScroll);
 
         graphics.fill(MARGIN - 4, listTop() - 4, width - MARGIN + 4, listBottom() + 4, PANEL_COLOR);
         graphics.text(font, title, MARGIN, MARGIN, TEXT_COLOR);
@@ -105,7 +104,7 @@ public abstract class ScrollingTextScreen extends Screen {
             graphics.text(font, lines.get(scroll + i), MARGIN, listTop() + i * LINE_HEIGHT, TEXT_COLOR);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override
@@ -137,7 +136,7 @@ public abstract class ScrollingTextScreen extends Screen {
 
     private void scrollTo(int target) {
         final int maxScroll = maxScroll();
-        scroll = Mth.clamp(target, 0, maxScroll);
+        scroll = Math.clamp(target, 0, maxScroll);
         // Following again once the view is back at the bottom means a glance at the history does
         // not permanently freeze a log that is still being written.
         follow = scroll >= maxScroll;

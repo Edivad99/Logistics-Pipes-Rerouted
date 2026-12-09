@@ -26,8 +26,13 @@ import logisticspipes.client.renderer.LPRenderTypes;
  */
 public final class SparkParticleRenderType {
 
+    /**
+     * The layer is asked for a pipeline per OIT stage, with {@code null} for the normal pass. The
+     * spark only has a pipeline for the normal pass.
+     */
     public static final SingleQuadParticle.Layer SPARK_LAYER = new SingleQuadParticle.Layer(
-        true, TextureAtlas.LOCATION_PARTICLES, LPRenderTypes.ADDITIVE_PARTICLE_PIPELINE);
+        true, TextureAtlas.LOCATION_PARTICLES,
+        stage -> stage == null ? LPRenderTypes.ADDITIVE_PARTICLE_PIPELINE : null);
 
     private SparkParticleRenderType() {
     }

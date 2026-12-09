@@ -107,7 +107,7 @@ public class GuiOverlay {
         if (!isOverlaySlotActive || !(Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen)) {
             return null;
         }
-        final Slot hovered = screen.hoveredSlot;
+        final Slot hovered = screen.getRawHoveredSlot();
         if (hovered == null || hovered.container == Minecraft.getInstance().player.getInventory()) {
             return null;
         }

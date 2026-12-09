@@ -11,8 +11,8 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -108,7 +108,7 @@ public class RequestMonitorPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float par3) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
         if (tooltip != null) {
             guiGraphics.setComponentTooltipForNextFrame(minecraft.font,
                 tooltip.lines().stream().<Component>map(Component::literal).toList(),
@@ -117,12 +117,12 @@ public class RequestMonitorPopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int par1, int par2) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         if (!table.watchedRequests.containsKey(orderId)) {
             exitGui();
             return;
@@ -356,13 +356,13 @@ public class RequestMonitorPopup extends SubGuiScreen {
 
         String s = Integer.toString(orderId);
         if (!list.isEmpty()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, RequestMonitorPopup.achievementTextures,
+            guiGraphics.blit(GuiPipeline.TEXTURED, RequestMonitorPopup.achievementTextures,
                 innerLeftSide - mapX + 97, innerTopSide - mapY - 220, 0.0f, 202.0f, 26, 26, 256, 256,
                 ARGB.colorFromFloat(1.0F, 0.7F, 0.7F, 0.7F));
             guiGraphics.text(minecraft.font, s, innerLeftSide - mapX + 111 - minecraft.font.width(s) / 2,
                 innerTopSide - mapY - 210, 0xFFFFFFFF, true);
         } else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, RequestMonitorPopup.achievementTextures,
+            guiGraphics.blit(GuiPipeline.TEXTURED, RequestMonitorPopup.achievementTextures,
                 innerLeftSide - mapX + 97, innerTopSide - mapY - 162, 0.0f, 202.0f, 26, 26, 256, 256,
                 ARGB.colorFromFloat(1.0F, 0.7F, 0.7F, 0.7F));
             guiGraphics.text(minecraft.font, s, innerLeftSide - mapX + 111 - minecraft.font.width(s) / 2,
@@ -381,7 +381,7 @@ public class RequestMonitorPopup extends SubGuiScreen {
         guiGraphics.pose().popMatrix();
         guiGraphics.disableScissor();
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, RequestMonitorPopup.achievementTextures, leftSide, topSide, 0.0f,
+        guiGraphics.blit(GuiPipeline.TEXTURED, RequestMonitorPopup.achievementTextures, leftSide, topSide, 0.0f,
             0.0f, xSize, ySize, 256, 256);
     }
 
@@ -394,7 +394,7 @@ public class RequestMonitorPopup extends SubGuiScreen {
             int badgeTint = aList.isInProgress() ?
                 ARGB.colorFromFloat(1.0F, 0.1F, 0.9F, 0.1F) :
                 ARGB.colorFromFloat(1.0F, 0.7F, 0.7F, 0.7F);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, RequestMonitorPopup.achievementTextures, startLeft - 5,
+            guiGraphics.blit(GuiPipeline.TEXTURED, RequestMonitorPopup.achievementTextures, startLeft - 5,
                 yPos - 5, 0.0f, 202.0f, 26, 26, 256, 256, badgeTint);
             renderItemAt(guiGraphics, aList.getAsDisplayItem(), startLeft, yPos);
             if (aList.isInProgress() && aList.getMachineProgress() != 0) {

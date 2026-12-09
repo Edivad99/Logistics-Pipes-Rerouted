@@ -1,7 +1,7 @@
 package logisticspipes.client.gui.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,7 +22,7 @@ public class SimpleFilterScreen extends ModuleBaseScreen<SimpleFilterMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         // Asked of the interface, not of the concrete inventory: a module whose filter is a
         // property wraps one rather than being one, and the cast that used to be here threw.
         final String name = filter.getFilterInventory() instanceof IItemIdentifierInventory inventory
@@ -32,11 +32,11 @@ public class SimpleFilterScreen extends ModuleBaseScreen<SimpleFilterMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         // texture: SimpleFilterScreen.TEXTURE
         int j = leftPos;
         int k = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SimpleFilterScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
+        guiGraphics.blit(GuiPipeline.TEXTURED, SimpleFilterScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
             panelHeight, 256, 256);
     }
 }

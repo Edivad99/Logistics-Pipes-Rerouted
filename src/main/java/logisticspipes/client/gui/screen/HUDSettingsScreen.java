@@ -54,7 +54,7 @@ public class HUDSettingsScreen extends LogisticsBaseGuiScreen<HudSettingsMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         if (player.getInventory().getItem(slot).isEmpty()
             || player.getInventory().getItem(slot).getItem() != LPItems.HUD_GLASSES.get()) {
             minecraft.player.closeContainer();
@@ -65,8 +65,8 @@ public class HUDSettingsScreen extends LogisticsBaseGuiScreen<HudSettingsMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         for (HudSetting setting : HudSetting.values()) {
             guiGraphics.text(minecraft.font, label(setting), 50, rowY(setting) + 3, 0xFF4c4c4c, false);
         }

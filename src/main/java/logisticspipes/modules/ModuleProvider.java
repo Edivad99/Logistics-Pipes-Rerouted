@@ -728,7 +728,7 @@ public class ModuleProvider extends LogisticsModule implements SneakyDirection, 
     @Override
     public void writeMenuData(RegistryFriendlyByteBuf buffer) {
         TagValueOutput moduleOutput = TagValueOutput.createWithContext(
-            ProblemReporter.DISCARDING, buffer.registryAccess());
+            ProblemReporter.DISCARDING, buffer.registries());
         serialize(moduleOutput);
         buffer.writeNbt(moduleOutput.buildResult());
     }

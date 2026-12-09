@@ -41,7 +41,7 @@ public class GuiMessagePopup extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         if (mWidth == 0) {
             int lWidth = 0;
             for (String msg : text) {

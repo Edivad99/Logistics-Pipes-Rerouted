@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.item.ItemArgument;
@@ -49,14 +49,14 @@ public final class LogisticsPipesCommand {
     private LogisticsPipesCommand() {
     }
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LogisticsPipesCommand.dispatcher = dispatcher;
 
         final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(LPConstants.ID)
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .executes(LogisticsPipesCommand::usage)
             .then(routingThread())
-            .then(identify(buildContext))
+            .then(identify())
             .then(dump())
             .then(bypass())
             .then(DebugCommand.build());
@@ -64,7 +64,7 @@ public final class LogisticsPipesCommand {
         final LiteralCommandNode<CommandSourceStack> node = dispatcher.register(root);
         // The short form forwards to the same tree, so it never drifts out of step with it.
         dispatcher.register(Commands.literal("lp")
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .executes(LogisticsPipesCommand::usage)
             .redirect(node));
     }
@@ -89,7 +89,7 @@ public final class LogisticsPipesCommand {
 
     private static LiteralArgumentBuilder<CommandSourceStack> routingThread() {
         return Commands.literal("routingthread")
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .executes(ctx -> {
                 ctx.getSource().sendSuccess(() -> Component.literal(
                     "Routing table updates queued: " + RoutingTableUpdateThread.size()), false);
@@ -112,11 +112,11 @@ public final class LogisticsPipesCommand {
      * items are addressed years ago. The item argument completes registry names and accepts the
      * component syntax used everywhere else, so {@code minecraft:iron_sword[damage=5]} works.
      */
-    private static LiteralArgumentBuilder<CommandSourceStack> identify(CommandBuildContext buildContext) {
+    private static LiteralArgumentBuilder<CommandSourceStack> identify() {
         return Commands.literal("identify")
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .executes(LogisticsPipesCommand::describeHeldItem)
-            .then(Commands.argument("item", ItemArgument.item(buildContext))
+            .then(Commands.argument("item", ItemArgument.item())
                 .executes(ctx -> {
                     final ItemInput input = ItemArgument.getItem(ctx, "item");
                     return describeItem(ctx.getSource(),
@@ -197,7 +197,7 @@ public final class LogisticsPipesCommand {
 
     private static LiteralArgumentBuilder<CommandSourceStack> dump() {
         return Commands.literal("dump")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .executes(LogisticsPipesCommand::dumpThreads);
     }
 
@@ -246,7 +246,7 @@ public final class LogisticsPipesCommand {
      */
     private static LiteralArgumentBuilder<CommandSourceStack> bypass() {
         return Commands.literal("bypass")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .executes(LogisticsPipesCommand::toggleBypass);
     }
 

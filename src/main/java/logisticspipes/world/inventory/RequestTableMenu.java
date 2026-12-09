@@ -3,6 +3,7 @@ package logisticspipes.world.inventory;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -30,18 +31,18 @@ public class RequestTableMenu extends DummyMenu {
         int slot = 0;
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addNormalSlot(slot++, table.inv, column * 18 + 20, row * 18 + 80);
+                addNormalSlot(table.inv, slot++, column * 18 + 20, row * 18 + 80, Slot.Section.CONTAINER);
             }
         }
         slot = 0;
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
-                addDummySlot(slot++, table.matrix, column * 18 + 20, row * 18 + 15);
+                addDummySlot(table.matrix, slot++, column * 18 + 20, row * 18 + 15, Slot.Section.CONTAINER);
             }
         }
-        addCallableSlotHandler(0, table.resultInv, 101, 33, table::getResultForClick);
-        addNormalSlot(0, table.toSortInv, 164, 51);
-        addNormalSlot(0, table.diskInv, 164, 25);
+        addCallableSlotHandler(table.resultInv, 0, 101, 33, Slot.Section.CONTAINER, table::getResultForClick);
+        addNormalSlot(table.toSortInv, 0, 164, 51, Slot.Section.CONTAINER);
+        addNormalSlot(table.diskInv, 0, 164, 25, Slot.Section.CONTAINER);
         addNormalSlotsForPlayerInventory(inventory, 21, 151);
     }
 

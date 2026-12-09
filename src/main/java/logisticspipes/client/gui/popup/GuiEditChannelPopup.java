@@ -44,8 +44,8 @@ public class GuiEditChannelPopup extends GuiAddChannelPopup {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractGuiBackground(guiGraphics, mouseX, mouseY);
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractGuiBackground(guiGraphics);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.CHANNEL_OWNER).append(": "),
             guiLeft + 10, guiTop + 115, 0xFF404040, false);
         guiGraphics.text(minecraft.font, toInit.getOwner().getUsername(), guiLeft + 10, guiTop + 127, 0xFF404040,

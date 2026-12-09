@@ -3,6 +3,7 @@ package logisticspipes.world.inventory;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -62,31 +63,31 @@ public class CraftingModuleMenu extends ModuleMenu {
 
         for (int slot = 0; slot < 9; slot++) {
             if (layout.fuzzy()) {
-                addFuzzyDummySlot(slot, crafter.dummyInventory, 8 + slot * 18, 18, crafter.inputFuzzy(slot));
+                addFuzzyDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.CONTAINER, crafter.inputFuzzy(slot));
             } else {
-                addDummySlot(slot, crafter.dummyInventory, 8 + slot * 18, 18);
+                addDummySlot(crafter.dummyInventory, slot, 8 + slot * 18, 18, Slot.Section.CONTAINER);
             }
         }
 
         final int outputY = layout.advancedSatellite() ? 105 : 55;
         if (layout.fuzzy()) {
-            addFuzzyDummySlot(9, crafter.dummyInventory, 85, outputY, crafter.outputFuzzy());
+            addFuzzyDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.CONTAINER, crafter.outputFuzzy());
         } else {
-            addDummySlot(9, crafter.dummyInventory, 85, outputY);
+            addDummySlot(crafter.dummyInventory, 9, 85, outputY, Slot.Section.CONTAINER);
         }
 
         for (int slot = 0; slot < layout.fluidSlots(); slot++) {
             final int left = layout.advancedSatellite() ? -40 : -(layout.fluidSlots() * 40) + (slot * 40);
-            addFluidSlot(slot, crafter.liquidInventory, left + 11, 24);
+            addFluidSlot(crafter.liquidInventory, slot, left + 11, 24, Slot.Section.CONTAINER);
         }
 
         if (layout.byproductExtractor()) {
-            addDummySlot(10, crafter.dummyInventory, -26, 29);
+            addDummySlot(crafter.dummyInventory, 10, -26, 29, Slot.Section.CONTAINER);
         }
 
         for (int row = 0; row < layout.cleanupSize(); row++) {
             for (int column = 0; column < 3; column++) {
-                addDummySlot(row * 3 + column, crafter.cleanupInventory, column * 18 - 57, row * 18 + 13);
+                addDummySlot(crafter.cleanupInventory, row * 3 + column, column * 18 - 57, row * 18 + 13, Slot.Section.CONTAINER);
             }
         }
     }

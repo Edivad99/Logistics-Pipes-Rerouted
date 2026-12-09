@@ -1,15 +1,14 @@
 package logisticspipes.interfaces;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
 import logisticspipes.modules.LogisticsModule;
 import logisticspipes.network.ModuleTarget;
+import logisticspipes.utils.ExtraDataMenuProvider;
 
 /**
  * A module that opens its own settings screen.
@@ -38,13 +37,11 @@ public interface IModuleMenuProvider {
             return;
         }
         final ModuleTarget target = ModuleTarget.of(module);
-        player.openMenu(
-            new SimpleMenuProvider(
-                (containerId, inventory, viewer) -> provider.createMenu(containerId, inventory, target),
-                Component.empty()),
+        player.openMenu(ExtraDataMenuProvider.of(
+            (containerId, inventory, viewer) -> provider.createMenu(containerId, inventory, target),
             buffer -> {
                 ModuleTarget.STREAM_CODEC.encode(buffer, target);
                 provider.writeMenuData(buffer);
-            });
+            }));
     }
 }

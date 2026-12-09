@@ -22,7 +22,6 @@ import org.jspecify.annotations.Nullable;
 
 import logisticspipes.LogisticsPipes;
 import logisticspipes.inventory.IExternalCrafter;
-import logisticspipes.inventory.IExternalCrafter.SettledJob;
 import logisticspipes.utils.item.ItemIdentifier;
 
 /**

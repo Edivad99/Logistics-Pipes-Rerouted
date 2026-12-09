@@ -49,7 +49,7 @@ public class FluidTerminusScreen extends LogisticsBaseGuiScreen<FluidTerminusMen
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 10, topPos + 45);
         for (int i = 0; i < 9; i++) {
@@ -58,8 +58,8 @@ public class FluidTerminusScreen extends LogisticsBaseGuiScreen<FluidTerminusMen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, "Fluid Terminus", 10, 8, 0xFF404040, false);
     }
 }

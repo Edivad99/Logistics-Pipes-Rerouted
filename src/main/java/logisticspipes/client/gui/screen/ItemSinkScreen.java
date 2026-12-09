@@ -112,7 +112,7 @@ public class ItemSinkScreen extends ModuleBaseScreen<ItemSinkMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         for (int column = 0; column < 9; column++) {
             LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + FILTER_X + column * 18, topPos + FILTER_Y);
@@ -120,16 +120,9 @@ public class ItemSinkScreen extends ModuleBaseScreen<ItemSinkMenu> {
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + FILTER_X, topPos + PLAYER_INVENTORY_Y);
     }
 
-
-
-
-
-
-
-
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         Minecraft mc = Minecraft.getInstance();
 
         String title = itemSinkModule.filterInventory.getName();
@@ -138,7 +131,6 @@ public class ItemSinkScreen extends ModuleBaseScreen<ItemSinkMenu> {
 
         drawWrappedLabel(guiGraphics, mc,
             Component.translatable(Translations.Screen.ITEM_SINK_DEFAULT_ROUTE).append(":"));
-
     }
 
     /**

@@ -94,7 +94,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('a', Items.PAPER)
             .define('b', Tags.Items.ENDER_PEARLS)
             .define('c', LPItems.CHIP_BASIC)
-            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC))
+            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_CONTROLLER)
             .pattern("aba")
@@ -105,7 +105,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', Tags.Items.GEMS_LAPIS)
             .define('e', Tags.BlockItems.GLASS_BLOCKS.item())
-            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC))
+            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_MANAGER)
             .pattern("aba")
@@ -116,7 +116,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', Tags.Items.GEMS_LAPIS)
             .define('e', Tags.BlockItems.GLASS_BLOCKS.item())
-            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC))
+            .unlockedBy(getHasName(LPItems.CHIP_BASIC), has(LPItems.CHIP_BASIC.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.LOGISTICS_PROGRAMMER)
             .pattern(" a ")
@@ -127,7 +127,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.CHIP_FPGA), has(LPItems.CHIP_FPGA))
+            .unlockedBy(getHasName(LPItems.CHIP_FPGA), has(LPItems.CHIP_FPGA.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.DISK)
             .pattern("aba")
@@ -147,7 +147,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', Tags.Items.GEMS_LAPIS)
             .define('e', Tags.BlockItems.GLASS_BLOCKS.item())
-            .unlockedBy(getHasName(LPItems.CHIP_ADVANCED), has(LPItems.CHIP_ADVANCED))
+            .unlockedBy(getHasName(LPItems.CHIP_ADVANCED), has(LPItems.CHIP_ADVANCED.get()))
             .save(output);
         ColorCollection.VALUES.forEach(color -> {
             Item dyed = LPItems.DYED_REMOTE_ORDERER.pick(color).get();
@@ -155,7 +155,7 @@ public class LPRecipeProvider extends RecipeProvider {
                 LPItems.DYED_REMOTE_ORDERER.asList().stream().map(DeferredItem::get).filter(item -> item != dyed)));
             TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, otherOrderers, tag(color.getTag()), dyed)
                 .group("remote_orderer_dye")
-                .unlockedBy(getHasName(LPItems.REMOTE_ORDERER), has(LPItems.REMOTE_ORDERER))
+                .unlockedBy(getHasName(LPItems.REMOTE_ORDERER), has(LPItems.REMOTE_ORDERER.get()))
                 .save(output);
         });
         shaped(RecipeCategory.MISC, LPItems.SIGN_CREATOR)
@@ -165,7 +165,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('a', LPItems.CHIP_BASIC)
             .define('b', ItemTags.SIGNS)
             .define('c', LPItems.CHIP_ADVANCED)
-            .unlockedBy(getHasName(LPItems.CHIP_ADVANCED), has(LPItems.CHIP_ADVANCED))
+            .unlockedBy(getHasName(LPItems.CHIP_ADVANCED), has(LPItems.CHIP_ADVANCED.get()))
             .save(output);
     }
 
@@ -188,7 +188,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_PASSIVE_SUPPLIER)
             .pattern(" a ")
@@ -199,7 +199,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_EXTRACTOR)
             .pattern("faf")
@@ -211,7 +211,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
             .define('f', LPItems.CHIP_FPGA)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_POLYMORPHIC_SINK)
             .pattern(" a ")
@@ -222,7 +222,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_QUICKSORT)
             .pattern("faf")
@@ -234,7 +234,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
             .define('f', LPItems.CHIP_FPGA)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_TERMINUS)
             .pattern(" a ")
@@ -245,7 +245,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_EXTRACTOR_ADVANCED)
             .pattern("a")
@@ -254,7 +254,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('a', LPItems.LOGISTICS_PROGRAMMER)
             .define('b', LPItems.CHIP_FPGA)
             .define('c', LPItems.MODULE_EXTRACTOR)
-            .unlockedBy(getHasName(LPItems.MODULE_EXTRACTOR), has(LPItems.MODULE_EXTRACTOR))
+            .unlockedBy(getHasName(LPItems.MODULE_EXTRACTOR), has(LPItems.MODULE_EXTRACTOR.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_PROVIDER)
             .pattern("faf")
@@ -266,7 +266,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_BLANK)
             .define('f', LPItems.CHIP_FPGA)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_MOD_SINK)
             .pattern(" a ")
@@ -277,7 +277,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_OREDICT_SINK)
             .pattern(" a ")
@@ -288,7 +288,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_ENCHANTMENT_SINK)
             .pattern(" a ")
@@ -299,7 +299,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_ITEM_SINK)
-            .unlockedBy(getHasName(LPItems.MODULE_ITEM_SINK), has(LPItems.MODULE_ITEM_SINK))
+            .unlockedBy(getHasName(LPItems.MODULE_ITEM_SINK), has(LPItems.MODULE_ITEM_SINK.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_ENCHANTMENT_SINK_MK2)
             .pattern(" a ")
@@ -310,7 +310,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.MODULE_ENCHANTMENT_SINK)
-            .unlockedBy(getHasName(LPItems.MODULE_ENCHANTMENT_SINK), has(LPItems.MODULE_ENCHANTMENT_SINK))
+            .unlockedBy(getHasName(LPItems.MODULE_ENCHANTMENT_SINK), has(LPItems.MODULE_ENCHANTMENT_SINK.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_CRAFTER)
             .pattern("faf")
@@ -322,7 +322,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
             .define('f', LPItems.CHIP_FPGA)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_ACTIVE_SUPPLIER)
             .pattern("faf")
@@ -334,7 +334,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
             .define('f', LPItems.CHIP_BASIC)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.MODULE_CREATIVETAB_SINK)
             .pattern(" a ")
@@ -345,7 +345,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_FPGA)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.MODULE_BLANK)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
     }
 
@@ -374,7 +374,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_SNEAKY)
             .pattern("faf")
@@ -386,7 +386,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_SPEED)
             .pattern("faf")
@@ -398,7 +398,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_DISCONNECTION, 8)
             .pattern("faf")
@@ -410,7 +410,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_SATELLITE_ADVANCED)
             .pattern("faf")
@@ -422,7 +422,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_FLUID_CRAFTING)
             .pattern("faf")
@@ -434,7 +434,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_CRAFTING_BYPRODUCT)
             .pattern("faf")
@@ -446,7 +446,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_FUZZY)
             .pattern("faf")
@@ -458,7 +458,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_POWER_TRANSPORTATION)
             .pattern("faf")
@@ -470,7 +470,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_POWER_FE)
             .pattern("faf")
@@ -482,7 +482,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_CRAFTING_MONITORING)
             .pattern("faf")
@@ -494,7 +494,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_OPAQUE)
             .pattern("faf")
@@ -506,7 +506,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_CRAFTING_CLEANUP)
             .pattern("faf")
@@ -518,7 +518,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_MODULE_UPGRADE)
             .pattern("faf")
@@ -530,7 +530,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_ACTION_SPEED)
             .pattern("faf")
@@ -542,7 +542,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_ITEM_EXTRACTION)
             .pattern("faf")
@@ -554,7 +554,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.UPGRADE_ITEM_STACK_EXTRACTION)
             .pattern("faf")
@@ -566,7 +566,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Items.PAPER)
             .define('e', Tags.Items.NUGGETS_GOLD)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
     }
 
@@ -589,7 +589,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_SECURITY_STATION)
             .pattern(" a ")
@@ -599,7 +599,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Tags.Items.INGOTS_IRON)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_CRAFTER)
             .pattern(" a ")
@@ -609,14 +609,14 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', ItemTags.PLANKS)
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Items.PISTON)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_CRAFTER_FUZZY)
             .pattern("a")
             .pattern("b")
             .define('a', LPItems.CHIP_BASIC)
             .define('b', LPItems.ITEM_CRAFTER)
-            .unlockedBy(getHasName(LPItems.ITEM_CRAFTER), has(LPItems.ITEM_CRAFTER))
+            .unlockedBy(getHasName(LPItems.ITEM_CRAFTER), has(LPItems.ITEM_CRAFTER.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_STATISTICS_TABLE)
             .pattern(" a ")
@@ -626,7 +626,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Tags.Items.INGOTS_IRON)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_PROGRAM_COMPILER)
             .pattern(" a ")
@@ -637,7 +637,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', Tags.Items.GEMS_LAPIS)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_REQUEST_TABLE)
             .pattern(" a ")
@@ -648,7 +648,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.ITEM_FRAME)
             .define('d', LPItems.PIPE_CRAFTING)
             .define('e', Items.CHEST)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.ITEM_POWER_PROVIDER_FE)
             .pattern(" a ")
@@ -659,7 +659,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.ITEM_FRAME)
             .define('d', Tags.Items.GEMS_QUARTZ)
             .define('e', Tags.Items.INGOTS_GOLD)
-            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME))
+            .unlockedBy(getHasName(LPItems.ITEM_FRAME), has(LPItems.ITEM_FRAME.get()))
             .save(output);
     }
 
@@ -678,7 +678,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .pattern("b")
             .define('a', LPItems.CHIP_FPGA)
             .define('b', LPItems.PIPE_UNROUTED)
-            .unlockedBy(getHasName(LPItems.PIPE_UNROUTED), has(LPItems.PIPE_UNROUTED))
+            .unlockedBy(getHasName(LPItems.PIPE_UNROUTED), has(LPItems.PIPE_UNROUTED.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_REQUEST)
             .pattern(" a ")
@@ -689,8 +689,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_PROVIDER)
             .pattern(" a ")
@@ -701,8 +701,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_SUPPLIER)
             .pattern(" a ")
@@ -713,8 +713,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CRAFTING)
             .pattern(" a ")
@@ -724,8 +724,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_SATELLITE)
             .pattern(" a ")
@@ -735,8 +735,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CHASSIS_MK1)
             .pattern(" a ")
@@ -746,8 +746,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', LPItems.CHIP_BASIC)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CHASSIS_MK2)
             .pattern(" a ")
@@ -758,7 +758,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', Tags.Items.GEMS_LAPIS)
-            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK1), has(LPItems.PIPE_CHASSIS_MK1))
+            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK1), has(LPItems.PIPE_CHASSIS_MK1.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CHASSIS_MK3)
             .pattern(" a ")
@@ -769,7 +769,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_GLOWSTONE)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.CHIP_ADVANCED)
-            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK2), has(LPItems.PIPE_CHASSIS_MK2))
+            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK2), has(LPItems.PIPE_CHASSIS_MK2.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CHASSIS_MK4)
             .pattern(" a ")
@@ -780,7 +780,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.CHIP_ADVANCED)
-            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK3), has(LPItems.PIPE_CHASSIS_MK3))
+            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK3), has(LPItems.PIPE_CHASSIS_MK3.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_CHASSIS_MK5)
             .pattern(" a ")
@@ -791,7 +791,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_ADVANCED)
             .define('d', Tags.Items.GEMS_DIAMOND)
             .define('e', Items.QUARTZ)
-            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK4), has(LPItems.PIPE_CHASSIS_MK4))
+            .unlockedBy(getHasName(LPItems.PIPE_CHASSIS_MK4), has(LPItems.PIPE_CHASSIS_MK4.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_REQUEST_MK2)
             .pattern(" a ")
@@ -802,7 +802,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', LPItems.PIPE_REQUEST)
-            .unlockedBy(getHasName(LPItems.PIPE_REQUEST), has(LPItems.PIPE_REQUEST))
+            .unlockedBy(getHasName(LPItems.PIPE_REQUEST), has(LPItems.PIPE_REQUEST.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_REMOTE_ORDERER)
             .pattern(" a ")
@@ -814,8 +814,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_INV_SYS_CONNECTOR)
             .pattern(" a ")
@@ -827,8 +827,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_SYSTEM_ENTRANCE)
             .pattern(" a ")
@@ -838,7 +838,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', LPItems.CHIP_FPGA)
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', LPItems.PIPE_PROVIDER)
-            .unlockedBy(getHasName(LPItems.PIPE_PROVIDER), has(LPItems.PIPE_PROVIDER))
+            .unlockedBy(getHasName(LPItems.PIPE_PROVIDER), has(LPItems.PIPE_PROVIDER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_SYSTEM_DESTINATION)
             .pattern(" a ")
@@ -848,7 +848,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', LPItems.CHIP_FPGA)
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', LPItems.PIPE_PROVIDER)
-            .unlockedBy(getHasName(LPItems.PIPE_PROVIDER), has(LPItems.PIPE_PROVIDER))
+            .unlockedBy(getHasName(LPItems.PIPE_PROVIDER), has(LPItems.PIPE_PROVIDER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FIREWALL)
             .pattern(" a ")
@@ -860,8 +860,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_BASIC)
             .define('f', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
 
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.FLUID_CONTAINER)
@@ -873,8 +873,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', Items.BUCKET)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_SUPPLIER)
             .pattern(" a ")
@@ -885,7 +885,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', Tags.Items.DUSTS_REDSTONE)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.FLUID_CONTAINER)
-            .unlockedBy(getHasName(LPItems.FLUID_CONTAINER), has(LPItems.FLUID_CONTAINER))
+            .unlockedBy(getHasName(LPItems.FLUID_CONTAINER), has(LPItems.FLUID_CONTAINER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_BASIC)
             .pattern(" a ")
@@ -896,8 +896,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_GOLD)
             .define('e', Items.BUCKET)
-            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_BASIC), has(LPItems.PIPE_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_TERMINUS)
             .pattern(" a ")
@@ -909,7 +909,7 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('d', Tags.Items.DYES_PURPLE)
             .define('e', LPItems.CHIP_BASIC)
             .define('f', Tags.Items.INGOTS_IRON)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_REQUEST)
             .pattern(" a ")
@@ -920,8 +920,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_FLUID_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_PROVIDER)
             .pattern(" a ")
@@ -932,8 +932,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_FLUID_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_SUPPLIER_MK2)
             .pattern(" a ")
@@ -944,8 +944,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('c', LPItems.CHIP_BASIC)
             .define('d', Tags.Items.INGOTS_IRON)
             .define('e', LPItems.PIPE_FLUID_SUPPLIER)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_SUPPLIER), has(LPItems.PIPE_FLUID_SUPPLIER))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_SUPPLIER), has(LPItems.PIPE_FLUID_SUPPLIER.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_SATELLITE)
             .pattern(" a ")
@@ -955,8 +955,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_FLUID_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_INSERTION)
             .pattern(" a ")
@@ -966,8 +966,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_FLUID_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
         ProgrammerRecipeBuilder.shaped(items, RecipeCategory.MISC, LPItems.PIPE_FLUID_EXTRACTOR)
             .pattern(" a ")
@@ -977,8 +977,8 @@ public class LPRecipeProvider extends RecipeProvider {
             .define('b', Tags.Items.DUSTS_REDSTONE)
             .define('c', LPItems.CHIP_FPGA)
             .define('d', LPItems.PIPE_FLUID_BASIC)
-            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC))
-            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER))
+            .unlockedBy(getHasName(LPItems.PIPE_FLUID_BASIC), has(LPItems.PIPE_FLUID_BASIC.get()))
+            .unlockedBy(getHasName(LPItems.LOGISTICS_PROGRAMMER), has(LPItems.LOGISTICS_PROGRAMMER.get()))
             .save(output);
     }
 
@@ -986,32 +986,32 @@ public class LPRecipeProvider extends RecipeProvider {
         shaped(RecipeCategory.MISC, LPItems.PIPE_HS_LINE, 3)
             .pattern("aaa")
             .define('a', LPItems.PIPE_UNROUTED)
-            .unlockedBy(getHasName(LPItems.PIPE_UNROUTED), has(LPItems.PIPE_UNROUTED))
+            .unlockedBy(getHasName(LPItems.PIPE_UNROUTED), has(LPItems.PIPE_UNROUTED.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_HS_CURVE)
             .pattern("aaa")
             .pattern("a  ")
             .pattern("a  ")
             .define('a', LPItems.PIPE_HS_LINE)
-            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE))
+            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_HS_SPEEDUP)
             .pattern("aaa")
             .define('a', LPItems.PIPE_HS_LINE)
-            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE))
+            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_HS_S_CURVE)
             .pattern("aa ")
             .pattern(" aa")
             .define('a', LPItems.PIPE_HS_LINE)
-            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE))
+            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE.get()))
             .save(output);
         shaped(RecipeCategory.MISC, LPItems.PIPE_HS_GAIN)
             .pattern("a ")
             .pattern("aa")
             .pattern(" a")
             .define('a', LPItems.PIPE_HS_LINE)
-            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE))
+            .unlockedBy(getHasName(LPItems.PIPE_HS_LINE), has(LPItems.PIPE_HS_LINE.get()))
             .save(output);
     }
 }

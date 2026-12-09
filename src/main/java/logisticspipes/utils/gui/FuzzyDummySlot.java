@@ -13,15 +13,15 @@ public class FuzzyDummySlot extends DummySlot implements IFuzzySlot {
     private final IBitSet fuzzyFlags;
     private final EnumSet<FuzzyFlag> usedFlags;
 
-    public FuzzyDummySlot(Container container, int i, int j, int k, IBitSet fuzzyFlags) {
-        this(container, i, j, k, fuzzyFlags, EnumSet.allOf(FuzzyFlag.class));
+    public FuzzyDummySlot(Container container, int slot, int x, int y, Section section, IBitSet fuzzyFlags) {
+        this(container, slot, x, y, section, fuzzyFlags, EnumSet.allOf(FuzzyFlag.class));
     }
 
     /**
      * For a module that honours only some of the flags; the others are not offered.
      */
-    public FuzzyDummySlot(Container container, int i, int j, int k, IBitSet fuzzyFlags, EnumSet<FuzzyFlag> usedFlags) {
-        super(container, i, j, k);
+    public FuzzyDummySlot(Container container, int slot, int x, int y, Section section, IBitSet fuzzyFlags, EnumSet<FuzzyFlag> usedFlags) {
+        super(container, slot, x, y, section);
         this.fuzzyFlags = fuzzyFlags;
         this.usedFlags = usedFlags;
     }

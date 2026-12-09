@@ -14,7 +14,7 @@ public class ItemAmountSignCreationScreen extends LogisticsBaseGuiScreen<ItemAmo
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 11, topPos + 41);
         LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 9, topPos + 12);

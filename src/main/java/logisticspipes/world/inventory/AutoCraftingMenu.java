@@ -1,6 +1,7 @@
 package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -19,21 +20,22 @@ public class AutoCraftingMenu extends DummyMenu {
             for (int y = 0; y < 3; y++) {
                 final int slot = y * 3 + x;
                 if (fuzzy) {
-                    addFuzzyDummySlot(slot, blockEntity.matrix, 35 + x * 18, 10 + y * 18,
-                        blockEntity.inputFuzzy(slot));
+                    addFuzzyDummySlot(blockEntity.matrix, slot, 35 + x * 18, 10 + y * 18,
+                        Slot.Section.CONTAINER, blockEntity.inputFuzzy(slot));
                 } else {
-                    addDummySlot(slot, blockEntity.matrix, 35 + x * 18, 10 + y * 18);
+                    addDummySlot(blockEntity.matrix, slot, 35 + x * 18, 10 + y * 18, Slot.Section.CONTAINER);
                 }
             }
         }
         if (fuzzy) {
-            addFuzzyUnmodifiableSlot(0, blockEntity.resultInv, 125, 28, blockEntity.outputFuzzy());
+            addFuzzyUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.CONTAINER,
+                blockEntity.outputFuzzy());
         } else {
-            addUnmodifiableSlot(0, blockEntity.resultInv, 125, 28);
+            addUnmodifiableSlot(blockEntity.resultInv, 0, 125, 28, Slot.Section.CONTAINER);
         }
         for (int y = 0; y < 2; y++) {
             for (int x = 0; x < 9; x++) {
-                addNormalSlot(y * 9 + x, blockEntity.inv, 8 + x * 18, 80 + y * 18);
+                addNormalSlot(blockEntity.inv, y * 9 + x, 8 + x * 18, 80 + y * 18, Slot.Section.CONTAINER);
             }
         }
         addNormalSlotsForPlayerInventory(inventory, 9, 136);

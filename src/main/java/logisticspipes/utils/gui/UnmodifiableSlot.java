@@ -6,12 +6,12 @@ import net.minecraft.world.inventory.Slot;
 
 public class UnmodifiableSlot extends Slot {
 
-    public UnmodifiableSlot(Container container, int par2, int par3, int par4) {
-        super(container, par2, par3, par4);
+    public UnmodifiableSlot(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
     }
 
     public UnmodifiableSlot(Slot slot) {
-        super(slot.container, slot.getSlotIndex(), slot.x, slot.y);
+        super(slot.container, slot.getSlotIndex(), slot.x, slot.y, slot.getSection());
     }
 
     @Override

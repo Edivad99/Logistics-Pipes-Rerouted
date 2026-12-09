@@ -7,10 +7,10 @@ import logisticspipes.interfaces.IFuzzySlot;
 
 public class FuzzyUnmodifiableSlot extends UnmodifiableSlot implements IFuzzySlot {
 
-    private IBitSet fuzzyFlags;
+    private final IBitSet fuzzyFlags;
 
-    public FuzzyUnmodifiableSlot(Container par1iInventory, int par2, int par3, int par4, IBitSet fuzzyFlags) {
-        super(par1iInventory, par2, par3, par4);
+    public FuzzyUnmodifiableSlot(Container container, int slot, int x, int y, Section section, IBitSet fuzzyFlags) {
+        super(container, slot, x, y, section);
         this.fuzzyFlags = fuzzyFlags;
     }
 

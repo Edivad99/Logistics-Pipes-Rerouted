@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.util.DevUtil;
 
 /**
  * Brings the game far enough up for tests that touch items, fluids or their components.
@@ -42,13 +43,13 @@ public final class TestBootstrap {
         // anonymous subclass from HolderSet.emptyNamed, whose class object is not the whitelisted
         // one, so the assert fires on vanilla's own data. Off for the duration of the build; the
         // components themselves are vanilla's and are not what these tests are checking.
-        boolean runningInIde = SharedConstants.IS_RUNNING_IN_IDE;
-        SharedConstants.IS_RUNNING_IN_IDE = false;
+        boolean runningInIde = DevUtil.IS_RUNNING_IN_IDE;
+        DevUtil.IS_RUNNING_IN_IDE = false;
         try {
             BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(VanillaRegistries.createWorldLookup())
                 .forEach(DataComponentInitializers.PendingComponents::apply);
         } finally {
-            SharedConstants.IS_RUNNING_IN_IDE = runningInIde;
+            DevUtil.IS_RUNNING_IN_IDE = runningInIde;
         }
     }
 }

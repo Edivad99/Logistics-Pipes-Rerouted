@@ -88,7 +88,7 @@ public class StringBasedItemSinkScreen extends ModuleBaseScreen<ModuleAnalysisMe
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 7, topPos + 126);
         LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 6, topPos + 7);
@@ -130,8 +130,8 @@ public class StringBasedItemSinkScreen extends ModuleBaseScreen<ModuleAnalysisMe
                 }
             }
             guiGraphics.fill(leftPos + 5, topPos + 30, leftPos + 169, topPos + 122, Color.DARK_GREY.getValue());
-            int pointerX = var2 - leftPos;
-            int pointerY = var3 - topPos;
+            int pointerX = guiGraphics.mouseX() - leftPos;
+            int pointerY = guiGraphics.mouseY() - topPos;
             for (int i = 0; i < strings.size() && i < 9; i++) {
                 if (6 <= pointerX && pointerX < 168 && 31 + (10 * i) <= pointerY && pointerY < 31 + (10 * (i + 1))) {
                     guiGraphics.fill(leftPos + 6, topPos + 31 + (10 * i), leftPos + 168, topPos + 31 + (10 * (i + 1)),
@@ -151,8 +151,8 @@ public class StringBasedItemSinkScreen extends ModuleBaseScreen<ModuleAnalysisMe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         for (int i = 0; i < labelTexts.size(); i++) {
             int[] pos = labelPositions.get(i);
             guiGraphics.text(minecraft.font, labelTexts.get(i), pos[0], pos[1], pos[2], false);

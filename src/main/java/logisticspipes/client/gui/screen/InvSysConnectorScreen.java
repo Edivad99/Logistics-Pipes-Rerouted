@@ -103,15 +103,15 @@ public class InvSysConnectorScreen extends LogisticsBaseGuiScreen<InvSysConMenu>
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 11, topPos + 136);
         guiGraphics.fill(leftPos + 9, topPos + 78, leftPos + 170, topPos + 132, Color.getValue(Color.GREY));
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.INV_SYS_CON_TITLE), 5, 6,
             0xFF404040, false);
         guiGraphics.text(minecraft.font,
@@ -132,6 +132,8 @@ public class InvSysConnectorScreen extends LogisticsBaseGuiScreen<InvSysConMenu>
         int ppi = 0;
         int column = 0;
         int row = 0;
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         for (ItemIdentifierStack itemStack : allItems) {
             ppi++;
             if (ppi <= 27 * page) {

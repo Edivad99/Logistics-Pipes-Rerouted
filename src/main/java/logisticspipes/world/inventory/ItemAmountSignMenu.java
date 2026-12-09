@@ -2,6 +2,7 @@ package logisticspipes.world.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -22,7 +23,7 @@ public class ItemAmountSignMenu extends DummyMenu {
             throw new IllegalStateException("No item amount sign on side %s of [%s]".formatted(side, pipe.getPos()));
         }
         this.sign = amountSign;
-        addDummySlot(0, amountSign.itemTypeInv, 10, 13);
+        addDummySlot(amountSign.itemTypeInv, 0, 10, 13, Slot.Section.CONTAINER);
         addNormalSlotsForPlayerInventory(inventory, 11, 41);
     }
 }

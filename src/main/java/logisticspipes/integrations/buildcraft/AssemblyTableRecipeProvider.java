@@ -16,6 +16,7 @@ import logisticspipes.api.property.BitSetProperty;
 import logisticspipes.crafting.ICraftingRecipeProvider;
 import logisticspipes.inventory.IItemIdentifierInventory;
 import logisticspipes.inventory.SlotAccess;
+import logisticspipes.utils.ExtraDataMenuProvider;
 
 /**
  * Lets a crafting pipe import the recipe of a BuildCraft Assembly Table next to it, and open it.
@@ -47,7 +48,7 @@ public class AssemblyTableRecipeProvider implements ICraftingRecipeProvider {
             return false;
         }
         BlockPos pos = blockEntity.getBlockPos();
-        return player.openMenu(menuProvider, buf -> buf.writeBlockPos(pos)).isPresent();
+        return player.openMenu(new ExtraDataMenuProvider(menuProvider, buf -> buf.writeBlockPos(pos))).isPresent();
     }
 
     @Override

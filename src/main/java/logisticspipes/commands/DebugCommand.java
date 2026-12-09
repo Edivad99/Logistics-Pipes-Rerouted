@@ -1,6 +1,7 @@
 package logisticspipes.commands;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -33,7 +34,7 @@ final class DebugCommand {
 
     static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("debug")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("routing").executes(ask(Purpose.ROUTING_TABLE)))
             .then(Commands.literal("show").executes(open(OpenDebugScreenMessage.Screen.ROUTING)))
             // The three toggles sit under their own literal: they only flip a flag on the pipe,

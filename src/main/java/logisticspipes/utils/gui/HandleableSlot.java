@@ -11,8 +11,8 @@ public class HandleableSlot extends Slot {
 
     private final ISlotClick handler;
 
-    public HandleableSlot(Container inventory, int slotId, int xCoord, int yCoord, ISlotClick handler) {
-        super(inventory, slotId, xCoord, yCoord);
+    public HandleableSlot(Container container, int slot, int x, int y, Section section, ISlotClick handler) {
+        super(container, slot, x, y, section);
         this.handler = handler;
     }
 

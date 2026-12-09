@@ -1,7 +1,7 @@
 package logisticspipes.client.gui.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,8 +28,8 @@ public class PowerJunctionScreen extends LogisticsBaseGuiScreen<PowerJunctionMen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, junction.getBlockState().getBlock().getName(), 30, 8, 0xFF404040, false);
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.STORED_ENERGY).append(":"), 40, 23,
             0xFF404040, false);
@@ -41,14 +41,14 @@ public class PowerJunctionScreen extends LogisticsBaseGuiScreen<PowerJunctionMen
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         int j = leftPos;
         int k = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PowerJunctionScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
+        guiGraphics.blit(GuiPipeline.TEXTURED, PowerJunctionScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
             panelHeight, 256, 256);
         int level = 100 - junction.getChargeState();
         int levelPixels = level * 59 / 100;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PowerJunctionScreen.TEXTURE, j + 10, k + 11 + levelPixels,
+        guiGraphics.blit(GuiPipeline.TEXTURED, PowerJunctionScreen.TEXTURE, j + 10, k + 11 + levelPixels,
             176.0f, levelPixels, 5, 59 - levelPixels, 256, 256);
     }
 

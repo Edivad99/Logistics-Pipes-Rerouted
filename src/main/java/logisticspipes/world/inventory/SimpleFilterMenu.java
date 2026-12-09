@@ -2,6 +2,7 @@ package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 
 import logisticspipes.modules.LogisticsModule;
 import logisticspipes.modules.SimpleFilter;
@@ -19,7 +20,7 @@ public class SimpleFilterMenu extends ModuleMenu {
         super(menuType, containerId, inventory, target, (LogisticsModule) filter);
         addNormalSlotsForPlayerInventory(inventory, 8, 60);
         for (int slot = 0; slot < 9; slot++) {
-            addDummySlot(slot, filter.getFilterInventory(), 8 + slot * 18, 18);
+            addDummySlot(filter.getFilterInventory(), slot, 8 + slot * 18, 18, Slot.Section.CONTAINER);
         }
     }
 }

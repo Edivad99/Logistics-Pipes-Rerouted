@@ -1,7 +1,7 @@
 package logisticspipes.client.gui.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,7 +22,7 @@ public class FluidSupplierModuleScreen extends ModuleBaseScreen<SimpleFilterMenu
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(minecraft.font,
             ((ItemIdentifierInventory) liquidSupplier.getFilterInventory()).getName(), 8, 6,
             0xFF404040, false);
@@ -30,11 +30,11 @@ public class FluidSupplierModuleScreen extends ModuleBaseScreen<SimpleFilterMenu
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         // texture: FluidSupplierModuleScreen.TEXTURE
         int j = leftPos;
         int k = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FluidSupplierModuleScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
+        guiGraphics.blit(GuiPipeline.TEXTURED, FluidSupplierModuleScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
             panelHeight, 256, 256);
     }
 }

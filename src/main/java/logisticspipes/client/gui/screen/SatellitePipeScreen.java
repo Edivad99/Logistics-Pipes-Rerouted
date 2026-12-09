@@ -55,8 +55,8 @@ public class SatellitePipeScreen extends LogisticsBaseGuiScreen<SatelliteMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         drawCenteredString(guiGraphics, Component.translatable(Translations.Screen.SATELLITE_NAME), 59, 7, 0xFF404040);
         String name = TextUtil.getTrimmedString(satellitePipe.getSatellitePipeName(), 100, minecraft.font, "...");
         int yOffset = 0;
@@ -70,8 +70,8 @@ public class SatellitePipeScreen extends LogisticsBaseGuiScreen<SatelliteMenu> {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
-        super.extractGuiBackground(guiGraphics, x, y, f);
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractGuiBackground(guiGraphics);
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
     }
 

@@ -60,7 +60,9 @@ public class TextListDisplay {
         return false;
     }
 
-    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         mousePosX = mouseX;
         mousePosY = mouseY;
 

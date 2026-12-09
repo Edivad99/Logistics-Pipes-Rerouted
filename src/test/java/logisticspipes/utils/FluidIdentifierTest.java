@@ -140,18 +140,12 @@ class FluidIdentifierTest {
     }
 
     @Test
-    void allListsEachFluidOnceWithoutTheFlowingVariantsOrTheEmptyFluid() {
-        // Every flowing fluid is registered twice, source and flowing, and both map to the same
-        // visible container -- listing both showed every fluid twice in the picker GUI.
+    void allListsEachFluidOnceWithoutTheEmptyFluid() {
         FluidIdentifier.initFromNeoForge(false);
         List<FluidIdentifier> all = new ArrayList<>(FluidIdentifier.all());
 
         assertTrue(all.contains(FluidIdentifier.get(Fluids.WATER)), "water is missing");
         assertTrue(all.contains(FluidIdentifier.get(Fluids.LAVA)), "lava is missing");
-        assertTrue(all.stream().noneMatch(it -> it.getFluid() == Fluids.FLOWING_WATER),
-            "flowing_water leaked into the picker");
-        assertTrue(all.stream().noneMatch(it -> it.getFluid() == Fluids.FLOWING_LAVA),
-            "flowing_lava leaked into the picker");
         assertTrue(all.stream().noneMatch(it -> it.getFluid() == Fluids.EMPTY),
             "the empty fluid leaked into the picker");
         assertEquals(all.size(), all.stream().distinct().count(), "all() contains duplicates");
@@ -163,7 +157,6 @@ class FluidIdentifierTest {
         // unspecified and could differ between client and server.
         FluidIdentifier.get(Fluids.WATER);
         FluidIdentifier.get(Fluids.LAVA);
-        FluidIdentifier.get(Fluids.FLOWING_WATER);
 
         List<FluidIdentifier> first = new ArrayList<>(FluidIdentifier.all());
         List<FluidIdentifier> second = new ArrayList<>(FluidIdentifier.all());
@@ -179,8 +172,6 @@ class FluidIdentifierTest {
         return List.of(
             FluidIdentifier.get(Fluids.WATER),
             FluidIdentifier.get(Fluids.LAVA),
-            FluidIdentifier.get(Fluids.FLOWING_WATER),
-            FluidIdentifier.get(Fluids.FLOWING_LAVA),
             withCustomData(Fluids.WATER, "lp_test", 1),
             withCustomData(Fluids.WATER, "lp_test", 2),
             withCustomData(Fluids.WATER, "lp_other", 1),

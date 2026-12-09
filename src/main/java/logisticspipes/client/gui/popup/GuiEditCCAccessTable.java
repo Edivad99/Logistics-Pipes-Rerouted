@@ -67,7 +67,7 @@ public class GuiEditCCAccessTable extends SubGuiScreen {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         guiGraphics.text(minecraft.font, "(" + (page + 1) + "/" + ((int) ((tile.excludedCC.size() / 9D) + 1 - (
                 tile.excludedCC.size() % 9 == 0 && tile.excludedCC.size() != 0 ? 1 : 0))) + ")", guiLeft + 100, guiTop + 5,

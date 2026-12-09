@@ -4,7 +4,7 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -69,7 +69,7 @@ public class SupplierPipeScreen extends LogisticsBaseGuiScreen<ActiveSupplierMen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         Component name;
         if (hasPatternUpgrade) {
             name = Component.translatable(Translations.Screen.SUPPLIER_TARGET_PATTERN);
@@ -93,12 +93,12 @@ public class SupplierPipeScreen extends LogisticsBaseGuiScreen<ActiveSupplierMen
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         if (!hasPatternUpgrade) {
             // texture: SupplierPipeScreen.TEXTURE
             int j = leftPos;
             int k = topPos;
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SupplierPipeScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
+            guiGraphics.blit(GuiPipeline.TEXTURED, SupplierPipeScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
                 panelHeight, 256, 256);
         } else {
             LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);

@@ -182,14 +182,16 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
     // Deferred: scroll wheel handling not wired
 
     @Override
-    protected void renderToolTips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float par3) {
+    protected void renderToolTips(GuiGraphicsExtractor guiGraphics) {
         if (tooltip != null) {
             guiGraphics.setTooltipForNextFrame(minecraft.font, tooltip.stack(), tooltip.screenX(), tooltip.screenY());
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         int panelXSize = 20;
         int panelYSize = 20;
 
@@ -330,7 +332,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, false);
         guiGraphics.text(minecraft.font, "Add Macro", guiLeft + minecraft.font.width("Add Macro") / 2, guiTop + 6,
             0xFF404040, false);

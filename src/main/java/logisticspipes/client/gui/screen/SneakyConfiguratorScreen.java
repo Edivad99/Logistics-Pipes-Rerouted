@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -74,23 +74,20 @@ public class SneakyConfiguratorScreen extends ModuleBaseScreen<SneakyDirectionMe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         refreshButtons();
-
-        super.extractLabels(guiGraphics, mouseX, mouseY);
-
+        super.extractLabels(guiGraphics);
         guiGraphics.text(minecraft.font, "Sneaky orientation",
             panelWidth / 2 - minecraft.font.width("Sneaky orientation") / 2, 10, 0xFF404040, false);
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         // texture: SneakyConfiguratorScreen.TEXTURE
         int j = leftPos;
         int k = topPos;
         //guiGraphics.fill(width/2 - panelWidth / 2, height / 2 - panelHeight /2, width/2 + panelWidth / 2, height / 2 + panelHeight /2, 0xFF404040);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SneakyConfiguratorScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
+        guiGraphics.blit(GuiPipeline.TEXTURED, SneakyConfiguratorScreen.TEXTURE, j, k, 0.0f, 0.0f, panelWidth,
             panelHeight, 256, 256);
     }
 

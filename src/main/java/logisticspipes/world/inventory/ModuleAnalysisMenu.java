@@ -2,6 +2,7 @@ package logisticspipes.world.inventory;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 
 import lombok.Getter;
 
@@ -24,7 +25,7 @@ public class ModuleAnalysisMenu extends ModuleMenu {
     public ModuleAnalysisMenu(MenuType<?> menuType, int containerId, Inventory inventory, ModuleTarget target,
         LogisticsModule module) {
         super(menuType, containerId, inventory, target, module);
-        addDummySlot(0, analysisInventory, 7, 8);
+        addDummySlot(analysisInventory, 0, 7, 8, Slot.Section.CONTAINER);
         addNormalSlotsForPlayerInventory(inventory, 7, 126);
     }
 }

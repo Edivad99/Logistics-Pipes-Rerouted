@@ -201,7 +201,7 @@ public class ProgramCompilerScreen extends LogisticsBaseGuiScreen<ProgramCompile
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 11, topPos + 106);
         LPGuiGraphics.drawSlotDiskBackground(guiGraphics, leftPos + 9, topPos + 9);
@@ -213,30 +213,30 @@ public class ProgramCompilerScreen extends LogisticsBaseGuiScreen<ProgramCompile
             guiGraphics.fill(leftPos + 11, topPos + 52, leftPos + 11 + (int) (158 * compiler.getTaskProgress()),
                 topPos + 64, Color.getValue(Color.GREEN));
 
-            catUp.visible = false;
-            catDn.visible = false;
-            unlock.visible = false;
-            progUp.visible = false;
-            progDn.visible = false;
-            programmerButton.visible = false;
+            catUp.setVisible(false);
+            catDn.setVisible(false);
+            unlock.setVisible(false);
+            progUp.setVisible(false);
+            progDn.setVisible(false);
+            programmerButton.setVisible(false);
         } else {
-            catUp.visible = true;
-            catDn.visible = true;
-            unlock.visible = true;
-            progUp.visible = true;
-            progDn.visible = true;
-            programmerButton.visible = true;
+            catUp.setVisible(true);
+            catDn.setVisible(true);
+            unlock.setVisible(true);
+            progUp.setVisible(true);
+            progDn.setVisible(true);
+            programmerButton.setVisible(true);
             if (categoryTextList.getSize() == 0 && programTextList.getSize() != 0) {
-                catUp.visible = false;
-                catDn.visible = false;
-                unlock.visible = false;
-                programListLarge.extractGuiBackground(guiGraphics, var2, var3);
+                catUp.setVisible(false);
+                catDn.setVisible(false);
+                unlock.setVisible(false);
+                programListLarge.extractGuiBackground(guiGraphics);
             } else {
-                catUp.visible = true;
-                catDn.visible = true;
-                unlock.visible = true;
-                categoryList.extractGuiBackground(guiGraphics, var2, var3);
-                programList.extractGuiBackground(guiGraphics, var2, var3);
+                catUp.setVisible(true);
+                catDn.setVisible(true);
+                unlock.setVisible(true);
+                categoryList.extractGuiBackground(guiGraphics);
+                programList.extractGuiBackground(guiGraphics);
             }
 
             int selIndex = programList.getSelected();
@@ -344,8 +344,8 @@ public class ProgramCompilerScreen extends LogisticsBaseGuiScreen<ProgramCompile
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         if (compiler.getCurrentTask() != null) {
             guiGraphics.text(font, Component.translatable(Translations.Screen.PROGRAM_COMPILER_PROCESSING),
                 10, 39, 0xFF000000, false);

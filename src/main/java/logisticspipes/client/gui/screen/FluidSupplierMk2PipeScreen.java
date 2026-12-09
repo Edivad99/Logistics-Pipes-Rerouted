@@ -33,7 +33,7 @@ public class FluidSupplierMk2PipeScreen extends LogisticsBaseGuiScreen<FluidSupp
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(minecraft.font, Component.translatable(Translations.Screen.FLUID_SUPPLIER_MK2_TARGET),
             panelWidth / 2
                 - minecraft.font.width(Component.translatable(Translations.Screen.FLUID_SUPPLIER_MK2_TARGET)) / 2, 6,
@@ -55,7 +55,7 @@ public class FluidSupplierMk2PipeScreen extends LogisticsBaseGuiScreen<FluidSupp
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, leftPos + panelWidth, topPos + panelHeight, 0.0f,
             true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 13, topPos + 92);

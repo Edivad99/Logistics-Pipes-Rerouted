@@ -93,9 +93,9 @@ public class OreDictItemSinkScreen extends ModuleBaseScreen<ModuleAnalysisMenu> 
     }
 
     @Override
-    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics, int var2, int var3, float var1) {
-        int pointerX = var2 - leftPos;
-        int pointerY = var3 - topPos;
+    protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
+        int pointerX = guiGraphics.mouseX() - leftPos;
+        int pointerY = guiGraphics.mouseY() - topPos;
         LPGuiGraphics.drawGuiBackGround(guiGraphics, leftPos, topPos, right, bottom, 0.0f, true);
         LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + 7, topPos + 126);
         LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + 6, topPos + 7);
@@ -184,8 +184,8 @@ public class OreDictItemSinkScreen extends ModuleBaseScreen<ModuleAnalysisMenu> 
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         for (int i = 0; i < labelTexts.size(); i++) {
             int[] pos = labelPositions.get(i);
             guiGraphics.text(minecraft.font, labelTexts.get(i), pos[0], pos[1], pos[2], false);
