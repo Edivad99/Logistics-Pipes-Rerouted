@@ -46,8 +46,6 @@ public class LogisticsSolidBlockEntity extends BlockEntity implements IRotationP
     public void serverTick() {
     }
 
-    // shouldRefresh() removed in 1.20.1 — block entities are replaced on block change by default
-
     @Override
     public void setRemoved() {
         super.setRemoved();
@@ -57,10 +55,8 @@ public class LogisticsSolidBlockEntity extends BlockEntity implements IRotationP
     }
 
     /**
-     * 1.21.5 split block removal in two: {@code BlockBehaviour#onRemove} became
-     * {@code affectNeighborsAfterRemoval}, which runs only to notify neighbours and — crucially —
-     * after the block entity has already been detached, so it can no longer reach it. Everything
-     * that has to touch the block entity moved here, which runs while it is still attached.
+     * Runs while the block entity is still attached, unlike
+     * {@code affectNeighborsAfterRemoval}, so anything that touches it on removal goes here.
      */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {

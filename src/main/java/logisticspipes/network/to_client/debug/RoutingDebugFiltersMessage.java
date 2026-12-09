@@ -20,9 +20,7 @@ import logisticspipes.routing.debug.ClientViewController;
 /**
  * Where the filters sit on each way of reaching a pipe.
  *
- * <p>A map from connection type to chains of filter positions. The old format wrote it as two
- * nested loops terminated by {@code -1} shorts, which meant a filter chain of 32767 entries or a
- * type ordinal out of range was read as a terminator or an array index.
+ * <p>A map from connection type to chains of filter positions.
  */
 public record RoutingDebugFiltersMessage(BlockPos pos, Map<PipeRoutingConnectionType, List<List<BlockPos>>> filters)
     implements CustomPacketPayload {

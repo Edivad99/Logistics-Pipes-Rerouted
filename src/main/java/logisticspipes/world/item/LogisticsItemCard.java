@@ -18,10 +18,6 @@ import logisticspipes.world.item.component.LPDataComponents;
 /**
  * A card carrying a frequency, which pairs a system entrance pipe with a system destination pipe.
  * Blank cards get one when they are blown up together with an ender pearl: see {@link ItemCardLinking}.
- *
- * <p>Until 1.12.2 this item was two cards in one, told apart by the stack's damage value the way
- * metadata used to work. The security card is {@link LogisticsSecurityCard} now: what a stack is
- * belongs in the registry, not in a field that reads as durability.
  */
 public class LogisticsItemCard extends LogisticsItem implements IItemAdvancedExistence {
 

@@ -34,9 +34,8 @@ final class ObjModelIndexer {
                     byBaseName.computeIfAbsent(base, key -> new ArrayList<>()).add(part);
                 }
                 // A token with no numeric suffix is variant 0 of itself, so it must also
-                // appear under its own base name — that is what makes byNamePrefix("Texture_Side_N")
-                // return the unsuffixed group alongside _N1 / _N2 / _N3, matching the old
-                // `contains(" " + name)` behaviour.
+                // appear under its own base name, so byNamePrefix("Texture_Side_N") returns the
+                // unsuffixed group alongside _N1 / _N2 / _N3.
                 byBaseName.computeIfAbsent(token, key -> new ArrayList<>()).add(part);
             }
         }

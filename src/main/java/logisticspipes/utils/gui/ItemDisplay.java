@@ -248,10 +248,7 @@ public class ItemDisplay {
         int panelySize = 20;
         int x = 2;
         int y = 2;
-        // Two coordinate spaces are in play here, and mixing them up is what used to shift the
-        // tooltip up and to the left by exactly (left, top): the hit tests below are in coords
-        // relative to the display area origin, but GuiGraphicsExtractor#renderTooltip -- which is what the
-        // screens hand getToolTip()'s first two entries to -- expects screen coords.
+        // The hit tests below are relative to the display area, but the tooltip wants screen coords.
         int screenMouseX = screen.getCurrentMouseX();
         int screenMouseY = screen.getCurrentMouseY();
         int mouseX = screenMouseX - left;

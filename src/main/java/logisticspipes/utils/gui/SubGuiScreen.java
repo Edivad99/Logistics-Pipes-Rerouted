@@ -157,10 +157,7 @@ public abstract class SubGuiScreen extends Screen implements ISubGuiController, 
 
     @Override
     public final void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        // The popup used to lift itself above the screen underneath by translating z by SUB_GUI_Z.
-        // 1.21.6 made the GUI pose 2D, and depth is now a property of the render state: a stratum
-        // renders entirely after every stratum before it, which is exactly what this needs -- and
-        // it nests correctly for popups on top of popups, since each one opens its own.
+        // A new stratum draws above everything before it; nested popups each open their own.
         guiGraphics.nextStratum();
         extractGuiBackground(guiGraphics);
         super.extractRenderState(guiGraphics);

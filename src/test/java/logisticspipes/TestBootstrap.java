@@ -32,10 +32,8 @@ public final class TestBootstrap {
     }
 
     /**
-     * 26.1 made an item's default components registry-dependent: they are assembled from
-     * {@link BuiltInRegistries#DATA_COMPONENT_INITIALIZERS} while a datapack loads and only then
-     * bound onto the registry holders. There is no server here to run that load, so bind them
-     * against the vanilla lookup -- the same thing {@code ReloadableServerResources} does.
+     * Item default components are bound while a datapack loads. There is no server here, so bind
+     * them against the vanilla lookup, as {@code ReloadableServerResources} does.
      */
     private static void bindDefaultComponents() {
         // NeoForge asserts in dev that every default component value implements equals/hashCode. It

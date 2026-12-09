@@ -18,7 +18,7 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity;
  * The state of the security station's two checkboxes.
  *
  * <p>Both travel together because they are shown together and change for the same reasons: the GUI
- * opening, or either one being ticked. They used to be a packet each, sent one after the other.
+ * opening, or either one being ticked.
  */
 public record SecurityStationFlagsMessage(BlockPos pos, boolean allowCC, boolean autoDestroy)
     implements CustomPacketPayload {

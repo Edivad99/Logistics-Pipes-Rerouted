@@ -126,7 +126,7 @@ public class LogisticsGenericPipeBlockEntity extends BlockEntity implements IPip
     public static void serverTick(Level level, BlockPos pos, BlockState state,
         LogisticsGenericPipeBlockEntity blockEntity) {
         final Info debug = blockEntity.beginTickTrace();
-        // Before the liveness checks, as it was: the init packet is owed even by a container whose
+        // Before the liveness checks: the init packet is owed even by a container whose
         // pipe has not been built yet.
         if (blockEntity.sendInitPacket) {
             blockEntity.sendInitPacket = false;
@@ -214,12 +214,8 @@ public class LogisticsGenericPipeBlockEntity extends BlockEntity implements IPip
             return false;
         }
 
-        // Both sides. onLoad() clears this flag every time the tile is (re)added to the level, which
-        // on the client happens after the description packet has already initialized it -- and the
-        // client had no other way back, because this call used to sit inside a server-only branch and
-        // afterStateUpdated() only runs when a *new* state packet arrives. A client pipe therefore
-        // spent most of its life reporting isInitialized() == false, and every packet gated on that
-        // was dropped: the chassis HUD never received its module contents.
+        // Both sides: onLoad() clears this flag, on the client after the description packet has
+        // already initialized it, and packets gated on isInitialized() would be dropped.
         if (!initialized) {
             initialize(pipe);
         }
@@ -563,8 +559,6 @@ public class LogisticsGenericPipeBlockEntity extends BlockEntity implements IPip
     }
 
     public void initialize(@Nullable CoreUnroutedPipe pipe) {
-        // blockType field removed in 1.20.1; use getBlockState().getBlock()
-
         if (pipe == null) {
             LogisticsPipes.LOG.warn("Pipe failed to initialize at {}, deleting", getBlockPos());
             level.removeBlock(getBlockPos(), false);

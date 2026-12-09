@@ -21,19 +21,9 @@ import logisticspipes.client.model.mesh.ObjModel;
 /**
  * Geometry for the five high-speed tube types, one merged mesh per orientation.
  *
- * <p>The five renderers in {@code logisticspipes.renderer.newpipe.tube} each had their own
- * copy of the same forty-line {@code loadModels()}: read one OBJ, take the groups tagged
- * {@code Lane} or {@code Side}, and place four copies with a translation and a quarter turn.
- * Only the OBJ, the tag and the four transforms ever differed, so those are the only things
- * declared here.</p>
- *
- * <p><b>The orientations actually turn now.</b> Every caller passed its angle in radians to
- * {@code new LPRotation(...)}, which reached {@code CCLProxy.getRotation(double, int, int,
- * int)} — and that ran {@code Math.toRadians} over it a second time, so a quarter turn came
- * out as about 1.57 degrees, around (0.5, 0.5, 0.5) rather than the origin. Every tube
- * orientation was therefore very nearly the unrotated one. {@link MeshTransforms#rotation}
- * restores CodeChickenLib's contract, which is what the 1.12.2 models were authored
- * against.</p>
+ * <p>Each type reads one OBJ, takes the groups tagged {@code Lane} or {@code Side}, and places
+ * four copies with a translation and a quarter turn; only the OBJ, the tag and the transforms
+ * differ.</p>
  */
 public final class TubeModels {
 
@@ -48,8 +38,7 @@ public final class TubeModels {
      * Placement per orientation, keyed by the orientation enum's {@code name()} so the five
      * unrelated orientation enums can share one table.
      *
-     * <p>Each matrix is written in application order as the original chained {@code apply()}
-     * calls: the rightmost factor runs first.</p>
+     * <p>The rightmost factor of each matrix runs first.</p>
      */
     private static Map<String, Matrix4f> transforms(Kind kind) {
         Map<String, Matrix4f> byOrientation = new HashMap<>();
@@ -110,25 +99,11 @@ public final class TubeModels {
             transforms(kind).forEach((orientation, transform) -> {
                 List<ObjMesh> placed = new ArrayList<>(parts.size());
                 for (ObjModel.Part part : parts) {
-                    // Single-sided on purpose. The originals called twoFacedCopy() here, but the
-                    // tubes are drawn with a no-cull render type, which already shows both faces
-                    // of a quad. Duplicating them put two coplanar copies in the same place,
-                    // which fought for depth.
-                    //
-                    // The uniform normal is what is left of an older attempt to stop one side of
-                    // a tube coming out darker than the other: the OBJ does not wind its faces
-                    // consistently (the same reason PipeQuadBaker bakes the pipe frame with
-                    // shade = false), so withComputedNormals() would hand neighbouring faces of
-                    // one surface opposed normals. It is no longer what fixes the shading —
-                    // LPRenderTypes.TUBE_CUTOUT drops the directional term entirely, because
-                    // vanilla's no-cull entity pipeline lights the back face from -Normal and
-                    // picks a side by winding, which no choice of normal can even out. Keeping
-                    // it costs nothing and leaves the mesh with sane normals for anything else
-                    // that reads them.
+                    // Single-sided: the no-cull render type already shows both faces, and
+                    // duplicates would fight for depth. The OBJ winds its faces inconsistently,
+                    // so a uniform normal is safer than computed ones.
                     placed.add(part.mesh().transform(transform).withUniformNormal(0.0f, 1.0f, 0.0f));
                 }
-                // The originals kept the four lanes as separate models only because each had to
-                // become its own RenderEntry; one mesh per orientation is equivalent and cheaper.
                 byOrientation.put(orientation, ObjMesh.merge(placed));
             });
             all.put(kind, byOrientation);
@@ -185,8 +160,6 @@ public final class TubeModels {
         public final @Nullable Identifier sprite;
         /**
          * Orientation drawn when there is no placed tube to read one from — the item form.
-         * These are the orientations LP1's five renderers returned from
-         * {@code getModelsWithoutPipe()}.
          */
         public final String orientationWithoutPipe;
 

@@ -16,13 +16,8 @@ import logisticspipes.api.util.ITankUtil;
 /**
  * LP's view of a neighbouring fluid inventory.
  *
- * <p>Was written against {@code IFluidHandler}, removed with the 21.9 transfer rework. The shape is
- * the same -- indexed tanks with a fill and a drain -- with the {@code simulate} flag replaced by a
- * transaction that is committed or dropped.</p>
- *
- * <p>Each method opens a root transaction. Every caller is LP tick logic starting a fresh
- * operation, never a participant in someone else's: {@code ITankUtil} is how a pipe reaches out to
- * a <em>neighbour's</em> tanks, so nothing upstream holds a context to join.</p>
+ * <p>Indexed tanks with a fill and a drain. Each method opens a root transaction: callers are LP
+ * tick logic reaching out to a neighbour's tanks, so there is no outer transaction to join.</p>
  */
 public class TankUtil implements ITankUtil {
 
@@ -67,8 +62,7 @@ public class TankUtil implements ITankUtil {
 
     @Override
     public @Nullable FluidStack drain(int amount, boolean doDrain) {
-        // No fluid named, so drain the first thing there is -- what the old amount-only overload of
-        // IFluidHandler#drain did. The new API is always resource-addressed.
+        // No fluid named, so drain the first thing there is.
         FluidResource first = IntStream.range(0, fluidHandler.size())
             .mapToObj(fluidHandler::getResource)
             .filter(resource -> !resource.isEmpty())

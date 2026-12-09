@@ -16,8 +16,7 @@ import logisticspipes.transport.PipeFluidTransportLogistics;
 
 /**
  * The fluid held in a fluid pipe's tanks: a level box in the centre and an arm towards each side
- * whose tank holds something, each as high as its tank is full. Port of LP1's
- * {@code LogisticsRenderPipe.renderFluids}, a copy of BuildCraft's fluid pipe renderer.
+ * whose tank holds something, each as high as its tank is full.
  */
 public final class PipeFluidRenderer {
 
@@ -26,7 +25,7 @@ public final class PipeFluidRenderer {
      */
     private static final float INSET = 0.01F;
     /**
-     * The fluid fills the core of a BuildCraft pipe, which is what LP1 drew it in.
+     * The fluid fills the core of a BuildCraft pipe.
      */
     private static final float LOW = 0.25F + INSET;
     private static final float HIGH = 0.75F - INSET;

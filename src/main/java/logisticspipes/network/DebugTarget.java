@@ -13,10 +13,6 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
  * What the player was pointing at when a debug tool asked.
- *
- * <p>The three cases used to travel as a mode plus an {@code int[]} whose length depended on it:
- * three for a block, one for an entity, none otherwise. Reading the array meant knowing the mode
- * first, and nothing stopped the two from disagreeing.
  */
 public sealed interface DebugTarget {
 

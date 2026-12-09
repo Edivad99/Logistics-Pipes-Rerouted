@@ -75,17 +75,9 @@ class ItemIdentifierTest {
         return ItemIdentifier.get(stack);
     }
 
-    // -- What the 1.12 damage field used to carry -----------------------------
+    // -- Variants and durability -----------------------------------------------
     //
-    // In 1.12 `damage` did two unrelated jobs, and both are why it was part of the identity:
-    //   1. variant discriminator for items with subtypes (wool colours, dyes, planks, stone)
-    //   2. durability for tools and armour
-    // getIgnoringNBT() kept damage, so it kept both; getUndamaged() guarded on isDamageable(), which
-    // is precisely what stopped it from collapsing red wool into white.
-    //
-    // In 1.21 the two jobs are carried by two different mechanisms, and the tests below pin that
-    // neither is lost: the 1.13 flattening moved variants into distinct Items, which the `item ==`
-    // check at the head of every projection handles for free, while durability stayed in the DAMAGE
+    // Variants are distinct Items, so every projection keeps them apart. Durability is the DAMAGE
     // component, which getIgnoringNBT() keeps and getUndamaged() drops.
 
     @Test
@@ -100,12 +92,8 @@ class ItemIdentifierTest {
 
     @Test
     void componentCarriedVariantsCollapseUnderGetIgnoringNBTAsTheyDidIn112() {
-        // Potion type is not a counterexample to the above: it has lived in NBT since 1.9 and was
-        // never metadata in 1.12.2, so getIgnoringNBT() collapsed healing and poison there too. In
-        // 1.21 it is the POTION_CONTENTS component, which this projection drops -- same observable
-        // behaviour. Enchanted books (STORED_ENCHANTMENTS) work the same way, but enchantments are
-        // a datapack registry in 1.21 and cannot be built without a server, so they are not covered
-        // here.
+        // Potion type is a component, so getIgnoringNBT() drops it. Enchanted books work the same
+        // way, but enchantments need a server to build, so they are not covered here.
         ItemIdentifier healing = potion(Potions.HEALING);
         ItemIdentifier poison = potion(Potions.POISON);
 

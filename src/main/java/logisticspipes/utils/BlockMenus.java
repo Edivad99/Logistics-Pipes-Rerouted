@@ -18,10 +18,9 @@ public final class BlockMenus {
     /**
      * Opens the block's screen for the player, the way right-clicking it would.
      *
-     * <p>Asking the block how it opens rather than replaying a right click is what makes this safe
-     * to do on the player's behalf: no item is used, so nothing gets placed or wrenched, and a
-     * block that refuses to open right now -- a chest with something sitting on top -- says so by
-     * having no provider. Replaying a click stopped opening containers at all in 1.21.
+     * <p>Asks the block how it opens rather than replaying a right click: no item is used, so
+     * nothing gets placed or wrenched, and a block that refuses to open right now -- a chest with
+     * something on top -- says so by having no provider.
      *
      * <p>The block entity is asked before the block: our own blocks carry their own
      * {@link MenuProvider}, which a vanilla block state lookup would not find.

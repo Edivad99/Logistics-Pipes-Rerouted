@@ -16,9 +16,7 @@ import logisticspipes.LPConstants;
 
 public class GuiCheckBox extends AbstractButton {
 
-    /**
-     * Replaces the old Button.id field removed in 1.20.1
-     */
+    /** Identifies the button to the screen's click handler. */
     public final int id;
     @Setter
     private boolean state;

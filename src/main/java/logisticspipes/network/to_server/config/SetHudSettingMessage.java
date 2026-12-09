@@ -21,10 +21,6 @@ import logisticspipes.world.item.component.LPDataComponents;
 /**
  * The player ticked one of the HUD glasses' checkboxes.
  *
- * <p>The setting is named rather than numbered: it used to travel as the checkbox's own widget id,
- * which the server turned back into behaviour with a {@code switch} over 0 to 5. Moving a checkbox
- * in the screen would have changed what the message meant.
- *
  * @param slot where the glasses are in the player's inventory; the server reads the setting off
  *             the item, not off the player
  */

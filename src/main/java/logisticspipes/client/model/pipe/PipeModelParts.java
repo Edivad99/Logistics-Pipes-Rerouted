@@ -13,11 +13,8 @@ import logisticspipes.client.model.mesh.ObjMesh;
  * The assembled, atlas-independent geometry of the pipe frame: every side, edge, corner,
  * support, mount and texture plate, already transformed into block space.
  *
- * <p>Replaces the fifteen mutable static maps on {@code LogisticsNewRenderPipe}
- * ({@code sideNormal}, {@code sideBC}, {@code edges}, {@code corners_M}, ...). Being
- * immutable and published as a single reference, it can be swapped wholesale on a resource
- * reload and read from the chunk-baking threads without synchronization — which the old
- * static {@code HashMap}s could not support.</p>
+ * <p>Immutable and published as a single reference, so it can be swapped wholesale on a
+ * resource reload and read from the chunk-baking threads without synchronization.</p>
  *
  * @see PipeModelPartsLoader for how these are built from the OBJ groups
  */

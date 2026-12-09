@@ -28,7 +28,7 @@ import logisticspipes.TestBootstrap;
 
 /**
  * Pins the DataComponents-based fluid identity: interning, canonicalization, and the deterministic
- * ordering that replaced the old randomly drawn {@code uniqueID}.
+ * ordering.
  */
 class FluidIdentifierTest {
 
@@ -153,8 +153,7 @@ class FluidIdentifierTest {
 
     @Test
     void allReturnsAStableSortedOrder() {
-        // This drives the fluid picker GUI. It used to be HashMap iteration order, which is
-        // unspecified and could differ between client and server.
+        // This drives the fluid picker GUI, so the order must match on client and server.
         FluidIdentifier.get(Fluids.WATER);
         FluidIdentifier.get(Fluids.LAVA);
 

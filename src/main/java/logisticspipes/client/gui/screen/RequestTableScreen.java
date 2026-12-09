@@ -551,7 +551,7 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
 
     @Override
     public void specialItemRendering(ItemIdentifier item, int x, int y) {
-        // Thaumcraft aspect rendering — blocked: Thaumcraft not ported to 1.20.1.
+        // Thaumcraft aspect rendering: not implemented.
     }
 
     @Override
@@ -667,7 +667,7 @@ public class RequestTableScreen extends LogisticsBaseGuiScreen<RequestTableMenu>
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (search.isFocused()) {
             if (!search.isEmpty() && search.handleKey(c, i)) {
                 return true;

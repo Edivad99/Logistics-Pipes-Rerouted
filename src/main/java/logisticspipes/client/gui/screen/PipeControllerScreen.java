@@ -109,7 +109,6 @@ public class PipeControllerScreen extends LogisticsBaseTabGuiScreen<PipeControll
 
         @Override
         public void renderIcon(GuiGraphicsExtractor guiGraphics, int x, int y) {
-            // A sneaky upgrade, the icon this tab had before the port.
             guiGraphics.item(LPItems.UPGRADE_SNEAKY.get().getDefaultInstance(), x, y);
         }
 

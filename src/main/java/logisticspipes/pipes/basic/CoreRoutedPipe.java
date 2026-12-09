@@ -1412,7 +1412,7 @@ public abstract class CoreRoutedPipe extends CoreUnroutedPipe
             return;
         }
         for (int i = 0; i < 6; i++) {
-            // A message that named fewer than six sides used to walk off the end of the list.
+            // A message may name fewer than six sides.
             PipeSignType type = PipeSignType.byId(i < types.size() ? types.get(i) : -1);
             if (type == null || !type.isAllowedFor(this)) {
                 signItem[i] = null;

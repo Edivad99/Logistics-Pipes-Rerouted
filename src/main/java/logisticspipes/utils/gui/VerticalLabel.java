@@ -26,8 +26,7 @@ public class VerticalLabel extends Label {
         Matrix3x2fStack pose = guiGraphics.pose();
         pose.pushMatrix();
         pose.translate(rect.getX0(), rect.getY0() + rect.getHeight());
-        // The 2D stack rotates about z by radians; the old Axis.ZP.rotationDegrees(-90f) quaternion
-        // has no counterpart now that the pose is a Matrix3x2f.
+        // The 2D pose rotates about z, in radians.
         pose.rotate((float) -Math.PI / 2f);
         if (backgroundColor != 0) {
             guiGraphics.fill(-1, -1, fontRenderer.width(text) + 1, fontRenderer.lineHeight + 1, backgroundColor);

@@ -33,15 +33,9 @@ import logisticspipes.world.level.block.entity.pipe.PipeVisualState;
  * {@link LogisticsRenderPipe}. Built with a fresh all-disconnected {@link PipeVisualState}
  * and the item's dummyPipe, so inventory icons show the 3D pipe body instead of a sprite.
  *
- * <p>Was a {@code BlockEntityWithoutLevelRenderer} attached per item through
- * {@code IClientItemExtensions#getCustomRenderer} until 1.21.4 removed both. The replacement is a
- * {@link SpecialModelRenderer}, referenced by id from the item's model definition -- see
- * {@code LPModelProvider}. The vertex work is unchanged: the render state still applies
- * {@code translate(-0.5, -0.5, -0.5)} before handing over, so every comment below about that
- * pre-applied centring still holds.</p>
- *
- * <p>The renderer no longer receives the {@link ItemStack}: {@link #extractArgument} pulls the
- * dummy pipe out ahead of time, which is all the geometry ever depended on.</p>
+ * <p>Referenced by id from the item's model definition, see {@code LPModelProvider}. The render
+ * state applies {@code translate(-0.5, -0.5, -0.5)} before handing over. {@link #extractArgument}
+ * pulls out the dummy pipe, which is all the geometry depends on.</p>
  */
 public class LogisticsPipeItemRenderer implements SpecialModelRenderer<CoreUnroutedPipe> {
 
@@ -57,10 +51,8 @@ public class LogisticsPipeItemRenderer implements SpecialModelRenderer<CoreUnrou
     }
 
     /**
-     * Corners of the volume the model occupies, in the item's own space. New in 1.21.6: the GUI
-     * item renderer uses it to size the render target when the model is oversized. Both renderers
-     * draw within the standard unit block that the render state has already centred on the origin,
-     * so the eight corners of that cube are the extents.
+     * Corners of the volume the model occupies, in the item's own space: the unit block the render
+     * state has already centred on the origin.
      */
     @Override
     public void getExtents(Consumer<Vector3fc> extents) {
@@ -157,11 +149,7 @@ public class LogisticsPipeItemRenderer implements SpecialModelRenderer<CoreUnrou
         try {
             // Vanilla ItemRenderer.render already applied translate(-0.5, -0.5, -0.5), which
             // centres the [0,1] pipe geometry; the display transform handles rotation and scale.
-            // Not submitItem: that path drives tint indices off an int[] the caller supplies, and
-            // these quads carry whatever tint index the baker gave them. Emitting them untinted is
-            // what the item has always done.
-            // putBulkData is gone; a quad's per-vertex colour, light and overlay ride on a
-            // QuadInstance now instead of being loose arguments.
+            // Not submitItem: the quads are emitted untinted, whatever tint index they carry.
             QuadInstance quadInstance = new QuadInstance();
             quadInstance.setLightCoords(light);
             quadInstance.setOverlayCoords(overlay);

@@ -192,8 +192,7 @@ public class AsyncAdvancedExtractor extends AsyncModule<ExtractorJob, @Nullable 
     public List<String> getClientInformation() {
         List<String> clientInformation = new ArrayList<>(extractor.getClientInformation());
         clientInformation.add(itemsIncluded.getValue() ? "Included" : "Excluded");
-        // The pair the tooltip looks for: it turns the filter into an item grid instead of the
-        // raw stack strings addAll(filterInventory.clientInformation) used to leave here.
+        // The marker the tooltip looks for: it shows the filter as an item grid.
         clientInformation.add("<inventory>");
         clientInformation.add("<that>" + filterInventory.getTagKey());
         return clientInformation;

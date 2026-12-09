@@ -36,8 +36,7 @@ import logisticspipes.world.item.LogisticsFluidContainer;
 
 /**
  * The fluid counterpart of {@link ItemIdentifier}: an immutable, interned, unique handle on a fluid
- * identity. Since 1.21 that identity is {@link Fluid} plus a {@link DataComponentPatch}, mirroring
- * how {@link FluidStack} itself is built.
+ * identity: {@link Fluid} plus a {@link DataComponentPatch}, like {@link FluidStack}.
  */
 public class FluidIdentifier implements Comparable<FluidIdentifier> {
 
@@ -64,9 +63,7 @@ public class FluidIdentifier implements Comparable<FluidIdentifier> {
     public final DataComponentPatch components;
     /**
      * Allocation-order tiebreaker keeping {@link #compareTo} a total order consistent with
-     * {@link #equals}. Replaces the old {@code uniqueID}, which was a random int drawn from a fresh
-     * {@code Random} per attempt and made the ordering of component-carrying fluids differ between
-     * runs.
+     * {@link #equals}, the same in every run.
      */
     private final long serial;
 
@@ -185,7 +182,7 @@ public class FluidIdentifier implements Comparable<FluidIdentifier> {
 
     /**
      * A mutable copy of this identity's {@link DataComponents#CUSTOM_DATA}, or null when it has
-     * none. The closest equivalent of the old {@code tag} field.
+     * none.
      */
     @Nullable
     public CompoundTag getCustomDataTag() {

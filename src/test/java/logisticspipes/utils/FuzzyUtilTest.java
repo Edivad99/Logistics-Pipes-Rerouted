@@ -103,9 +103,7 @@ class FuzzyUtilTest {
 
     @Test
     void woolColoursNeverMatchBecauseTheyAreDistinctItems() {
-        // These were one Item discriminated by metadata in 1.12, which is why damage was part of
-        // the identity back then. The 1.13 flattening made them distinct Items, so the item check
-        // keeps them apart no matter which fuzzy flags are set.
+        // Distinct Items, so the item check keeps them apart whatever the fuzzy flags.
         ItemIdentifier white = ItemIdentifier.get(Items.WOOL.pick(DyeColor.WHITE));
         ItemIdentifier red = ItemIdentifier.get(Items.WOOL.pick(DyeColor.RED));
         FuzzyFlagger flags = flagger(FuzzyFlag.IGNORE_DAMAGE, FuzzyFlag.IGNORE_NBT);
@@ -116,8 +114,7 @@ class FuzzyUtilTest {
 
     @Test
     void potionVariantsMatchUnderIgnoreNBTButNotWithoutIt() {
-        // Potion type was already NBT in 1.12, so IGNORE_NBT merged healing and poison there too.
-        // In 1.21 it is the POTION_CONTENTS component, which the IGNORE_NBT projection drops.
+        // Potion type is the POTION_CONTENTS component, which the IGNORE_NBT projection drops.
         ItemStack healingStack = new ItemStack(Items.POTION);
         healingStack.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.HEALING));
         ItemStack poisonStack = new ItemStack(Items.POTION);

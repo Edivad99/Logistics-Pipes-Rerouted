@@ -15,12 +15,8 @@ import logisticspipes.client.renderer.LPRenderTypes;
  * Base for LP's power-laser effects: particles that draw arbitrary textured geometry, blended
  * additively, rather than the single quad on the particle atlas every vanilla particle is.
  *
- * <p>Up to 1.21.8 they got away with overriding {@code Particle#render} and fetching a buffer
- * source of their own inside it. 1.21.9 removed that hook: particles no longer draw themselves,
- * they are collected into a {@link net.minecraft.client.particle.ParticleGroup} which extracts a
- * render state once per frame and submits it. An unknown {@link ParticleRenderType} falls back to
- * the textured-quad group, which cannot express this geometry, so LP registers a group of its own
- * -- see {@link GlowParticleGroup} -- and every particle returning {@link #GROUP} lands in it.</p>
+ * <p>The textured-quad group cannot express this geometry, so every particle returning
+ * {@link #GROUP} lands in {@link GlowParticleGroup}.</p>
  */
 public abstract class GlowGeometryParticle extends Particle {
 

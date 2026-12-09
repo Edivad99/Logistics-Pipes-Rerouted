@@ -16,9 +16,7 @@ import logisticspipes.utils.Color;
 
 public class SmallGuiButton extends AbstractButton {
 
-    /**
-     * Replaces the old Button.id field removed in 1.20.1
-     */
+    /** Identifies the button to the screen's click handler. */
     public final int id;
     private final int stringOffset;
     @Getter
@@ -55,15 +53,9 @@ public class SmallGuiButton extends AbstractButton {
     }
 
     /**
-     * 1.21.11 made {@code renderWidget} final and split it: subclasses fill in
-     * {@code renderContents}, and text is requested from an {@link ActiveTextCollector} rather than
-     * drawn onto the {@link GuiGraphicsExtractor}.
-     *
-     * <p>This does not call {@code renderDefaultLabel} because LP offsets the label vertically by
-     * {@code stringOffset}, which is the whole reason this class exists; the rest is that method's
-     * body. Two things worth knowing about the collector: it takes a vertical <em>band</em> rather
-     * than a baseline, and it has no colour argument at all -- the colour rides on the component's
-     * style, which is how {@code AbstractButton} applies {@code getLabelTextColor} too.</p>
+     * Like {@code renderDefaultLabel}, but with the label offset vertically by
+     * {@code stringOffset}. The {@link ActiveTextCollector} takes a vertical band, and the colour
+     * rides on the component's style.
      */
     @Override
     protected void extractContents(GuiGraphicsExtractor guiGraphics) {

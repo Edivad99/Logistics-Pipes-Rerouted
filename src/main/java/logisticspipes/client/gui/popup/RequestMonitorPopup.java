@@ -170,41 +170,15 @@ public class RequestMonitorPopup extends SubGuiScreen {
     }
 
     private void saveTreeToImage() {
-        // NOT PORTED TO 1.21.5. The 1.21.4 implementation is kept verbatim below.
-        //
-        // It rendered the whole request tree into an offscreen TextureTarget and handed it to
-        // Screenshot.takeScreenshot -- itself already a replacement for LP1's glReadPixels
-        // tile-stitching. 1.21.5 removed RenderTarget#bindWrite, #unbindWrite and #setClearColor: a
-        // draw no longer goes to "whatever target is currently bound", it goes to the target named by
-        // its RenderType's OutputStateShard, resolved at draw time. Every vanilla GUI render type
-        // names RenderStateShard.MAIN_TARGET, whose supplier is a fixed
-        // () -> Minecraft.getInstance().getMainRenderTarget(), and that field is private final --
-        // so there is nothing left to redirect.
-        //
-        // Reviving it needs one of:
-        //  - LP render types carrying their own OutputStateShard for every primitive the tree draws.
-        //    Blits would work (gg.blit already takes a render type factory), but text goes through
-        //    Font's own render types and items through the item renderer's, neither overridable, so
-        //    the image would come out half-empty.
-        //  - or dropping the offscreen buffer and capturing the main target instead, which caps the
-        //    export at the window size and needs the tree scaled to fit.
-        //
-        // Note that creating and reading a TextureTarget still works -- takeScreenshot now takes a
-        // Consumer<NativeImage> and accepts any RenderTarget -- it is only drawing into one that does
-        // not. saveImage below is untouched and is the half that gets reused.
-        //
-        // The TextureTarget, Screenshot, PoseStack, Matrix4f and ProjectionType imports are kept for
-        // the block below; they will read as unused until it comes back. Two calls in it no longer
-        // compile as written even setting the target aside: TextureTarget now takes a label as its
-        // first argument, and Screenshot.takeScreenshot returns nothing and takes a callback.
+        // Not implemented: vanilla's GUI render types always draw to the main target, so the tree
+        // cannot be drawn into an offscreen one. The block below needs exactly that.
         if (minecraft.player != null) {
             minecraft.player.sendSystemMessage(
                 Component.literal("Tree view export has not been ported to this Minecraft version"));
         }
         LogisticsPipes.LOG.warn("saveTreeToImage is not ported: 1.21.5 removed RenderTarget#bindWrite");
 
-        // // Renders the whole request tree into an offscreen framebuffer and saves it as a PNG,
-        // // replacing LP1's glReadPixels tile-stitching which is gone in 1.20.1.
+        // // Renders the whole request tree into an offscreen framebuffer and saves it as a PNG.
         // if (!table.watchedRequests.containsKey(orderId)) {
         // 	return;
         // }
@@ -409,8 +383,6 @@ public class RequestMonitorPopup extends SubGuiScreen {
                     List<String> tooltipList = new ArrayList<>();
                     tooltipList.add(ChatFormatting.BLUE + "Request Type: " + ChatFormatting.YELLOW + order.getType().name());
                     tooltipList.add(ChatFormatting.BLUE + "Send to Router ID: " + ChatFormatting.YELLOW + order.getRouterId());
-                    // The display item and the constant `true` that the old Object[] also carried
-                    // were never read back by the renderer, so they are gone.
                     tooltip = new OrderTooltip((int) (par1 * zoom.zoom - 10), (int) (par2 * zoom.zoom), tooltipList);
                 }
             }

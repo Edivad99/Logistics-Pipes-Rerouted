@@ -27,11 +27,8 @@ public class DictResource implements IResource {
     private final BitSet fuzzyFlags = new BitSet(4);
 
     /**
-     * The four fuzzy flags are named rather than sent as the {@link BitSet} that holds them.
-     *
-     * <p>The old encoding wrote {@code fuzzyFlags.get(0, 3)}, which silently dropped
-     * {@link FuzzyFlag#USE_ORE_CATEGORY} -- a leftover from when there were three flags. Naming
-     * them makes a fourth one impossible to forget, and leaves nothing to read a bit index from.
+     * The four fuzzy flags are named rather than sent as the {@link BitSet} that holds them, so
+     * none can be forgotten.
      */
     public static final StreamCodec<RegistryFriendlyByteBuf, DictResource> STREAM_CODEC =
         StreamCodec.composite(

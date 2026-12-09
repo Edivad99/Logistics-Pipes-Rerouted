@@ -256,10 +256,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
                         if (!handled) {
                             int i = 0;
                             for (ItemIdentifierStack stack : macroItems) {
-                                // Insert in sorted position. This used to be two branches, one keyed
-                                // on damage and one on the registry id; ItemIdentifier's total order
-                                // starts with the registry id and continues with the damage, so a
-                                // single compareTo covers both.
+                                // Insert in sorted position: by registry id, then damage.
                                 if (item.compareTo(stack.getItem()) < 0) {
                                     if (mouseButton == InputConstants.MOUSE_BUTTON_LEFT || wheelUp != 0) {
                                         macroItems.add(i, item.makeStack(1 + (wheelUp != 0 ? wheelUp - 1 : 0)));
@@ -480,7 +477,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (editName) {
             if (c == 13) {
                 editName = false;

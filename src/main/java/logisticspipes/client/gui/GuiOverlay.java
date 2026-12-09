@@ -53,9 +53,7 @@ public class GuiOverlay {
 
     /**
      * Draws the highlight over the slot the mouse is on. Called from {@code ScreenEvent.Render.Post},
-     * which is the event that hands us the screen's own {@link GuiGraphicsExtractor} -- the overlay used to run on
-     * {@code RenderFrameEvent.Post} and reach for whichever GuiGraphicsExtractor the last screen render had left on a
-     * static field, which meant it drew against stale state whenever that ordering did not hold.
+     * which hands over the screen's own {@link GuiGraphicsExtractor}.
      */
     public void renderOverGui(GuiGraphicsExtractor guiGraphics) {
         final Slot hovered = hoveredSlot();
@@ -94,9 +92,7 @@ public class GuiOverlay {
     /**
      * The slot the player is pointing at, or null when there is nothing to point at.
      *
-     * <p>Vanilla's own hover is what the highlight draws on and what the click reads, so the two
-     * cannot disagree about which slot the player meant. The overlay used to hit-test the slots
-     * itself against raw GLFW pixel coordinates it had scaled by hand.
+     * <p>Uses vanilla's own hover, so the highlight and the click agree on the slot.
      *
      * <p>The player's own inventory is skipped. Its slots are on the same screen but belong to a
      * different container, and the pattern can only name a slot of the inventory next to the pipe --

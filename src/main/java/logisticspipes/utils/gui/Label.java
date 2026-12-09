@@ -63,7 +63,7 @@ public class Label {
     }
 
     /**
-     * Reference equality, as in the original: the caller passes the very same instance back.
+     * Reference equality: the caller passes the very same instance back.
      */
     @SuppressWarnings("StringEquality")
     public boolean isTextEqual(String text) {

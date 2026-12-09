@@ -16,8 +16,7 @@ public class SparkParticle extends SingleQuadParticle {
 
     protected SparkParticle(ClientLevel level, double x, double y, double z, float scale,
         float red, float green, float blue, int multiplier, SpriteSet sprites) {
-        // 1.21.9 merged TextureSheetParticle into SingleQuadParticle, which wants the first sprite
-        // up front instead of letting the subclass set it afterwards.
+        // SingleQuadParticle wants the first sprite up front.
         super(level, x, y, z, 0, 0, 0, sprites.get(0, 1));
         this.rCol = red;
         this.gCol = green;

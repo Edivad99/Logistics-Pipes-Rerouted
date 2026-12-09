@@ -42,8 +42,7 @@ public class LogisticsStatisticsBlockEntity extends LogisticsSolidBlockEntity
     /**
      * Starts or stops tracking an item.
      *
-     * <p>Adding an item already tracked does nothing rather than tracking it twice, which is what
-     * the two packets that used to do this each checked for in their own way.
+     * <p>Adding an item already tracked does nothing.
      */
     public void setTracked(ItemIdentifier item, boolean tracked) {
         if (tracked) {

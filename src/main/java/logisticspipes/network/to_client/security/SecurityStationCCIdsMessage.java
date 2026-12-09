@@ -16,9 +16,6 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity;
 
 /**
  * The computer ids a security station excludes.
- *
- * <p>They used to travel as a {@code CompoundTag} holding a single {@code ListTag} of ints, built
- * and taken apart by hand at either end.
  */
 public record SecurityStationCCIdsMessage(BlockPos pos, List<Integer> excludedIds)
     implements CustomPacketPayload {

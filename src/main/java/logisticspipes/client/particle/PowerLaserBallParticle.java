@@ -15,7 +15,7 @@ import logisticspipes.LPConstants;
 
 /**
  * The glowing ball a power laser draws on its pipe: 27 textured quads turned 60 degrees apart about
- * all three axes, the whole of it spinning, as LP1 drew it.
+ * all three axes, the whole of it spinning.
  */
 public class PowerLaserBallParticle extends GlowGeometryParticle {
 
@@ -53,7 +53,7 @@ public class PowerLaserBallParticle extends GlowGeometryParticle {
         float spin = (float) Math.toRadians(
             ((level.getGameTime() + spinOffset) % SPIN_PERIOD) * ROTATION_SPEED + ROTATION_SPEED * partialTicks);
 
-        // The same chain of rotations LP1 pushed on the GL matrix: each turn builds on the last.
+        // Each turn builds on the last.
         Matrix4f matrix = new Matrix4f().translation(px, py, pz).rotateY(spin).rotateZ(spin);
         Vector3f corner = new Vector3f();
         for (int t = 0; t < 3; t++) {

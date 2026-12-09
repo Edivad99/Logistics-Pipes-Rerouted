@@ -20,10 +20,6 @@ import logisticspipes.client.model.mesh.UvTransform;
 
 /**
  * The LP solid block body and its cover plates, in each of the four facings.
- *
- * <p>Port of {@code LogisticsNewSolidBlockWorldRenderer}'s static maps and its
- * {@code computeRotated}. Same geometry, on the immutable mesh engine and without the
- * shared render state.</p>
  */
 public final class SolidBlockModelParts {
 
@@ -157,8 +153,7 @@ public final class SolidBlockModelParts {
                 return dir;
             }
             Direction result = dir;
-            // Reproduces the original's deliberate switch fall-through: rotation 0 turns three
-            // times, 3 turns twice, 1 turns once, 2 not at all.
+            // Rotation 0 turns three times, 3 turns twice, 1 turns once, 2 not at all.
             int turns = switch (rotation) {
                 case 0 -> 3;
                 case 3 -> 2;

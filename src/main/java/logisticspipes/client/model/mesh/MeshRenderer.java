@@ -10,10 +10,7 @@ import org.jspecify.annotations.Nullable;
  * Emits an {@link ObjMesh} straight into a {@link VertexConsumer}, for geometry that cannot
  * live in the chunk mesh — anything drawn at an arbitrary position rather than at a block.
  *
- * <p>Replaces {@code LPModel3DImpl.render(I3DOperation...)}, whose buffer, matrices, light
- * and colour came from the static {@code LPRenderStateImpl} singleton that callers had to
- * bind beforehand. Everything is a parameter here, so there is no cross-caller state to
- * corrupt and nothing to rebind when a buffer is drained mid-frame.</p>
+ * <p>Everything is a parameter, so there is no shared render state.</p>
  */
 public final class MeshRenderer {
 

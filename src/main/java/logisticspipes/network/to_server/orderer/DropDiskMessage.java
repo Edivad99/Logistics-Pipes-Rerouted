@@ -38,8 +38,7 @@ public record DropDiskMessage(BlockPos pos) implements CustomPacketPayload {
             return;
         }
         requestPipe.dropDisk();
-        // What the pipe holds now, which is nothing. The old packet sent the disk it had just
-        // dropped, leaving the screen showing a disk the pipe no longer had.
+        // What the pipe holds now, which is nothing.
         PacketDistributor.sendToPlayer(player, new DiskContentMessage(message.pos, requestPipe.getDisk()));
     }
 

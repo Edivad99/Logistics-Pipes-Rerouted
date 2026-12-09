@@ -143,7 +143,7 @@ public class GuiAddTracking extends SubGuiScreen implements IItemSearch {
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (i == 201) { //PgUp
             itemDisplay.prevPage();
         } else if (i == 209) { //PgDn

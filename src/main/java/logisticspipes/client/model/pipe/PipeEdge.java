@@ -5,12 +5,8 @@ import net.minecraft.core.Direction;
 /**
  * One of the twelve edges of the pipe frame, as the pair of faces it joins.
  *
- * <p>Extracted from {@code LogisticsNewRenderPipe.Edge}. Two constants are renamed: the
- * original called the south-east and south-west edges of the middle ring
- * {@code Lower_South_East} / {@code Lower_South_West} even though they are neither lower
- * nor paired with a vertical face. The constant names are only ever used in error text, and
- * {@link #groupName()} derives the OBJ name from the two faces, so nothing depends on
- * them.</p>
+ * <p>{@link #groupName()} derives the OBJ name from the two faces; the constant names only
+ * appear in error text.</p>
  */
 public enum PipeEdge {
 

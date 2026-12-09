@@ -17,9 +17,8 @@ import logisticspipes.client.model.tube.TubeModels;
  * <p>The two halves arrive from unrelated events, and their order is not guaranteed: sprites
  * are bound during the atlas stitch (inside the model manager's apply stage), while the OBJ
  * geometry is published by our own reload listener — and mod reload listeners apply
- * <em>after</em> the vanilla ones. Building the parts eagerly from
- * {@code ModelEvent.BakingCompleted} therefore ran before the OBJ files existed and produced
- * an empty set.</p>
+ * <em>after</em> the vanilla ones, so {@code ModelEvent.BakingCompleted} runs before the OBJ
+ * files exist.</p>
  *
  * <p>So the parts are rebuilt lazily instead: any event that could invalidate them just calls
  * {@link #markDirty()}, and the first reader afterwards does the work. {@link #generation()}

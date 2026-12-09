@@ -26,8 +26,7 @@ public interface IOrderInfoProvider {
      *
      * <p>Two of the components are groups rather than plain fields: {@link Progress} is everything
      * that answers "how far along is it", and {@link Target} the pair that is only meaningful
-     * together -- an order either has a destination or has not, and the old format wrote both
-     * fields behind one shared boolean to say so.
+     * together.
      */
     StreamCodec<RegistryFriendlyByteBuf, IOrderInfoProvider> STREAM_CODEC =
         StreamCodec.composite(
@@ -61,9 +60,7 @@ public interface IOrderInfoProvider {
     /**
      * Where an order is headed.
      *
-     * <p>Absent for an order that has not been assigned one yet. The two fields travel together
-     * because the old format wrote them behind one shared boolean, and reading either without the
-     * other says nothing.
+     * <p>Absent for an order that has not been assigned one yet. Either field alone says nothing.
      */
     record Target(BlockPos position, ItemIdentifier type) {
 

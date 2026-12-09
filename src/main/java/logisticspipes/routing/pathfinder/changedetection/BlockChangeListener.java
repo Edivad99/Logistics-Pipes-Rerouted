@@ -16,9 +16,6 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
 /**
  * Listens for block-place and block-break events so LP pipes can refresh their
  * tile cache when a non-LP neighbour appears or disappears.
- * <p>
- * Previously handled globally via ASM injection into all TileEntities; now done
- * via NeoForge block events registered on {@code MinecraftForge.EVENT_BUS}.
  *
  * <p>Both events fire BEFORE the change is committed, so notifications are
  * queued via {@link QueuedTasks} to run on the next server tick when the new

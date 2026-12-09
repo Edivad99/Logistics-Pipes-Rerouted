@@ -160,13 +160,7 @@ public class PipeMultiBlockTransportLogistics extends PipeTransportLogistics {
     /**
      * Plays the sound and particle of an explosion at the pipe, marking an item that reached a block
      * it should never have reached.
-     *
-     * <p>This used to build an {@code Explosion} and call {@code finalizeExplosion(true)} on it
-     * without ever calling {@code explode()}, so the block list stayed empty and the only thing that
-     * ever happened was the sound and the particle -- no block or entity damage. 1.21.3 turned
-     * Explosion into an interface implemented by the server-side ServerExplosion, which cannot be
-     * driven that way, so the two effects are produced directly. The values match what the old
-     * constructor defaulted to for a radius-4 DESTROY explosion.</p>
+     * No block or entity damage; the values are those of a radius-4 explosion.
      */
     private void spawnMisroutedItemExplosionEffect() {
         Level level = getWorld();

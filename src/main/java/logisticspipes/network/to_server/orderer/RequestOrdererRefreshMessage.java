@@ -18,9 +18,6 @@ import logisticspipes.request.RequestHandler.DisplayOptions;
  *
  * <p>Addressed by {@link RemotePipeTarget} because the remote orderer opens this GUI on a pipe in
  * another dimension.
- *
- * <p>The display option travels as itself. It used to be an int the receiver read as {@code n % 10}
- * and mapped back through a {@code switch}, so an unrecognised value silently meant "Both".
  */
 public record RequestOrdererRefreshMessage(RemotePipeTarget target, DisplayOptions options)
     implements CustomPacketPayload {

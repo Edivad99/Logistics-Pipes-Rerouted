@@ -21,9 +21,8 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
 /**
  * How much a fluid pipe is holding in each of its tanks, so the client can draw it.
  *
- * <p>One entry per side tank, by direction, then one for the centre tank, empty where there is nothing. The old format wrote a {@code BitSet} of
- * which sides were occupied and then only those stacks; {@code OPTIONAL_STREAM_CODEC} already
- * spends one byte on an empty stack, so the bitset bought nothing.
+ * <p>One entry per side tank, by direction, then one for the centre tank, empty where there is
+ * nothing.
  */
 public record PipeFluidUpdateMessage(BlockPos pos, List<FluidStack> sides) implements CustomPacketPayload {
 

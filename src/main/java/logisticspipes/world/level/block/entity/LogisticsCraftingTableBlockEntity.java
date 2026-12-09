@@ -409,9 +409,6 @@ public class LogisticsCraftingTableBlockEntity extends LogisticsSolidBlockEntity
         super.loadAdditional(input);
         inv.deserialize(input, "inv_");
         matrix.deserialize(input, "matrix_");
-        // The bare-username branch that used to sit here read a pre-PlayerIdentifier format where
-        // "placedBy" was a plain string. PlayerIdentifier nests its fields under that key now, so
-        // the string form can never match and the branch was dead.
         placedBy = PlayerIdentifier.deserialize(input, "placedBy");
         fuzzyFlags.deserialize(input);
         input.child("targetType").ifPresent(child ->
@@ -433,8 +430,7 @@ public class LogisticsCraftingTableBlockEntity extends LogisticsSolidBlockEntity
             placedBy.serialize(output, "placedBy");
         }
         fuzzyFlags.serialize(output);
-        // No explicit removal branch: a ValueOutput starts empty every save, so simply not writing
-        // the key is what the old tag.remove call was for.
+        // A ValueOutput starts empty every save, so not writing the key removes it.
         if (targetType != null) {
             ItemStackLoader.saveItemStack(output.child("targetType"), targetType.makeNormalStack(1));
         }

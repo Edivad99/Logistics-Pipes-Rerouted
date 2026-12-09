@@ -24,11 +24,9 @@ import logisticspipes.client.renderer.LPRenderTypes;
 /**
  * The particle group behind {@link GlowGeometryParticle}.
  *
- * <p>Vanilla's {@code QuadParticleGroup} extracts every particle into one big vertex buffer keyed
- * by {@code SingleQuadParticle.Layer}. LP's laser effects are not quads on the particle atlas, so
- * this group does the analogous thing for their geometry: extraction snapshots the vertices, one
- * list per texture, and submission hands each list to {@code submitCustomGeometry}, which is
- * 1.21.9's replacement for grabbing a buffer source and drawing directly.</p>
+ * <p>Like vanilla's {@code QuadParticleGroup}, but for geometry that is not quads on the particle
+ * atlas: extraction snapshots the vertices, one list per texture, and submission hands each list
+ * to {@code submitCustomGeometry}.</p>
  *
  * <p>No frustum test. The beams are up to a chunk long and are anchored at the pipe, so culling on
  * the anchor -- which is what {@code QuadParticleGroup} does with its point-in-frustum check --

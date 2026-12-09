@@ -16,9 +16,6 @@ import logisticspipes.utils.item.ItemIdentifierStack;
 
 /**
  * The fluid picker a dummy slot opens when it is clicked empty.
- *
- * <p>This used to be a method on the sided proxy interface, with the dedicated server carrying an
- * empty implementation of it. Only a client ever reaches this, so it lives on the client side now.
  */
 public final class FluidSelection {
 

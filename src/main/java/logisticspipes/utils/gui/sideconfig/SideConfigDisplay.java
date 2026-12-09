@@ -85,12 +85,7 @@ public abstract class SideConfigDisplay {
     private long initTime;
 
     private Minecraft mc = Minecraft.getInstance();
-    /**
-     * 26.1.2 moved {@code BlockAndTintGetter} into the client renderer package, and {@link Level}
-     * no longer implements it -- only {@link ClientLevel} does. This display is client-only and its
-     * level always comes from the player, so it holds the client type directly rather than casting
-     * at the one call site that needs it.
-     */
+    /** Client-only, so it holds the {@link ClientLevel}, which is the {@code BlockAndTintGetter}. */
     private final @Nullable ClientLevel level;
 
     private final Vector3d origin = new Vector3d();
@@ -291,7 +286,7 @@ public abstract class SideConfigDisplay {
      *
      * <p>The projection is swapped for the camera's perspective -- picture in picture hands over an
      * orthographic one, meant for flat content -- and the camera's view matrix becomes the pose
-     * everything is submitted under, there being no modelview stack to push it onto since 1.21.6.
+     * everything is submitted under.
      * The rectangle needs no scissor and the depth needs no clearing: the texture is both.
      *
      * <p>Nothing is drawn here: the picture-in-picture renderer renders the collector once this
@@ -322,10 +317,7 @@ public abstract class SideConfigDisplay {
             return;
         }
 
-        // The block atlas, the translucent blend and the disabled depth test are all carried by
-        // the render type. 1.21.6 removed every RenderType.gui* factory, so what used to be
-        // guiTexturedOverlay is now LP's own equivalent -- same POSITION_TEX_COLOR format with the
-        // depth test off, so the highlight still paints over the blocks behind it.
+        // The render type has the depth test off, so the highlight paints over the blocks behind it.
         RenderType renderType = LPRenderTypes.TEXTURED_OVERLAY.apply(RenderUtil.BLOCK_TEX);
         // Run when the collector is rendered, so the faces are copied out of the fields now.
         List<HighlightedFace> marked = new ArrayList<>(highlights);
@@ -428,13 +420,8 @@ public abstract class SideConfigDisplay {
         }
         poseStack.pushPose();
         poseStack.translate(pos.getX() - origin.x, pos.getY() - origin.y, pos.getZ() - origin.z);
-        // 26.1.2 removed BlockRenderDispatcher. A block drawn outside a chunk is resolved into a
-        // BlockModelRenderState -- the same object an entity renderer holds for a carried block --
-        // and submitted to the picture-in-picture renderer's collector.
-        //
-        // Lighting is full-bright rather than sampled from the level. The old path took the light
-        // from the block's own position, which for a preview floating in a GUI was arbitrary
-        // anyway, and there is no dispatcher left to ask.
+        // Resolved into a BlockModelRenderState and submitted to the picture-in-picture collector,
+        // full-bright since the preview floats in a GUI.
         try {
             renderState.clear();
             blockModels.update(renderState, state, BLOCK_DISPLAY_CONTEXT);

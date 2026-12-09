@@ -70,7 +70,7 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
     }
 
     /**
-     * LP1's {@code blocks/requesttable/requesttexture}, stitched into the block atlas by the
+     * {@code blocks/requesttable/requesttexture}, stitched into the block atlas by the
      * {@code blocks/} directory source. Looked up lazily because the atlas does not exist yet
      * when this class is loaded.
      */
@@ -144,7 +144,7 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
 
         // submitInternal draws what genuinely varies per frame: pipe signs, traveling items and
         // their transport boxes, the request table body and fluid overlays. The pipe frame
-        // itself now lives in the chunk mesh, supplied by PipeBakedModel.
+        // itself is in the chunk mesh, supplied by PipeBakedModel.
         poseStack.pushPose();
         try {
             submitInternal(state.blockEntity, 0, 0, 0, state.partialTicks, poseStack, collector, state.lightCoords,
@@ -155,12 +155,8 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
     }
 
     /**
-     * Draws the Request Table's full block body. Port of the dead 1.12
-     * LogisticsNewPipeWorldRenderer request-table branch onto the
-     * {@link LogisticsSolidBlockRenderer#renderSolid} draw path: the shared solid-block OBJ
-     * body plus cover plates, with plates omitted on connected sides and the body rotated
-     * to the table's facing. Texture is LP1's {@code blocks/requesttable/requesttexture}
-     * (stitched into the block atlas by the {@code blocks/} directory source).
+     * Draws the Request Table's block body: the shared solid-block OBJ body plus cover plates,
+     * with plates omitted on connected sides and the body rotated to the table's facing.
      */
     private void submitRequestTableBlock(PipeBlockRequestTable table, LogisticsGenericPipeBlockEntity pipeTile,
         PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int packedOverlay) {
@@ -190,11 +186,8 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
     }
 
     /**
-     * The request table on the mesh engine. It stays in the block entity renderer rather than
-     * moving to a baked model: it is an {@code isPipeBlock()} pipe, so
-     * {@code LogisticsNewRenderPipe} skips it and the pipe baked model has no geometry for it.
-     * What changes here is that nothing is read from or written to a shared render state —
-     * buffer, matrices, light and sprite are all arguments.
+     * The request table on the mesh engine. It stays in the block entity renderer because the pipe
+     * baked model has no geometry for it.
      */
     private void submitRequestTableBaked(PipeBlockRequestTable table, LogisticsGenericPipeBlockEntity pipeTile,
         PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int packedOverlay) {
@@ -231,17 +224,11 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
     private void submitInternal(@Nullable LogisticsGenericPipeBlockEntity blockEntity, double x, double y, double z,
         float partialTicks, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int packedOverlay,
         boolean renderContent) {
-        // In 1.20.1 the BER PoseStack is pre-translated, so we always pass (0,0,0).
-        // Use blockEntity==null as the sole in-hand signal instead.
+        // The pose is already at the block; a null blockEntity means it is drawn in hand.
         boolean inHand = (blockEntity == null);
         if (!inHand && blockEntity.pipe == null) {
             return;
         }
-
-        // 1.20.1: depth + rescale-normal + colour state are managed by the bound RenderType,
-        // so the old GlStateManager._enableDepthTest/_depthFunc/_depthMask block is gone.
-        // destroyStage overlay is handled by the outer BER pipeline (crumbling buffer) and
-        // no longer needs a per-pipe matrix push here.
 
         poseStack.pushPose();
         try {
@@ -250,9 +237,7 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
                     packedLight);
             }
 
-            // The Request Table is an isPipeBlock() pipe, so the pipe baked model holds no
-            // geometry for it and the 1.12 ISimpleBlockRenderingHandler that drew its block
-            // body was never ported: without this branch the table is invisible.
+            // The pipe baked model has no geometry for the Request Table, so its body is drawn here.
             if (!inHand && blockEntity.pipe instanceof PipeBlockRequestTable) {
                 submitRequestTableBlock((PipeBlockRequestTable) blockEntity.pipe, blockEntity, poseStack, collector,
                     packedLight, packedOverlay);
@@ -275,7 +260,6 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
         } finally {
             poseStack.popPose();
         }
-        // MCMP special renderer removed — MCMultiPart has no 1.20.1 port (former dummy was a no-op).
     }
 
     private void submitSolids(CoreUnroutedPipe pipe, double x, double y, double z, float partialTickTime,
@@ -382,14 +366,11 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
         poseStack.pushPose();
         poseStack.translate(x, y, z);
         poseStack.scale(renderScale, renderScale, renderScale);
-        // Historic order: yaw around Y, then pitch around X after a secondary yawForPitch
-        // rotation, matching the 1.12.2 glRotated sequence in CoreRoutedPipe-driven items.
+        // Yaw around Y, then pitch around X after a secondary yawForPitch rotation.
         poseStack.rotateDegrees(Axis.YP, (float) yaw);
         poseStack.rotateDegrees(Axis.YP, (float) yawForPitch);
         poseStack.rotateDegrees(Axis.XP, (float) pitch);
         poseStack.rotateDegrees(Axis.YP, (float) -yawForPitch);
-        // In 1.12.2 the -0.35 offset compensated for EntityItem's foot-to-center gap; in 1.20.1
-        // ir.renderStatic(GROUND) has no such offset, so we leave the item centred in the pipe.
         itemRenderer.setItemstack(itemstack).setLevel(level).setPartialTickTime(partialTickTime);
         itemRenderer.renderInWorld(poseStack, collector, packedLight, packedOverlay);
         poseStack.popPose();
@@ -459,9 +440,7 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
         poseStack.translate(0.0F, -0.3125F, -0.36F);
         poseStack.rotate(Axis.YP, (float) Math.PI);
 
-        // 26.2 turned the sign board into an ordinary block model: the entity model layer and the
-        // signs atlas it was drawn from are gone. A wall sign hangs on its block, so it never has
-        // the standing sign's post.
+        // The sign board is a block model. A wall sign hangs on its block, so it has no post.
         if (!signBoardResolved) {
             blockModels.update(signBoard, SIGN_BOARD, BLOCK_DISPLAY_CONTEXT);
             signBoardResolved = true;
@@ -486,10 +465,10 @@ public class LogisticsRenderPipe implements BlockEntityRenderer<LogisticsGeneric
     @Override
     public AABB getRenderBoundingBox(LogisticsGenericPipeBlockEntity blockEntity) {
         if (blockEntity.pipe == null) {
-            return new AABB(blockEntity.getBlockPos()); // 1.20.1: AABB(BlockPos) creates the unit block cube
+            return new AABB(blockEntity.getBlockPos());
         }
         if (!blockEntity.pipe.isMultiBlock()) {
-            return new AABB(blockEntity.getBlockPos()); // 1.20.1: AABB(BlockPos) creates the unit block cube
+            return new AABB(blockEntity.getBlockPos());
         } else {
             // The main block and the far corner of its own cube are in as well, so a multiblock
             // whose sub blocks all sit on one side still gets a box that contains the pipe itself.

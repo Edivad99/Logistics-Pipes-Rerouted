@@ -264,8 +264,6 @@ public abstract class OrdererScreen<T extends OrdererMenu> extends LogisticsBase
         } else if (id == 20) {
             itemDisplay.cycle();
         }
-
-        // super.actionPerformed removed — no such method in 1.20.1 Screen
     }
 
     protected int getStackAmount() {
@@ -287,7 +285,7 @@ public abstract class OrdererScreen<T extends OrdererMenu> extends LogisticsBase
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (search.isFocused()) {
             if (!search.isEmpty() && search.handleKey(c, i)) {
                 return true;

@@ -55,10 +55,8 @@ public class GuiManageChannelPopup extends SubGuiScreen implements IGUIChannelIn
     }
 
     /**
-     * The station these channels answer to, or null when it has none yet.
-     *
-     * <p>Read from the client's own copy of the station: both popups used to be opened by asking
-     * the server for this id and for a channel the client was already holding.
+     * The station these channels answer to, or null when it has none yet. Read from the client's
+     * own copy of the station.
      */
     private @Nullable UUID securityStationId() {
         final Level level = Minecraft.getInstance().level;

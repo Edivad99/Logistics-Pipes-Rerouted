@@ -16,10 +16,8 @@ import logisticspipes.routing.PipeRoutingConnectionType;
 /**
  * One route, as the routing debugger draws it.
  *
- * <p>An {@link ExitRoute} is a live server object: it points at two routers and a list of filters,
- * none of which exist on a client. It used to be sent whole anyway, and rebuilt by looking the
- * routers back up from their coordinates -- which meant loading chunks from a debug message, and
- * throwing when the pipe was not there. This carries what the debugger actually draws instead.
+ * <p>An {@link ExitRoute} points at server-side routers and filters, so this carries only what the
+ * debugger draws.
  *
  * @param destinationName    what the router prints as, for the debug window's list
  * @param networkDescription the route's own summary line

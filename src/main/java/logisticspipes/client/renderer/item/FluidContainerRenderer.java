@@ -22,10 +22,9 @@ import logisticspipes.utils.FluidIdentifier;
  *
  * <p>The item model switches to {@code fluid_container_filled} (via the
  * {@code logisticspipes:fluid} predicate registered here) when the stack holds a
- * fluid; that model's layer1 is LP1's window stencil, tinted by the item color
- * handler below. LP1 drew the actual fluid sprite through the stencil; tinting the
- * stencil with the fluid's dominant color (average of its still texture multiplied
- * by the fluid's tint color) reads the same at item scale.</p>
+ * fluid; that model's layer1 is the window stencil, tinted by the item color handler
+ * below with the fluid's dominant color (average of its still texture multiplied by the
+ * fluid's tint color).</p>
  */
 public class FluidContainerRenderer {
 

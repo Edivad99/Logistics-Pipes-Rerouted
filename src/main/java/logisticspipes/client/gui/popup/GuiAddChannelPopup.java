@@ -90,11 +90,8 @@ public class GuiAddChannelPopup extends SubGuiScreen {
     }
 
     /**
-     * Which channel the Save button writes to; empty creates a new one.
-     *
-     * <p>The edit form is this form with an identifier, so it says so here rather than adding a
-     * second Save button of its own -- which is what it used to do, leaving the inherited one in
-     * place to duplicate the channel it was meant to edit.
+     * Which channel the Save button writes to; empty creates a new one. The edit form overrides
+     * this rather than adding its own Save button.
      */
     protected Optional<UUID> channelToSave() {
         return Optional.empty();
@@ -155,7 +152,7 @@ public class GuiAddChannelPopup extends SubGuiScreen {
     @Override
     public boolean charTyped(CharacterEvent event) {
         char par1 = (char) event.codepoint();
-        int par2 = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int par2 = 0 /* CharacterEvent carries no modifiers */;
         if (!this.textInput.handleKey(par1, par2)) {
             return super.charTyped(event);
         }

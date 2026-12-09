@@ -9,11 +9,6 @@ import org.jspecify.annotations.Nullable;
 /**
  * The atlas sprites the pipe frame is textured with, resolved once per atlas stitch.
  *
- * <p>Replaces the six static {@code TextureTransformation} fields on
- * {@code LogisticsNewRenderPipe}. Those wrapped a sprite in an operation object so it could
- * be passed through the {@code I3DOperation} varargs at render time; with baking there is
- * nothing to defer, so the sprite is used directly.</p>
- *
  * @param basicPipe   the plain pipe body
  * @param inactive    body texture for an unpowered routed pipe
  * @param status      routed-pipe status overlay, shifted in UV per state

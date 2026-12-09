@@ -110,7 +110,7 @@ public class SelectItemOutOfList extends SubGuiScreen implements IItemSearch {
     @Override
     public boolean charTyped(CharacterEvent event) {
         char par1 = (char) event.codepoint();
-        int par2 = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int par2 = 0 /* CharacterEvent carries no modifiers */;
         if (!itemDisplay.keyTyped(par1, par2)) {
             if (par2 == 1 || !search.handleKey(par1, par2)) {
                 return super.charTyped(event);

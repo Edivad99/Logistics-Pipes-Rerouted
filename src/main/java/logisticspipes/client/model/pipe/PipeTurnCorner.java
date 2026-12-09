@@ -8,8 +8,7 @@ import net.minecraft.core.Direction;
  * A corner piece together with the axis it turns along — the 8 corners × 3 turns that make
  * up the {@code Corner_I_*} and {@code Spacer*} groups.
  *
- * <p>Extracted from {@code LogisticsNewRenderPipe.PipeTurnCorner}. The {@link #number} is
- * the spacer index baked into the OBJ group names and is not derivable from the corner and
+ * <p>The {@link #number} is the spacer index baked into the OBJ group names and is not derivable from the corner and
  * turn — it comes from how the model was authored.</p>
  */
 public enum PipeTurnCorner {

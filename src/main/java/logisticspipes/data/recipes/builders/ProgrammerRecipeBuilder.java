@@ -29,9 +29,7 @@ import logisticspipes.world.item.crafting.ProgrammerRecipe;
  * Datagen builder for {@link ProgrammerRecipe}, a shaped recipe that additionally requires the
  * programmer in the grid to be programmed for the result item.
  *
- * <p>Up to 1.21.1 this only had to subclass {@link net.minecraft.data.recipes.ShapedRecipeBuilder}
- * and override {@code save}. 1.21.3 made that class's constructors private,
- * so the shaped-pattern bookkeeping is duplicated here instead.
+ * <p>{@code ShapedRecipeBuilder} cannot be subclassed, so its pattern bookkeeping is duplicated here.
  */
 public class ProgrammerRecipeBuilder implements RecipeBuilder {
 

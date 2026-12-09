@@ -474,8 +474,7 @@ public class LogisticsGenericPipeBlock extends Block implements EntityBlock {
         if (LogisticsGenericPipeBlock.isValid(pipe)) {
             if (!heldItem.isEmpty()) {
                 if (heldItem.is(ItemTags.SIGNS) || heldItem.is(ItemTags.HANGING_SIGNS)) {
-                    // SignItem removed in 26.3 — sign items are only identifiable by tag
-                    // Sign will be placed anyway, so lets show the sign gui
+                    // The sign is placed anyway, so let it show the sign GUI.
                     return InteractionResult.PASS;
                 } else if (heldItem.getItem() instanceof ItemLogisticsPipe) {
                     return InteractionResult.PASS;

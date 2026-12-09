@@ -74,10 +74,6 @@ public class SneakyConfigurationPopup extends SubGuiScreen {
 
     /**
      * Where the 3D scene goes, in GUI coordinates: the black panel, exactly.
-     *
-     * <p>The offsets this used to carry were part of the old immediate-mode viewport, which was
-     * clipped by a scissor rather than blitted; they left the scene sitting ten pixels low and
-     * running nine pixels past the bottom of the panel it belongs in.
      */
     private Rectangle sceneRect() {
         return bounds;

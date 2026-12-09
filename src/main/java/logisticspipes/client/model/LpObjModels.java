@@ -13,8 +13,7 @@ import logisticspipes.client.model.mesh.ObjModel;
  * reload.
  *
  * <p>Every model is authored at 100× and is scaled to block space by
- * {@link ObjModelManager} as it is parsed, matching the {@code new LPScale(1 / 100f)} that
- * each of the old {@code loadModels()} methods passed to {@code parseObjModels}.</p>
+ * {@link ObjModelManager} as it is parsed.</p>
  */
 public final class LpObjModels {
 

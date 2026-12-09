@@ -66,9 +66,7 @@ public class LogisticsGenericSubMultiBlockBlockEntity extends BlockEntity
     }
 
     /**
-     * Reads a position stored as three doubles, the shape this used to be written in. The
-     * values are whole numbers -- they have always been block positions -- but the keys and their
-     * type stay as they were, so worlds saved before this became a {@link BlockPos} still load.
+     * Reads a block position stored as three doubles, the format saved worlds use.
      */
     private static @Nullable BlockPos readPos(String prefix, ValueInput input) {
         double x = input.getDoubleOr(prefix + "xPos", Double.NaN);
@@ -90,16 +88,9 @@ public class LogisticsGenericSubMultiBlockBlockEntity extends BlockEntity
     }
 
     /**
-     * Removing a sub block takes its main pipes down with it. Was
-     * {@code LogisticsBlockGenericSubMultiBlock#onRemove} before 1.21.5 split block removal into
-     * {@code preRemoveSideEffects} (block entity still attached) and
-     * {@code affectNeighborsAfterRemoval} (block entity already gone).
-     *
-     * <p>The old body also called {@code onRemove} on the pipe block with the same state for both
-     * the old and the new state, which its own {@code state.getBlock() != newState.getBlock()}
-     * guard always rejected; that call did nothing and has not been carried over. Re-entrancy is
-     * still handled by {@code redirectedToMainPipe}, which
-     * {@code LogisticsBlockGenericPipe#removePipe} raises while it clears sub blocks.</p>
+     * Removing a sub block takes its main pipes down with it. Re-entrancy is handled by
+     * {@code redirectedToMainPipe}, which {@code LogisticsBlockGenericPipe#removePipe} raises while
+     * it clears sub blocks.
      *
      * <p>The main pipes are destroyed with drops, since breaking any block of a multiblock pipe
      * should give the pipe back. A creative player breaking a sub block never gets here with the

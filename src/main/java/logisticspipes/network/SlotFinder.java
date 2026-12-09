@@ -36,8 +36,6 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
  * open screen was clicked, and the screen belongs to the neighbour, not to the pipe. So the pipe's
  * GUI asks the server to open the neighbour, the server tells the client to highlight it, and the
  * click comes back here to be resolved against the real inventory.
- *
- * <p>This used to live inside the packets themselves. It is server logic, not serialization.
  */
 public final class SlotFinder {
 

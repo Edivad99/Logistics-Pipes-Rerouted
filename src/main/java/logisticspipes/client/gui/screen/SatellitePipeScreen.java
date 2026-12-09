@@ -89,7 +89,7 @@ public class SatellitePipeScreen extends LogisticsBaseGuiScreen<SatelliteMenu> {
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (!input.handleKey(c, i)) {
             return super.charTyped(event);
         }

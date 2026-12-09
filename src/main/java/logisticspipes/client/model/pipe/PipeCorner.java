@@ -6,9 +6,6 @@ import net.minecraft.core.Direction;
  * One of the eight corners of the pipe frame, named by its up/down, north/south and
  * east/west components. The component letters spell the OBJ group names, e.g.
  * {@code Corner_M_D_NE} for {@link #DOWN_NORTH_EAST}.
- *
- * <p>Extracted from {@code LogisticsNewRenderPipe} so the baked-model pipeline can name
- * pipe parts without depending on the legacy immediate-mode renderer.</p>
  */
 public enum PipeCorner {
 

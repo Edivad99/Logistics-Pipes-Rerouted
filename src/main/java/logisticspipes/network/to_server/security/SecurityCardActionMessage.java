@@ -15,9 +15,6 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity.Card
 
 /**
  * The player pressed one of the security station's card buttons.
- *
- * <p>The action is named rather than numbered: the four buttons used to travel as 0 to 3, which the
- * station turned back into behaviour with a bare {@code switch}.
  */
 public record SecurityCardActionMessage(BlockPos pos, CardAction action) implements CustomPacketPayload {
 

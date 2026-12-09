@@ -21,8 +21,7 @@ import logisticspipes.utils.item.ItemIdentifier;
  * <p>Worked out by the server whenever the grid changes, because deciding which of several matching
  * recipes wins depends on state the client does not have.
  *
- * <p>Empty when the grid matches no recipe at all, which the old packet expressed by writing a null
- * item identifier.
+ * <p>Empty when the grid matches no recipe at all.
  */
 public record CraftingTargetMessage(BlockPos pos, Optional<ItemIdentifier> target)
     implements CustomPacketPayload {

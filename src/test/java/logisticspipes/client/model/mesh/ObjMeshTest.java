@@ -13,9 +13,7 @@ import org.joml.Matrix4f;
 import org.junit.jupiter.api.Test;
 
 /**
- * Covers the mesh engine that replaces the CodeChickenLib-derived {@code LPModel3DImpl} /
- * {@code LPQuadData} pair. The old code had no tests at all -- the only regression check was the
- * part-count assertions in {@code LogisticsNewRenderPipe.loadModels()}.
+ * Covers the mesh engine.
  */
 class ObjMeshTest {
 
@@ -180,8 +178,7 @@ class ObjMeshTest {
 
     @Test
     void sideOrientationAndRotationHaveOppositeHandednessAsInTheOriginal() {
-        // sideOrientation comes from CCL's precomputed quarter-turn table and turns the
-        // other way from the axis-angle Rotation constructor. Both senses are load-bearing.
+        // sideOrientation turns the other way from rotation. Both senses are load-bearing.
         ObjMesh bySide = unitQuad().transform(MeshTransforms.sideOrientation(1));
         ObjMesh byAxis = unitQuad().transform(MeshTransforms.rotation(Math.PI / 2, 0.0, 1.0, 0.0));
 
@@ -191,8 +188,7 @@ class ObjMeshTest {
 
     @Test
     void rotationTakesRadiansAndTurnsAboutTheOrigin() {
-        // Guards against the two defects in CCLProxy.getRotation, which ran toRadians over
-        // an already-radian argument and rotated about (0.5, 0.5, 0.5).
+        // The angle is in radians and the axis goes through the origin.
         ObjMesh rotated = unitQuad().transform(MeshTransforms.rotation(Math.PI / 2, 0.0, 1.0, 0.0));
 
         assertEquals(0f, rotated.x(0, 1), 1e-6f);

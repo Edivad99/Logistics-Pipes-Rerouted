@@ -77,6 +77,4 @@ public class LogisticsFluidContainer extends LogisticsItem implements IItemAdvan
             }
         }
     }
-
-    // fillItemCategory removed in 1.20.1 — creative tab content registered via BuildCreativeModeTabContentsEvent
 }

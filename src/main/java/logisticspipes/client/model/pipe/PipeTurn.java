@@ -3,7 +3,7 @@ package logisticspipes.client.model.pipe;
 import net.minecraft.core.Direction;
 
 /**
- * The axis a corner piece turns along. Extracted from {@code LogisticsNewRenderPipe.Turn}.
+ * The axis a corner piece turns along.
  */
 public enum PipeTurn {
 

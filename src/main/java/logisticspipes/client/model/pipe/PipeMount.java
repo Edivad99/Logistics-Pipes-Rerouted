@@ -5,8 +5,6 @@ import net.minecraft.core.Direction;
 /**
  * A mount bracket: the face it belongs to, and which neighbouring face it leans against.
  * Names the {@code Mount_<dir>_<side>} and {@code Texture_Connector_<dir>_<side>} groups.
- *
- * <p>Extracted from {@code LogisticsNewRenderPipe.PipeMount}.</p>
  */
 public enum PipeMount {
 

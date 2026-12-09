@@ -24,9 +24,8 @@ public final class ItemHandlers {
     /**
      * Takes up to {@code amount} out of one slot, whatever it holds.
      *
-     * <p>Replaces {@code IItemHandler#extractItem(slot, amount, simulate)}. The new API is
-     * resource-addressed -- you say what you want, not just how much -- so the slot's own contents
-     * are read first and used as the request.</p>
+     * <p>The handler is resource-addressed, so the slot's own contents are read first and used as
+     * the request.</p>
      */
     public static ItemStack extractItem(ResourceHandler<ItemResource> handler, int index, int amount,
         boolean simulate) {
@@ -58,9 +57,7 @@ public final class ItemHandlers {
         }
     }
 
-    /**
-     * Replaces {@code IItemHandler#getSlotLimit(slot)}.
-     */
+    /** How many items the slot can hold. */
     public static int slotLimit(ResourceHandler<ItemResource> handler, int index) {
         ItemResource held = handler.getResource(index);
         return handler.getCapacityAsInt(index, held);

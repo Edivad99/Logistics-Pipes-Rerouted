@@ -19,9 +19,7 @@ import logisticspipes.world.item.ItemModule;
  * A module's settings screen.
  *
  * <p>One menu covers all three places a module can be -- in a pipe, in a chassis slot, or held in
- * hand -- because {@link ModuleTarget} already knows how to find it in each. The GUI system this
- * replaces needed two providers per module, one for the pipe and one for the hand, differing only
- * in that lookup.
+ * hand -- because {@link ModuleTarget} already knows how to find it in each.
  */
 public abstract class ModuleMenu extends DummyMenu {
 

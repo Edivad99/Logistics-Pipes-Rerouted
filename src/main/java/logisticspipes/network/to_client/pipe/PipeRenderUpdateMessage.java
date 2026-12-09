@@ -14,8 +14,7 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
 /**
  * A pipe's connections changed in a way the client cannot see coming, so it should look again.
  *
- * <p>Nothing but the position travels: the client works the new shape out for itself. The old
- * packet also carried an integer, which no sender ever set and the receiver never read.
+ * <p>Nothing but the position travels: the client works the new shape out for itself.
  */
 public record PipeRenderUpdateMessage(BlockPos pos) implements CustomPacketPayload {
 

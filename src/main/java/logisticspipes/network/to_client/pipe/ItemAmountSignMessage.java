@@ -21,9 +21,6 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
 
 /**
  * What an item amount sign shows: which item, and how many.
- *
- * <p>The side used to travel as the ordinal of a {@code Direction} in an int field named
- * {@code integer}, with the amount in one named {@code integer2}.
  */
 public record ItemAmountSignMessage(
     BlockPos pos,

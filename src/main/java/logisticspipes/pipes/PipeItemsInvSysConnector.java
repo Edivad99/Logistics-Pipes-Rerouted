@@ -344,7 +344,7 @@ public class PipeItemsInvSysConnector extends CoreRoutedPipe
             return; // system.throw("why you try to insert empty stack?");
         }
         if (info.destinationint < 0) {
-            return; // The item does not have a destination anymore, maybe the target pipe has been removed... We cannot do anything anymore so just let it be.
+            return; // The item lost its destination, maybe the target pipe was removed: let it be.
         }
         if (isInventoryConnected(tile)) {
             if (hasRemoteConnection()) {

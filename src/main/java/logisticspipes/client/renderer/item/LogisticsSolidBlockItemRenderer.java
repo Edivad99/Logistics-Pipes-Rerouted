@@ -20,15 +20,9 @@ import logisticspipes.world.level.block.LogisticsSolidBlock;
  * Draws an LP solid block item using the same OBJ geometry as
  * {@link LogisticsSolidBlockRenderer}.
  *
- * <p>Was a {@code BlockEntityWithoutLevelRenderer} attached per item through
- * {@code IClientItemExtensions#getCustomRenderer} until 1.21.4 removed both. The replacement is a
- * {@link SpecialModelRenderer}, referenced by id from the item's model definition -- see
- * {@code LPModelProvider}. The vertex work is unchanged: the render state still applies
- * {@code translate(-0.5, -0.5, -0.5)} before handing over, so the shared draw path still lands in
- * the unit cube it expects.</p>
- *
- * <p>The renderer no longer receives the {@link ItemStack}: whatever it needs is pulled out ahead of
- * time by {@link #extractArgument}, which here is the block type driving the geometry.</p>
+ * <p>Referenced by id from the item's model definition, see {@code LPModelProvider}. The render
+ * state applies {@code translate(-0.5, -0.5, -0.5)} before handing over, so the shared draw path
+ * lands in the unit cube it expects. {@link #extractArgument} pulls out the block type.</p>
  */
 public class LogisticsSolidBlockItemRenderer implements SpecialModelRenderer<LogisticsSolidBlock> {
 
@@ -43,10 +37,8 @@ public class LogisticsSolidBlockItemRenderer implements SpecialModelRenderer<Log
     }
 
     /**
-     * Corners of the volume the model occupies, in the item's own space. New in 1.21.6: the GUI
-     * item renderer uses it to size the render target when the model is oversized. Both renderers
-     * draw within the standard unit block that the render state has already centred on the origin,
-     * so the eight corners of that cube are the extents.
+     * Corners of the volume the model occupies, in the item's own space: the unit block the render
+     * state has already centred on the origin.
      */
     @Override
     public void getExtents(Consumer<Vector3fc> extents) {

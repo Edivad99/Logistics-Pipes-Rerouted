@@ -14,9 +14,7 @@ public class GuiStringHandlerButton extends Button {
     }
 
     /**
-     * 1.21.11 made {@code Button} abstract and {@code renderWidget} final: what a subclass fills in
-     * is {@code renderContents}. Drawing matches {@code Button.Plain}, the concrete vanilla
-     * variant; the point of this class is the message refresh in front of it.
+     * Draws like {@code Button.Plain}, after refreshing the message.
      */
     @Override
     protected void extractContents(GuiGraphicsExtractor guiGraphics) {

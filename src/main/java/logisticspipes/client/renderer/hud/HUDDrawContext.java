@@ -22,22 +22,12 @@ import logisticspipes.client.renderer.LPRenderTypes;
 /**
  * The drawing surface the head-up display renders onto.
  *
- * <p>LP's HUD panels hang in the world above a pipe, billboarded towards the camera. Up to 1.21.5
- * they were drawn with a {@link net.minecraft.client.gui.GuiGraphicsExtractor} whose pose had been loaded
- * with the camera orientation and a 3D translation -- a GUI object used for world geometry. 1.21.6
- * closed that door: {@code GuiGraphicsExtractor.pose()} is a {@link org.joml.Matrix3x2fStack}, so it cannot
- * express a billboard, and {@code GuiGraphicsExtractor} now writes into a {@code GuiRenderState} that is
- * rendered in screen space at the end of the frame.</p>
+ * <p>LP's HUD panels hang in the world above a pipe, billboarded towards the camera, so they are
+ * drawn in world space with the level render stage's {@link PoseStack} and a
+ * {@link SubmitNodeStorage} of the HUD's own.</p>
  *
- * <p>Picture-in-Picture is not the replacement: it draws to a texture and submits it to the
- * {@code GuiRenderState}, which also lands in screen space. The replacement is to stop pretending
- * and draw in world space directly, which is what this class does -- the same primitives the HUD
- * actually used, backed by the level render stage's {@link PoseStack} and a
- * {@link SubmitNodeStorage} of the HUD's own. 26.2 removed {@code MultiBufferSource}: geometry is
- * submitted to a storage and drawn when the feature dispatcher renders it.</p>
- *
- * <p>Coordinates are the panel-local pixel coordinates the HUD code has always used; the caller
- * sets up the pose so that one unit is one HUD pixel.</p>
+ * <p>Coordinates are panel-local pixels; the caller sets up the pose so that one unit is one HUD
+ * pixel.</p>
  */
 public class HUDDrawContext {
 
@@ -110,7 +100,7 @@ public class HUDDrawContext {
         }
     }
 
-    /** Filled rectangle, ARGB. Replaces {@code GuiGraphicsExtractor#fill}. */
+    /** Filled rectangle, ARGB. */
     public void fill(int x0, int y0, int x1, int y1, int color) {
         if (x0 > x1) {
             int swap = x0;
@@ -138,8 +128,8 @@ public class HUDDrawContext {
     }
 
     /**
-     * Textured rectangle. Replaces the {@code GuiGraphicsExtractor#blit} overload the HUD used: {@code u}
-     * and {@code v} are pixel offsets into a {@code texWidth} x {@code texHeight} sheet.
+     * Textured rectangle: {@code u} and {@code v} are pixel offsets into a {@code texWidth} x
+     * {@code texHeight} sheet.
      */
     public void blit(Identifier texture, int x, int y, float u, float v, int width, int height,
         int texWidth, int texHeight) {
@@ -167,9 +157,8 @@ public class HUDDrawContext {
     }
 
     /**
-     * Replaces {@code GuiGraphicsExtractor#drawString}. 26.2 removed {@code Font#drawInBatch}; text
-     * is a submission like any other and the text feature renderer draws it with the game font, so
-     * {@code font} only measures here.
+     * Submits text for the text feature renderer, which draws it with the game font; {@code font}
+     * only measures here.
      */
     public void drawString(Font font, String text, int x, int y, int color, boolean shadow) {
         beginningForeign();
@@ -190,15 +179,14 @@ public class HUDDrawContext {
         drawString(font, text, x, y, color, shadow);
     }
 
-    /** Replaces {@code GuiGraphicsExtractor#drawCenteredString}. */
+    /** Text centred on {@code centerX}. */
     public void drawCenteredString(Font font, String text, int centerX, int y, int color, boolean shadow) {
         drawString(font, text, centerX - font.width(text) / 2, y, color, shadow);
     }
 
     /**
-     * Replaces {@code GuiGraphicsExtractor#renderItem}. The GUI version bakes in its own 16x16 projection and
-     * lighting; in world space the transform is ours, so the stack is scaled to the same 16 pixels
-     * and flipped on Y, since HUD coordinates grow downwards while item models grow upwards.
+     * An item, scaled to 16 pixels and flipped on Y, since HUD coordinates grow downwards while item
+     * models grow upwards.
      */
     public void renderItem(ItemStack stack, int x, int y) {
         if (stack.isEmpty()) {

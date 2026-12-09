@@ -289,9 +289,7 @@ public class PipeLogisticsChassis extends CoreRoutedPipe
     @Override
     public void serialize(ValueOutput output) {
         super.serialize(output);
-        // updateModuleInventory still needs a registry provider for the module payloads, and the
-        // ValueOutput no longer carries one; the pipe's own world is the same access it uses on the
-        // other call paths.
+        // The ValueOutput carries no registry provider, so use the pipe's own world.
         updateModuleInventory(getLevel().registryAccess());
         moduleInventory.serialize(output, "chassi");
     }

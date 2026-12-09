@@ -120,8 +120,7 @@ class ServerTickExecutorTest {
     }
 
     /**
-     * The translation of the old {@code withContext(serverScope)}: a background job asks for a step
-     * to happen on the server thread and waits for its result.
+     * A background job asks for a step to happen on the server thread and waits for its result.
      */
     @Test
     @Timeout(value = 10, unit = TimeUnit.SECONDS)

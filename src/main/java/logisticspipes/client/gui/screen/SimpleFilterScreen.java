@@ -23,8 +23,7 @@ public class SimpleFilterScreen extends ModuleBaseScreen<SimpleFilterMenu> {
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
-        // Asked of the interface, not of the concrete inventory: a module whose filter is a
-        // property wraps one rather than being one, and the cast that used to be here threw.
+        // Asked of the interface: a module whose filter is a property wraps an inventory.
         final String name = filter.getFilterInventory() instanceof IItemIdentifierInventory inventory
             ? inventory.getName() : "";
         guiGraphics.text(minecraft.font, name, 8, 6, 0xFF404040, false);

@@ -103,7 +103,7 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
     @Override
     public boolean charTyped(CharacterEvent event) {
         char p_73869_1_ = (char) event.codepoint();
-        int p_73869_2_ = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int p_73869_2_ = 0 /* CharacterEvent carries no modifiers */;
         for (int i = 0; i < tabList.size(); i++) {
             if (current_Tab == i) {
                 if (tabList.get(i).handleKey(p_73869_2_, p_73869_1_)) {
@@ -183,10 +183,7 @@ public class LogisticsBaseTabGuiScreen<T extends AbstractContainerMenu>
         /**
          * Adds a button to this tab, and routes its press to {@link #buttonClicked}.
          *
-         * <p>Tabs answer their buttons in one place rather than one listener each -- that used to
-         * be {@code actionPerformed}, which 1.20.1 replaced with per-button listeners. Nothing
-         * called {@code buttonClicked} after the port, so every tab button that relied on it did
-         * nothing at all. A button that brought its own listener keeps it; both run.
+         * <p>A button that brought its own listener keeps it; both run.
          */
         public AbstractButton addRenderableWidget(AbstractButton button) {
             if (button instanceof SmallGuiButton smallButton) {

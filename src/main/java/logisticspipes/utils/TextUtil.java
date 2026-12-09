@@ -77,8 +77,7 @@ public final class TextUtil {
     }
 
     /**
-     * Appends the tooltip lines to {@code tooltip}. Takes a {@link Consumer} rather than a list
-     * since 1.21.5, which is what {@code Item.appendHoverText} now hands out.
+     * Appends the tooltip lines to {@code tooltip}.
      */
     public static void addTooltipInformation(ItemStack stack, Consumer<Component> tooltip, boolean extended) {
         String descriptionId = stack.getItem().getDescriptionId();

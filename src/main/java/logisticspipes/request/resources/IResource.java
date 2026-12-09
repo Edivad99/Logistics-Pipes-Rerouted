@@ -18,7 +18,7 @@ public interface IResource {
      * Tag and body: the tag says which of the three implementations follows.
      *
      * <p>The tag is the enum constant, not its ordinal, so the declaration order of
-     * {@link ResourceNetwork} is no longer part of the protocol.
+     * {@link ResourceNetwork} is not part of the protocol.
      */
     StreamCodec<RegistryFriendlyByteBuf, IResource> STREAM_CODEC =
         NeoForgeStreamCodecs.<RegistryFriendlyByteBuf, ResourceNetwork>enumCodec(ResourceNetwork.class)

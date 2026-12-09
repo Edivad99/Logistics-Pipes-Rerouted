@@ -58,7 +58,7 @@ public class ItemPipeManager extends LogisticsItem {
     /**
      * Right-clicking a non-pipe block with the Pipe Manager rotates it clockwise,
      * cycling through FACING / HORIZONTAL_FACING / AXIS properties as available.
-     * LP pipe tiles are handled by blockActivated() upstream; this handles everything else.
+     * LP pipes are handled by blockActivated(); this handles everything else.
      */
     @Override
     public InteractionResult useOn(UseOnContext ctx) {

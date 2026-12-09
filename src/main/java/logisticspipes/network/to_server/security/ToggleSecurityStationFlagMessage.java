@@ -17,9 +17,7 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity.Secu
  * The player ticked one of the security station's checkboxes.
  *
  * <p>Only which checkbox travels, not what it was set to: the station toggles, and answers with
- * {@link logisticspipes.network.to_client.security.SecurityStationFlagsMessage}. The old packet did send a
- * value, and the server threw it away -- so two players ticking at once could each be told the
- * opposite of what they clicked, which is correct, but only by accident.
+ * {@link logisticspipes.network.to_client.security.SecurityStationFlagsMessage}.
  */
 public record ToggleSecurityStationFlagMessage(BlockPos pos, SecurityFlag flag) implements CustomPacketPayload {
 

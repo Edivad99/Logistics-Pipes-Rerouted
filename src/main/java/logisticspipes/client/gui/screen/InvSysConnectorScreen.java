@@ -198,7 +198,7 @@ public class InvSysConnectorScreen extends LogisticsBaseGuiScreen<InvSysConMenu>
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (!resistanceCountBar.handleKey(c, i)) {
             return super.charTyped(event);
         }

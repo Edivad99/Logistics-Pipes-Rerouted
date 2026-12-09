@@ -24,16 +24,9 @@ import logisticspipes.client.model.pipe.PipeModelStore;
 /**
  * Parses LP's OBJ models on every resource reload.
  *
- * <p>Replaces the 1.12.2-era loading path, which read the files straight off the classpath
- * with {@code LogisticsPipes.class.getResourceAsStream("/models/...")} during mod init. That
- * had two consequences worth naming: resource packs could not override the geometry, and the
- * files were read before the texture atlases existed, so nothing downstream could resolve a
- * sprite at load time.</p>
- *
- * <p>Parsing happens in the prepare stage, off the render thread; the apply stage only swaps
- * the published map. A file that fails to parse is logged and skipped rather than aborting
- * the reload, which is what the old {@code ClientManager.safeLoadModels} try/catch was
- * standing in for.</p>
+ * <p>Resource packs can override the geometry. Parsing happens in the prepare stage, off the
+ * render thread; the apply stage only swaps the published map. A file that fails to parse is
+ * logged and skipped rather than aborting the reload.</p>
  */
 public class ObjModelManager implements PreparableReloadListener {
 
@@ -57,8 +50,8 @@ public class ObjModelManager implements PreparableReloadListener {
     private void publish(Map<Identifier, ObjModel> models) {
         LpObjModels.setLoaded(models);
         // Mod reload listeners apply after the vanilla ones, so ModelEvent.BakingCompleted has
-        // already fired by now and anything assembled there saw no models at all. Invalidate
-        // so the parts are rebuilt from what we just published.
+        // already fired and anything assembled there saw no models. Invalidate so the parts are
+        // rebuilt from what we just published.
         PipeModelStore.markDirty();
         // Chunk meshes built before this point contain no pipe geometry; force a rebuild.
         Minecraft.getInstance().levelExtractor.allChanged();

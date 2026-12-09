@@ -53,7 +53,7 @@ public class LogisticsSolidBlockRenderer<T extends BlockEntity> implements Block
     }
 
     /**
-     * LP1: types with an active texture switch to {@code <name>_active} while the tile is active.
+     * Types with an active texture switch to {@code <name>_active} while the block is active.
      */
     public static TextureAtlasSprite getIcon(LogisticsSolidBlock block, boolean active) {
         boolean useActive = active && block.hasActiveTexture();
@@ -77,13 +77,9 @@ public class LogisticsSolidBlockRenderer<T extends BlockEntity> implements Block
     }
 
     /**
-     * Shared draw path used by both the in-world BER and the item renderer.
-     *
-     * <p>Both go through {@code submitCustomGeometry}, which is 1.21.9's replacement for pulling a
-     * buffer out of a {@code MultiBufferSource} and writing to it: the collector snapshots the
-     * current pose and calls back at draw time with it and the vertex consumer for the render
-     * type. LP's mesh emitter already worked against a {@code PoseStack.Pose}, so the callback
-     * hands it straight through.</p>
+     * Shared draw path used by both the in-world BER and the item renderer, through
+     * {@code submitCustomGeometry}: the collector calls back at draw time with the pose and the
+     * vertex consumer.
      */
     public static void submitSolid(LogisticsSolidBlock block, PoseStack poseStack,
         SubmitNodeCollector collector, int light, int overlay) {
@@ -143,8 +139,8 @@ public class LogisticsSolidBlockRenderer<T extends BlockEntity> implements Block
         int rotation = tile.getRotation();
         state.rotation = rotation < 0 || rotation > 3 ? 0 : rotation;
 
-        // LP1 hid the cover plates on sides where an adjacent LP pipe connects into this
-        // block, so the pipe visually enters the machine.
+        // Cover plates are hidden on sides where an adjacent LP pipe connects into this block,
+        // so the pipe visually enters the machine.
         BlockPos pos = tile.getBlockPos();
         for (SolidBlockModelParts.CoverSide side : SolidBlockModelParts.CoverSide.values()) {
             Direction facing = side.facing(state.rotation);

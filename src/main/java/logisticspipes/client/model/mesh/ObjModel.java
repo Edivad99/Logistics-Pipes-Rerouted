@@ -13,20 +13,11 @@ import java.util.function.UnaryOperator;
  *
  * <p>LP's OBJ files put several names on a single group line, e.g.</p>
  * <pre>g Mesh332 Side_Texture_Plate_Side3 Texture_Side_N</pre>
- * <p>The 1.12.2 loader kept the whole line as a map key and found parts by running
- * {@code key.contains(" " + name + " ") || key.endsWith(" " + name)} over all 512 groups,
- * once per part, for roughly fifteen part families — a quadratic pile of string scans on
- * every startup, and the numbered variants ({@code Texture_Side_N1}, {@code _N2}, ...) were
- * picked apart by inspecting the character after the match.</p>
- *
- * <p>Both access patterns are preserved exactly, as two indices:</p>
  * <ul>
- *   <li>{@link #byName(String)} — exact token match, replacing
- *       {@code contains(" name ") || endsWith(" name")}.</li>
- *   <li>{@link #byNamePrefix(String)} — base-name match returning every numbered variant,
- *       replacing {@code contains(" name")} plus the manual suffix parsing. A token's
- *       trailing digits become {@link Part#variant}, so {@code Texture_Side_N2} is variant
- *       2 of base {@code Texture_Side_N} and an unsuffixed {@code Texture_Side_N} is
+ *   <li>{@link #byName(String)} — exact token match.</li>
+ *   <li>{@link #byNamePrefix(String)} — base-name match returning every numbered variant. A
+ *       token's trailing digits become {@link Part#variant}, so {@code Texture_Side_N2} is
+ *       variant 2 of base {@code Texture_Side_N} and an unsuffixed {@code Texture_Side_N} is
  *       variant 0.</li>
  * </ul>
  */

@@ -19,15 +19,11 @@ import logisticspipes.client.model.mesh.ObjModel;
 /**
  * Assembles {@link PipeModelParts} from the parsed OBJ groups.
  *
- * <p>Port of {@code LogisticsNewRenderPipe.loadModels()}. The transforms are unchanged —
- * every part is double-sided, shifted by {@code (0, 0, 1)} into the unit cube, and has its
- * normals recomputed — but the part lookups now go through {@link ObjModel}'s token indices
- * instead of scanning all 512 group lines per part.</p>
+ * <p>Every part is double-sided, shifted by {@code (0, 0, 1)} into the unit cube, and has its
+ * normals recomputed. Parts are looked up through {@link ObjModel}'s token indices.</p>
  *
- * <p>The part-count checks from the original are kept and are the main regression test on
- * the lookups: if the indices ever disagree with the old string matching, a count comes out
- * wrong here. Unlike the original, a mismatch is reported through {@link Problems} rather
- * than thrown, so one bad family does not cost the whole model.</p>
+ * <p>The part counts are checked; a mismatch is reported through {@link Problems} rather than
+ * thrown, so one bad family does not cost the whole model.</p>
  */
 public final class PipeModelPartsLoader {
 
@@ -174,10 +170,9 @@ public final class PipeModelPartsLoader {
     /**
      * Sorts the {@code Texture_Side_<dir>} groups into the four plate kinds.
      *
-     * <p>The OBJ carries no distinguishing name for these, so the original classified them
+     * <p>The OBJ carries no distinguishing name for these, so they are classified
      * geometrically: total bounding-box extent under 0.5 means a small plate, and the squared
-     * distance from the min corner to the block centre falls into two bands. Both the
-     * thresholds and the bands are reproduced exactly.</p>
+     * distance from the min corner to the block centre falls into two bands.</p>
      */
     private static Map<PipeModelParts.SidePlate, List<ObjMesh>> classifySidePlates(
         ObjModel model, Direction dir, Problems problems) {

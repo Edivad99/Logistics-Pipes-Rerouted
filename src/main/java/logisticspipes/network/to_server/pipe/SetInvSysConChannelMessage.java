@@ -17,9 +17,6 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
 
 /**
  * The channel picked for an inventory system connector.
- *
- * <p>The channel travels as a {@link UUID}; it used to be its {@code toString}, parsed back on
- * arrival, so a malformed string threw inside the handler instead of failing to decode.
  */
 public record SetInvSysConChannelMessage(BlockPos pos, UUID channel) implements CustomPacketPayload {
 

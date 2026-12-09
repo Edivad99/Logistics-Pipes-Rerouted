@@ -40,7 +40,7 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity;
  *
  * <p>Every subcommand is a node of the Brigadier tree, so the game handles completion, argument
  * parsing and permissions. Anything privileged asks for the gamemaster level the vanilla cheat
- * commands use, rather than checking the server's op list by name the way this used to.
+ * commands use.
  */
 public final class LogisticsPipesCommand {
 
@@ -102,15 +102,9 @@ public final class LogisticsPipesCommand {
     /**
      * Describes an item as LP identifies it.
      *
-     * <p>This replaces a command that only echoed the item's display name, which every tooltip
-     * already shows. What is worth asking the server is how it tells two look-alike stacks apart:
-     * everything LP routes, filters and requests is keyed on an {@link ItemIdentifier}, whose
-     * component patch is canonicalised on the way in, so what you typed is not always what it
-     * compares on.
-     *
-     * <p>The old command took a numeric item id and a damage value, both of which stopped being how
-     * items are addressed years ago. The item argument completes registry names and accepts the
-     * component syntax used everywhere else, so {@code minecraft:iron_sword[damage=5]} works.
+     * <p>Shows how the server tells two look-alike stacks apart: everything LP routes is keyed on an
+     * {@link ItemIdentifier}, whose component patch is canonicalised on the way in. The item
+     * argument accepts the component syntax, so {@code minecraft:iron_sword[damage=5]} works.
      */
     private static LiteralArgumentBuilder<CommandSourceStack> identify() {
         return Commands.literal("identify")
@@ -203,11 +197,7 @@ public final class LogisticsPipesCommand {
 
     /**
      * Writes every thread's stack trace to its own file, for when a routing update wedges.
-     *
-     * <p>This used to go to the game log as one entry. Only its first line carried a timestamp and
-     * a level, so the several hundred that followed sat in the log as bare {@code at ...} lines,
-     * indistinguishable from a crash and duplicated into debug.log. A dump is a document, not a log
-     * message; it goes next to the crash reports, where it can be opened and sent to someone.
+     * It goes next to the crash reports rather than into the log, where it would read like a crash.
      */
     private static int dumpThreads(CommandContext<CommandSourceStack> ctx) {
         final StringBuilder out = new StringBuilder();

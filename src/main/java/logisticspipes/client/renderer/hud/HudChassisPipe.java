@@ -21,8 +21,7 @@ public class HudChassisPipe extends BasicHUDGui {
     public static final int MODULE_PANEL_TOP = -35;
     public static final int MODULE_PANEL_RIGHT = 45;
     public static final int MODULE_PANEL_BOTTOM = 45;
-    // Item grids sit one unit inside the panel edge, the way an item sits inside its 18x18 slot. The module
-    // renderers used to hardcode -25, which put the first column two units *outside* the panel's left border.
+    // Item grids sit one unit inside the panel edge, the way an item sits inside its 18x18 slot.
     public static final int MODULE_CONTENT_LEFT = MODULE_PANEL_LEFT + 1;
 
     private final PipeLogisticsChassis pipe;

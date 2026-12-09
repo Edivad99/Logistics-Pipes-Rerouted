@@ -166,17 +166,9 @@ public class LogisticsHUDRenderer {
 
     private boolean displayCross = false;
 
-    // LP1 drew panels at scale 0.01 offset 0.4 from the pipe; shrunk and pushed clear of the pipe's block.
+    // Small enough to sit clear of the pipe's block.
     private static final float PANEL_SCALE = 0.008F;
     private static final float PANEL_OFFSET = 0.75F;
-    // GuiGraphicsExtractor layers content by translating z: items sit at +150, count labels at +200. RenderType.gui()
-    // keeps LEQUAL depth test *and* depth writes, and a RenderType applies its own state when the batch is
-    // drawn, so RenderSystem.disableDepthTest() around the draw calls cannot switch that off. The layers
-    // therefore have to be far enough apart in world units to survive depth precision at panel distance:
-    // LP1's -0.0001F squashed the whole 0..200 stack into 0.02 blocks, which z-fights with itself and eats
-    // holes out of text, slot backgrounds and item icons. -0.0006F spreads it over ~0.12 blocks instead.
-    // Negative because panel local +z points away from the viewer, while higher GUI z means "nearer".
-    private static final float PANEL_LAYER_SCALE = -0.0006F;
     // The HUD draws panel by panel and item by item, in call order, so it renders a storage of its own
     // through the feature dispatcher rather than queueing into the level renderer's.
     private final SubmitNodeStorage hudStorage = new SubmitNodeStorage();
@@ -267,11 +259,9 @@ public class LogisticsHUDRenderer {
         }
 
         //Render Laser
-        // Drawing over the world without writing depth is declared once by
-        // LPRenderTypes.OVERLAY; 1.21.5 removed RenderSystem.disableDepthTest/enableBlend and
-        // BufferUploader, so the state can no longer be flipped around the draw call.
+        // LPRenderTypes.OVERLAY draws over the world without writing depth.
         if (!lasers.isEmpty()) {
-            // The pose origin is the interpolated camera, not the player's feet as in 1.12.
+            // The pose origin is the interpolated camera.
             Vec3 cam = mc.gameRenderer.mainCamera().position();
             for (LaserData data : lasers) {
                 poseStack.pushPose();
@@ -360,25 +350,22 @@ public class LogisticsHUDRenderer {
     private void displayOneView(IHeadUpDisplayRendererProvider renderer, HUDComponent config, float partialTick,
         boolean shifted, PoseStack poseStack, int packedLight) {
         Minecraft mc = Minecraft.getInstance();
-        // The level-stage pose origin is the interpolated camera, not the player's feet as in 1.12.
+        // The level-stage pose origin is the interpolated camera.
         Vec3 cam = mc.gameRenderer.mainCamera().position();
         final BlockPos rendererPos = renderer.getPos();
         double x = rendererPos.getX() + 0.5 - cam.x;
         double y = rendererPos.getY() + 0.5 - cam.y;
         double z = rendererPos.getZ() + 0.5 - cam.z;
-        // The context is handed down through IHeadUpDisplayRenderer/IHUDButton/IHUDModuleRenderer,
-        // so nothing in the HUD render path depends on ambient state. The billboard transforms are
-        // applied to the level stage's own PoseStack now: 1.21.6 made the GuiGraphicsExtractor pose 2D, so
-        // this could no longer be expressed through a GuiGraphicsExtractor at all.
+        // The context is handed down through the HUD interfaces, so nothing here depends on
+        // ambient state. The billboard transforms go on the level stage's PoseStack.
         poseStack.pushPose();
         poseStack.translate((float) x, (float) y, (float) z);
         poseStack.rotateDegrees(Axis.XP, 90.0F);
         poseStack.rotateDegrees(Axis.ZP, getAngle(z, x) + 90);
-        // y is camera relative and therefore already eye relative; LP1 subtracted the eye height here.
+        // y is camera relative and therefore already eye relative.
         poseStack.rotateDegrees(Axis.XP, (-1) * getAngle(Math.hypot(x, z), y) + 180);
         poseStack.translate(0.0F, 0.0F, -PANEL_OFFSET);
-        // Panels are drawn back to front in one pass with depth writes off, so the z spreading that
-        // PANEL_LAYER_SCALE used to provide is no longer needed: draw order is the layering.
+        // Panels are drawn back to front with depth writes off: draw order is the layering.
         poseStack.scale(PANEL_SCALE, PANEL_SCALE, PANEL_SCALE);
         HUDDrawContext context = new HUDDrawContext(poseStack, hudStorage, packedLight, mc.font);
         try {
@@ -414,7 +401,7 @@ public class LogisticsHUDRenderer {
         Vector3d panelPos = new Vector3d(rendererPos.getX() + 0.5, rendererPos.getY() + 0.5, rendererPos.getZ() + 0.5);
         Vector3d panelView = playerPos.sub(panelPos, new Vector3d());
 
-        // Cursor plane tracks the rendered panel: LP1 used 0.44 for a 0.4 panel offset.
+        // The cursor plane sits just in front of the rendered panel.
         panelPos.add(panelView.normalize(PANEL_OFFSET + 0.04D, new Vector3d()));
 
         double d = panelPos.dot(panelView);
@@ -449,7 +436,7 @@ public class LogisticsHUDRenderer {
             cursorX = restViewPos.x / panelRight.x;
         }
 
-        // 50 px = panel half-width in blocks (50 * scale), with LP1's 0.94 plane fudge (0.47/0.5).
+        // 50 px = panel half-width in blocks (50 * scale), with a 0.94 plane fudge (0.47/0.5).
         cursorX *= 50 / (47.0D * PANEL_SCALE);
         cursorY *= 50 / (47.0D * PANEL_SCALE);
         if (panelView.z < 0) {

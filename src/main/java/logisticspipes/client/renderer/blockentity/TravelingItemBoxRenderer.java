@@ -36,8 +36,7 @@ public final class TravelingItemBoxRenderer {
     /**
      * Draws the transport box and, for a filled fluid container, the fluid inside it.
      *
-     * @return whether the fluid was drawn, in which case the container item itself must not be:
-     * LP1 showed only the fluid for a container traveling through a pipe
+     * @return whether the fluid was drawn, in which case the container item itself must not be
      */
     public static boolean render(ItemStack itemstack, double x, double y, double z, double boxScale, double yaw,
         double pitch, double yawForPitch, PoseStack poseStack, SubmitNodeCollector collector, int packedLight,
@@ -65,7 +64,7 @@ public final class TravelingItemBoxRenderer {
         if (boxScale > 0 && !itemstack.isEmpty() && itemstack.getItem() instanceof LogisticsFluidContainer) {
             SimpleFluidContent content = itemstack.get(LPDataComponents.FLUID);
             if (content != null && !content.isEmpty()) {
-                // Like LP1, the fluid does not turn with the box, so it always lies level.
+                // The fluid does not turn with the box, so it always lies level.
                 poseStack.translate(-0.5, -0.5, -0.5);
                 renderedFluid = renderFluid(content, poseStack, collector, packedLight, packedOverlay);
             }

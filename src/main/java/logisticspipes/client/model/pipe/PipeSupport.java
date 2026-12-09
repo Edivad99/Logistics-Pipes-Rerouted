@@ -5,8 +5,6 @@ import net.minecraft.core.Direction;
 /**
  * A pipe support foot: a face, plus whether it sits upright or sideways.
  * Names the {@code Support_<dir>_<U|S>} groups.
- *
- * <p>Extracted from {@code LogisticsNewRenderPipe.PipeSupport}.</p>
  */
 public enum PipeSupport {
 

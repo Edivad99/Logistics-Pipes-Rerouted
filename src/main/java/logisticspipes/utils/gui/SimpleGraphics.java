@@ -150,9 +150,7 @@ public final class SimpleGraphics {
     }
 
     /**
-     * Draws a solid-color rectangle. The {@code tessellator} parameter is kept for
-     * source compatibility with 1.12.2 call sites and is ignored; the rectangle is
-     * painted via {@link net.minecraft.client.gui.GuiGraphicsExtractor#fill}.
+     * Draws a solid-color rectangle. The {@code tessellator} parameter is ignored.
      */
     public static void drawQuad(GuiGraphicsExtractor guiGraphics, Object tessellator, int x, int y, int width,
         int height,

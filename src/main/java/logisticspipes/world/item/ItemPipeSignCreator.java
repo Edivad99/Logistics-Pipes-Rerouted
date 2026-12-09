@@ -30,7 +30,7 @@ public class ItemPipeSignCreator extends LogisticsItem {
     /**
      * Index into {@link #signTypes} of the sign this creator currently places. Also what the
      * {@code logisticspipes:creator_mode} model predicate reads, so the item shows which type
-     * is selected — LP1 showed that through the stack's metadata.
+     * is selected.
      */
     public static int getMode(ItemStack stack) {
         if (stack.isEmpty() || !stack.has(DataComponents.CUSTOM_DATA)) {

@@ -78,7 +78,7 @@ public class DebugController implements IRoutingDebugAdapter {
      * The player's controller, created on first use.
      *
      * <p>Keyed by uuid rather than by the player object, which is replaced on respawn and on every
-     * dimension change — the old map handed those players a second, unrelated controller.
+     * dimension change.
      */
     public static DebugController instance(Player player) {
         return INSTANCES.computeIfAbsent(player.getUUID(), DebugController::new);
@@ -155,9 +155,8 @@ public class DebugController implements IRoutingDebugAdapter {
 
     public void debug(final ServerRouter serverRouter) {
         QueuedTasks.queueTask(() -> {
-            // This used to be oldThread.stop(), which throws UnsupportedOperationException outright
-            // since Java 20. The previous run is canceled cooperatively instead: awaitStep() turns
-            // the interrupt into a CancellationException that unwinds CreateRouteTable.
+            // Canceled cooperatively: awaitStep() turns the interrupt into a CancellationException
+            // that unwinds CreateRouteTable.
             final Thread previous = updateThread;
             if (previous != null) {
                 previous.interrupt();
@@ -175,8 +174,7 @@ public class DebugController implements IRoutingDebugAdapter {
                     } catch (CancellationException ignored) {
                         // superseded by a newer debug run, or stopped by the player
                     } finally {
-                        // stop() killed the thread outright, so it never got here. Now that it
-                        // unwinds, only clear the field if a newer run has not claimed it.
+                        // Only clear the field if a newer run has not claimed it.
                         if (updateThread == this) {
                             updateThread = null;
                         }
@@ -258,9 +256,8 @@ public class DebugController implements IRoutingDebugAdapter {
     /**
      * Parks the update thread until the player picks one of the buttons.
      *
-     * <p>An interrupt lands here for most of a cancelled run's life; unwinding as a
-     * {@link CancellationException} is what makes {@link Thread#interrupt()} an actual replacement
-     * for the {@code Thread.stop()} this used to rely on.
+     * <p>An interrupt lands here for most of a cancelled run's life and unwinds as a
+     * {@link CancellationException}.
      */
     private void awaitStep(final String reason) {
         synchronized (stepLock) {
@@ -423,8 +420,7 @@ public class DebugController implements IRoutingDebugAdapter {
     }
 
     public void untrace(int integer) {
-        // ref.get() has to be read once into a local: the referent can be collected between two
-        // calls, so the old null-check-then-dereference pattern could still NPE.
+        // Read once: the referent can be collected between two calls.
         ExitRoute route = cachedRoutes.get(integer).get();
         if (route != null) {
             route.debug.isTraced = false;

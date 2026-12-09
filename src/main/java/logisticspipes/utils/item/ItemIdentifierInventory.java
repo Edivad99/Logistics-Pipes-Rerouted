@@ -31,9 +31,7 @@ import logisticspipes.util.ItemStackLoader;
 import logisticspipes.utils.FluidIdentifier;
 import logisticspipes.utils.ISimpleInventoryEventHandler;
 
-// Container became Iterable<ItemStack> in 1.21.5, so this can no longer also declare
-// Iterable over its own pair type: the two Iterable parameterisations conflict. The pair
-// iteration is reached through contents() instead.
+// Container is already Iterable<ItemStack>, so the pair iteration goes through contents().
 public class ItemIdentifierInventory
     implements ValueIOSerializable, IItemIdentifierInventory {
 

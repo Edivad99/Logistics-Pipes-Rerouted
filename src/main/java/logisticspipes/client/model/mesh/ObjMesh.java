@@ -13,16 +13,11 @@ import org.jspecify.annotations.Nullable;
  * An immutable quad mesh: flat float arrays, four vertices per quad, each carrying a
  * position, a UV and a normal.
  *
- * <p>Replaces the CodeChickenLib-derived {@code LPModel3DImpl} + {@code LPQuadData} pair.
- * The differences that matter:</p>
  * <ul>
  *   <li><b>Immutable.</b> Every operation returns a new mesh, so a mesh can be shared
- *       across threads and cached without defensive copying. The old code mutated
- *       {@code LPQuadData} in place on copies and relied on callers to get that right.</li>
- *   <li><b>Transform-agnostic.</b> Positional operations are plain {@link Matrix4f}
- *       instead of the {@code I3DOperation} tagged union, so translation, scale and
- *       rotation compose by matrix multiplication rather than by sequential passes over
- *       the vertex data.</li>
+ *       across threads and cached without defensive copying.</li>
+ *   <li><b>Plain matrices.</b> Positional operations are {@link Matrix4f}, so they compose
+ *       by multiplication.</li>
  *   <li><b>No render coupling.</b> This class knows nothing about {@code VertexConsumer},
  *       sprites or render state, so it stays server-safe and can be baked off-thread.
  *       Emission lives in {@code logisticspipes.client.model.render.MeshRenderer}.</li>
@@ -117,8 +112,6 @@ public final class ObjMesh {
 
     /**
      * Applies {@code matrix} to every position and its normal matrix to every normal.
-     * Replaces the whole {@code LPScale} / {@code LPTranslation} / {@code LPRotation}
-     * family: build the matrix with JOML and pass it here.
      */
     public ObjMesh transform(Matrix4f matrix) {
         if (quadCount == 0) {
@@ -168,8 +161,7 @@ public final class ObjMesh {
 
     /**
      * Returns a mesh containing every quad plus a winding-reversed, normal-negated copy,
-     * so the geometry is visible from both sides. Replaces {@code backfacedCopy()} and
-     * {@code twoFacedCopy()}, which were already identical in the previous implementation.
+     * so the geometry is visible from both sides.
      */
     public ObjMesh doubleSided() {
         if (quadCount == 0) {
@@ -203,7 +195,7 @@ public final class ObjMesh {
 
     /**
      * Returns a mesh whose normals are the per-quad face normals, replacing whatever the
-     * OBJ file declared. Immutable counterpart of the old {@code computeNormals()}.
+     * OBJ file declared.
      */
     public ObjMesh withComputedNormals() {
         if (quadCount == 0) {
@@ -305,10 +297,7 @@ public final class ObjMesh {
      *
      * <p>This is how the multi-block tubes derive their collision: they walk the tube in about
      * fifty steps, ask what geometry falls in each step's slice, and turn the answer into a
-     * collision box. CodeChickenLib provided it; the intermediate port left it as a stub
-     * returning the whole model's bounds, which collapsed every one of those slices onto the
-     * same box at the model's centre — so a tube's collision was a single small cube in the
-     * middle instead of a surface along its length.</p>
+     * collision box.</p>
      */
     @Nullable
     public AABB boundsInside(AABB box) {
@@ -360,7 +349,7 @@ public final class ObjMesh {
     // ─── Combination ────────────────────────────────────────────────────────
 
     /**
-     * Concatenates the quads of every mesh into one. Replaces {@code CCLProxy.combine}.
+     * Concatenates the quads of every mesh into one.
      */
     public static ObjMesh merge(Collection<ObjMesh> meshes) {
         int total = 0;

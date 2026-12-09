@@ -108,10 +108,8 @@ public class TextListDisplay {
             int minX = gui.getLeftPos() + borderLeft + 4;
             int maxX = gui.getLeftPos() + gui.getImageWidth() - borderRight - 2;
 
-            // The collector takes a vertical band rather than a baseline -- it centres the line at
-            // (minY + maxY - 9) / 2 + 1 -- so the band is built around the old baseline to land on
-            // the same pixel. The colour rides on the component's style; there is no colour
-            // argument any more.
+            // The collector takes a vertical band and centres the line at (minY + maxY - 9) / 2 + 1.
+            // The colour rides on the component's style.
             int lineY = gui.getTopPos() + borderTop + 4 + ((i - scroll) * 10);
             int colour = list.getTextColor(i);
             guiGraphics.textRenderer().acceptScrollingWithDefaultCenter(

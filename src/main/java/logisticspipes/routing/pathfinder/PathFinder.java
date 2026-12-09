@@ -101,9 +101,7 @@ public class PathFinder {
     private final HashSet<BlockPos> setVisited;
     /**
      * How much of the length budget each step has eaten. A pipe reached through a special
-     * connection gets its own entry alongside the pipe's own, which is what the old key did by
-     * offsetting the position to the block centre -- a distinct key by accident rather than by
-     * intent, and easy to flatten by mistake when both became plain positions.
+     * connection gets its own entry alongside the pipe's own.
      */
     private final HashMap<DistanceKey, Double> distances;
 

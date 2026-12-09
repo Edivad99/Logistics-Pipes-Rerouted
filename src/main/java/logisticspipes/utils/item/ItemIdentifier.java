@@ -105,8 +105,7 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
     public final DataComponentPatch components;
     /**
      * Allocation-order tiebreaker, so that {@link #compareTo} can be a total order consistent with
-     * {@link #equals} even when two identities render the same {@link #sortKey()}. Replaces the old
-     * per-Item {@code uniqueID}.
+     * {@link #equals} even when two identities render the same {@link #sortKey()}.
      */
     private final long serial;
     private int maxStackSize = 0;
@@ -206,7 +205,7 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
                 new CreativeModeTab.ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), false, registries);
             for (CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
                 // SEARCH aggregates every other tab's items and HOTBAR/INVENTORY are synthetic;
-                // only CATEGORY tabs correspond to LP1's per-item CreativeTabs#tabLabel.
+                // only CATEGORY tabs name an item's own tab.
                 if (tab == null || tab.getType() != CreativeModeTab.Type.CATEGORY) {
                     continue;
                 }
@@ -255,8 +254,7 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
     /* Instance Methods */
 
     /**
-     * The damage this identity carries, 0 when it carries none. In 1.21 damage is just another data
-     * component; this accessor exists so consumers do not have to reach into the patch themselves.
+     * The damage this identity carries, 0 when it carries none.
      */
     public int getDamageValue() {
         if (!components.isPatched(DataComponents.DAMAGE)) {
@@ -273,7 +271,7 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
 
     /**
      * A mutable copy of this identity's {@link DataComponents#CUSTOM_DATA}, or null when it has
-     * none. This is the closest equivalent of the old {@code tag} field.
+     * none.
      */
     @Nullable
     public CompoundTag getCustomDataTag() {
@@ -299,13 +297,8 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
     }
 
     /**
-     * This identity with everything <i>except</i> damage dropped.
-     * <p>
-     * In 1.12 an ItemStack was Item + damage + NBT tag, where damage was a field separate from the
-     * tag; "ignoring NBT" therefore kept the damage. In 1.21 damage is itself a data component, so
-     * that behaviour has to be spelled out as "keep only DAMAGE" -- otherwise this projection would
-     * collapse into {@link #getUndamaged()} and the IGNORE_NBT / IGNORE_DAMAGE fuzzy flags would
-     * stop being independent.
+     * This identity with everything <i>except</i> damage dropped, so the IGNORE_NBT and
+     * IGNORE_DAMAGE fuzzy flags stay independent.
      */
     public ItemIdentifier getIgnoringNBT() {
         if (idIgnoringNBT == null) {
@@ -349,12 +342,8 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
     }
 
     public String getCreativeTabName() {
-        // In 1.20.1 items are no longer bound to a single creative tab (Item#getCreativeTab
-        // was removed). We resolve the FIRST CATEGORY tab containing this item, mirroring
-        // LP1's CreativeTabs#tabLabel behaviour. The same string is both stored (via the GUI's
-        // getStringForItem -> getCreativeTabName) and compared (ModuleCreativeTabBasedItemSink
-        // #sinksItem -> tabList.contains(getCreativeTabName())), so any stable form keeps them
-        // matched. We use the tab's registry key path which is stable across sessions.
+        // The first category tab containing the item, by registry key path so it is stable
+        // across sessions: the creative tab sink both stores and compares this string.
         if (creativeTabName == null) {
             creativeTabName = ItemIdentifier.getCreativeTabNameMap().get(item);
         }
@@ -366,11 +355,8 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
     }
 
     /**
-     * A real ItemStack carrying this identity. There used to be an "unsafe" variant of this that
-     * shared the tag instead of copying it; the distinction is obsolete in the component model, so
-     * the two were collapsed. {@code PatchedDataComponentMap.fromPatch} shares the patch
-     * copy-on-write, so any write to the returned stack copies first and the interned patch cannot
-     * be mutated through it, and component values are immutable by contract.
+     * A real ItemStack carrying this identity. The patch is shared copy-on-write, so the interned
+     * patch cannot be mutated through the returned stack.
      */
     public ItemStack makeNormalStack(int stackSize) {
         return new ItemStack(item.builtInRegistryHolder(), stackSize, components);
@@ -609,9 +595,6 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
         }
     }
 
-    // A key to look up an ItemIdentifier by Item + component patch. DataComponentPatch is immutable
-    // and has value-based equals/hashCode, so a record is all the bookkeeping this needs -- the
-    // per-Item BitSet of tag ids that used to give the NBT half of the identity a comparable int is
-    // gone, DataComponentPatch.equals does that job directly.
+    // Looks up an ItemIdentifier by Item + component patch; the patch has value-based equals.
     private record ItemKey(Item item, DataComponentPatch components) {}
 }

@@ -291,7 +291,7 @@ public class ProgramCompilerScreen extends LogisticsBaseGuiScreen<ProgramCompile
     @Override
     public boolean charTyped(CharacterEvent event) {
         char typedChar = (char) event.codepoint();
-        int keyCode = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int keyCode = 0 /* CharacterEvent carries no modifiers */;
         if (compiler.getCurrentTask() == null) {
             if (!search.handleKey(typedChar, keyCode)) {
                 return super.charTyped(event);

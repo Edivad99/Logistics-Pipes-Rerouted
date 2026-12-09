@@ -18,11 +18,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Turns an {@link ObjMesh} into {@link BakedQuad}s so pipe geometry can live in the chunk
- * mesh instead of being re-emitted by a block entity renderer every frame.
- *
- * <p>This is the piece the old pipeline never had: {@code LPModel3DImpl.renderToQuads}
- * returned an empty list with a TODO, so everything had to go through the immediate-mode
- * {@code render()} path.</p>
+ * mesh.
  */
 public final class MeshBaker {
 
@@ -77,7 +73,7 @@ public final class MeshBaker {
             maxZ = Math.max(maxZ, z);
         }
         float dx = maxX - minX, dy = maxY - minY, dz = maxZ - minZ;
-        // A degenerate quad draws nothing, so any direction does; UP keeps the old behaviour.
+        // A degenerate quad draws nothing, so any direction does.
         if (dx <= 0 && dy <= 0 && dz <= 0) {
             return Direction.UP;
         }
@@ -101,9 +97,6 @@ public final class MeshBaker {
             return;
         }
 
-        // 1.21.11 turned BakedQuad from a raw int[] in DefaultVertexFormat.BLOCK layout into a
-        // record of positions, packed UVs, and NeoForge-supplied normal/colour holders. The data is
-        // the same; nothing has to be laid out by hand any more.
         for (int quad = 0; quad < mesh.quadCount(); quad++) {
             Vector3fc[] positions = new Vector3fc[4];
             long[] uvs = new long[4];
@@ -120,20 +113,9 @@ public final class MeshBaker {
                 positions[0], positions[1], positions[2], positions[3],
                 uvs[0], uvs[1], uvs[2], uvs[3],
                 lightSampleFace(mesh, quad),
-                // 26.1.2 folded sprite, chunk layer, item render type, tint, shading, light
-                // emission and ambient occlusion into one MaterialInfo. Building it through of()
-                // rather than by hand is what derives the chunk layer from the transparency:
-                // TRANSPARENT gives ChunkSectionLayer.CUTOUT, which is what pipe sprites want.
-                //
-                // tintIndex -1: the colour is carried by the quad itself, so no block colour
-                // handler should touch it. lightEmission 0 leaves the chunk builder's lightmap in
-                // charge of brightness. Ambient occlusion off, for the reason on
-                // PipeBakedModel.Part -- this geometry hangs inside the block, so AO derived from
-                // the neighbours bands the joints.
-                //
-                // 26.3 replaced the shade flag with a direction to shade as: null shades by the
-                // quad's own facing, and UP is what vanilla's unshaded models ("shade": false,
-                // now "shade_direction_override": "up") name to get the full, undirected light.
+                // TRANSPARENT gives the cutout chunk layer. Tint -1: the colour is in the quad.
+                // No AO: the geometry hangs inside the block, so AO from the neighbours bands the
+                // joints. Shading as UP gives full, undirected light, like vanilla's unshaded models.
                 BakedQuad.MaterialInfo.of(new Material.Baked(sprite, false), Transparency.TRANSPARENT,
                     -1, shade ? null : Direction.UP, 0, false),
                 BakedNormals.of(normals[0], normals[1], normals[2], normals[3]),

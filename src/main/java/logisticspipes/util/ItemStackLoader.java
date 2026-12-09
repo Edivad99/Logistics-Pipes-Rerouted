@@ -13,10 +13,7 @@ public class ItemStackLoader {
 
     /**
      * Reads a stack, yielding {@link ItemStack#EMPTY} when the key is absent or unreadable.
-     *
-     * <p>1.21.6 removed {@code ItemStack#parse(HolderLookup.Provider, Tag)} along with the rest of
-     * the direct-NBT surface; stacks go through {@link ItemStack#CODEC} on a {@link ValueInput},
-     * which supplies the registry ops itself.</p>
+
      */
     public static ItemStack loadItemStack(ValueInput input, String key) {
         return input.read(key, ItemStack.CODEC).orElse(ItemStack.EMPTY);

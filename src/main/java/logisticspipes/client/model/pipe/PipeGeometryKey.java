@@ -18,11 +18,9 @@ import logisticspipes.world.level.block.entity.pipe.PipeVisualState;
 /**
  * Everything about a pipe that changes its geometry, captured as one immutable value.
  *
- * <p>This is what makes the baked pipeline possible. The old renderer read the mutable
- * {@code PipeVisualState}, the pipe and the surrounding world directly while emitting
- * vertices, every frame, on the render thread. Chunk meshes are built off-thread and cached,
- * so the inputs have to be snapshotted on the main thread first and then be usable as a
- * cache key — hence the value semantics and the hand-written {@link #equals}.</p>
+ * <p>Chunk meshes are built off-thread and cached, so the inputs are snapshotted on the main
+ * thread and used as a cache key — hence the value semantics and the hand-written
+ * {@link #equals}.</p>
  *
  * <p>Two pipes with equal keys produce byte-identical geometry, which is what lets
  * {@code PipeQuadBaker} share one baked quad list across every pipe in that configuration —
@@ -96,8 +94,7 @@ public final class PipeGeometryKey {
 
     /**
      * Snapshots a pipe with no world around it — the item form, and the placement preview.
-     * Neighbour-dependent adjustments fall back to a full-cube neighbour, matching the
-     * {@code pipeTile == null} branch of the original renderer.
+     * Neighbour-dependent adjustments fall back to a full-cube neighbour.
      */
     public static PipeGeometryKey ofItem(CoreUnroutedPipe pipe, PipeVisualState state) {
         int specialEnd = 0;
@@ -150,9 +147,7 @@ public final class PipeGeometryKey {
         BlockState blockState = level.getBlockState(neighbour);
         VoxelShape shape = blockState.getCollisionShape(level, neighbour);
         AABB box = shape.isEmpty() ? new AABB(0, 0, 0, 1, 1, 1) : shape.bounds();
-        // The original packed the neighbour AABB as {minY, minZ, minX, maxY, maxZ, maxX} and
-        // then indexed it with dir.ordinal()/2 + (dir.ordinal()%2 == 0 ? 3 : 0). That reduces
-        // to: the min along the axis for positive faces, the max for negative ones.
+        // The min along the axis for positive faces, the max for negative ones.
         return switch (dir) {
             case DOWN -> box.maxY;
             case UP -> box.minY;

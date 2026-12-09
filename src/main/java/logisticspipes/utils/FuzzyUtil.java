@@ -52,9 +52,7 @@ public final class FuzzyUtil {
                 return true;
             }
         }
-        // Compare the identifiers' projections directly rather than round-tripping through
-        // ItemStacks. hasSubtypes was removed in 1.13+ (item variants became distinct items), so
-        // the item check carries what metadata used to.
+        // Compare the identifiers' projections directly; item variants are distinct items.
         if (firstItem.item != secondItem.item) {
             return false;
         }

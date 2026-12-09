@@ -73,14 +73,8 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
      */
     protected List<AbstractWidget> buttonList = new ArrayList<>();
     /**
-     * Panel size, standing in for {@code imageWidth} / {@code imageHeight}.
-     *
-     * <p>26.1.2 made those final: they are constructor arguments of
-     * {@code AbstractContainerScreen} now. LP cannot use them, because several of its screens
-     * resize themselves after construction -- the crafting pipe grows for its satellite rows, the
-     * request table widens and narrows as the recipe panel is toggled -- so the size is kept here
-     * instead. Nothing is lost: LP already computed its own {@code leftPos}/{@code topPos} in
-     * {@link #init()} rather than relying on vanilla's centring.</p>
+     * Panel size, standing in for the final {@code imageWidth} / {@code imageHeight}: several
+     * screens resize themselves after construction.
      */
     protected int panelWidth;
     protected int panelHeight;
@@ -217,15 +211,8 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     }
 
     /**
-     * The panel chrome, drawn behind the widgets.
-     *
-     * <p>This used to be {@code AbstractContainerScreen#renderBg}, which 26.1.2 removed: a container
-     * screen now paints its own background by overriding {@link #extractBackground}, the way
-     * {@code AbstractFurnaceScreen} does. LP keeps a hook of its own only because dozens of screens
-     * override it and because the argument order differs.</p>
-     *
-     * <p>Same name and argument order as {@code SubGuiScreen.extractGuiBackground}, which is the
-     * matching hook on the popup side.</p>
+     * The panel chrome, drawn behind the widgets. The popup side has the same hook,
+     * {@code SubGuiScreen.extractGuiBackground}.
      */
     protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         renderExtensions(guiGraphics);
@@ -538,7 +525,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
         double par1 = event.x();
         double par2 = event.y();
         int par3 = event.button();
-        // Popups are modal: route all input to the innermost sub-GUI (LP1 parity)
+        // Popups are modal: route all input to the innermost sub-GUI.
         if (subGui != null) {
             return subGui.mouseClicked(event, doubleClick);
         }
@@ -573,9 +560,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
                 FuzzySlotFlagsMessage.of(fuzzySlot.getSlotId(), set.copyValue()));
             return true;
         }
-        // A click beside the panel opens or closes the flyout panel on that side. Restored from
-        // LP1: the port left the controllers wired for drawing but never handed them a click, so
-        // an extension could not be opened at all and its slots stayed out of reach.
+        // A click beside the panel opens or closes the flyout panel on that side.
         if (par3 == InputConstants.MOUSE_BUTTON_LEFT && !mouseCanPressButton((int) par1, (int) par2) && !isOverSlot((int) par1, (int) par2)) {
             if (par1 < leftPos) {
                 extensionControllerLeft.mouseClicked(par1, par2, par3);

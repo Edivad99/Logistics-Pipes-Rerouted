@@ -35,11 +35,8 @@ import logisticspipes.client.model.tube.TubeModels;
 import logisticspipes.textures.TextureRegistrar;
 
 /**
- * The pipe's block model. Puts pipe geometry into the chunk mesh, where the 1.12.2-derived
- * pipeline had it re-emitted by a block entity renderer on every frame.
- *
- * <p>What this buys, beyond the per-frame cost: the chunk builder applies ambient occlusion
- * and baked block lighting to the quads, neither of which a block entity renderer gets.</p>
+ * The pipe's block model. Puts pipe geometry into the chunk mesh, so the chunk builder applies
+ * baked block lighting to it.
  *
  * <p>Geometry depends on the pipe's connections and status rather than on the block state,
  * so it arrives through {@link ModelData} carrying a {@link PipeGeometryKey} that
@@ -47,11 +44,8 @@ import logisticspipes.textures.TextureRegistrar;
  * also the cache key: a whole base typically resolves to a handful of distinct
  * configurations, so the quads are built once and shared.</p>
  *
- * <p>1.21.5 removed {@code BakedModel} and split it per use site; a block model is now a
- * {@link BlockStateModel} handing out {@link BlockStateModelPart}s. The NeoForge-added
- * {@code collectParts} overload is what replaces {@code IDynamicBakedModel#getQuads}: instead
- * of the model data being pushed in as an argument, the model pulls it off the level with
- * {@code level.getModelData(pos)}.</p>
+ * <p>The model pulls the data off the level with {@code level.getModelData(pos)} in
+ * {@code collectParts}.</p>
  */
 public class PipeBakedModel implements DynamicBlockStateModel {
 
@@ -71,13 +65,13 @@ public class PipeBakedModel implements DynamicBlockStateModel {
      */
     private final Map<TubeKey, List<BakedQuad>> tubeCache = new ConcurrentHashMap<>();
     /**
-     * The {@link PipeModelStore} generation the cache was filled against. Because the parts
-     * are now assembled lazily, they can change after quads have already been cached.
+     * The {@link PipeModelStore} generation the cache was filled against. The parts are
+     * assembled lazily, so they can change after quads have already been cached.
      */
     private final AtomicInteger cachedGeneration = new AtomicInteger(-1);
 
     /**
-     * @param fallback the JSON model this replaces, kept for the particle sprite so pipes
+     * @param fallback the JSON model this stands in for, kept for the particle sprite so pipes
      *                 whose own sprites have not been stitched yet still break visibly
      */
     public PipeBakedModel(BlockStateModel fallback) {
@@ -160,8 +154,7 @@ public class PipeBakedModel implements DynamicBlockStateModel {
     }
 
     /**
-     * No material flags. 26.1.2 uses them to tell the chunk builder about things like forced
-     * translucency or animation; pipe geometry is plain cutout.
+     * No material flags: pipe geometry is plain cutout.
      */
     @Override
     public int materialFlags() {

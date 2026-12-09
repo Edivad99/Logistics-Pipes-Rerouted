@@ -16,8 +16,8 @@ import logisticspipes.client.model.mesh.SpriteUv;
 import logisticspipes.client.renderer.item.FluidContainerRenderer;
 
 /**
- * Axis-aligned boxes of fluid, drawn with the fluid's still sprite and tint: what LP1's
- * {@code CustomBlockRenderer} did for the fluid inside fluid pipes and traveling fluid containers.
+ * Axis-aligned boxes of fluid, drawn with the fluid's still sprite and tint, for the fluid inside
+ * fluid pipes and traveling fluid containers.
  */
 final class FluidBoxRenderer {
 
@@ -46,7 +46,7 @@ final class FluidBoxRenderer {
 
     /**
      * Every face is wound counter-clockwise seen from outside, so back faces are culled, and samples
-     * the part of the still sprite its own extent covers, as LP1's block renderer did.
+     * the part of the still sprite its own extent covers.
      */
     static void emitBox(VertexConsumer buffer, PoseStack.Pose pose, Look look, float x0, float y0, float z0,
         float x1, float y1, float z1, int light, int overlay) {

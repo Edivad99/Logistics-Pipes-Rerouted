@@ -25,8 +25,7 @@ import logisticspipes.world.level.block.entity.LogisticsGenericPipeBlockEntity;
  * {@link logisticspipes.network.to_client.debug.AskForDebugTargetMessage}.
  *
  * <p>Every debug tool asks the same question and gets the same answer; {@link Purpose} says which of
- * them to hand it to. They used to be two packets whose ask halves were the same code twice, each
- * with its own copy of a three-valued mode enum.
+ * them to hand it to.
  */
 public record DebugTargetMessage(Purpose purpose, DebugTarget target) implements CustomPacketPayload {
 
@@ -79,8 +78,6 @@ public record DebugTargetMessage(Purpose purpose, DebugTarget target) implements
         }
         final LogisticsGenericPipeBlockEntity be =
             TargetLookup.blockEntityAt(player, pos, LogisticsGenericPipeBlockEntity.class);
-        // The old packet cast the pipe to CoreRoutedPipe without asking first, so pointing at an
-        // unrouted pipe was a ClassCastException in the handler.
         if (be == null || !(be.pipe instanceof CoreRoutedPipe pipe)) {
             player.sendSystemMessage(
                 Component.literal("No routed pipe at " + pos).withStyle(ChatFormatting.RED));

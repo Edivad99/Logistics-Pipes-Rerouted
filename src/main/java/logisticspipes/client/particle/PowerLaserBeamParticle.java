@@ -17,7 +17,7 @@ import logisticspipes.LPConstants;
 
 /**
  * The beam of a power laser, running from a pipe along one of its sides: three textured quads crossed
- * at 60 degrees that spin about the beam while the texture slides along it, as LP1 drew it.
+ * at 60 degrees that spin about the beam while the texture slides along it.
  */
 @Accessors(chain = true)
 public class PowerLaserBeamParticle extends GlowGeometryParticle {

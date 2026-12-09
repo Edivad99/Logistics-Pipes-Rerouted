@@ -61,27 +61,19 @@ public class RenderTickHandler {
     private static final int FULL_BRIGHT = 0xF000F0;
 
     /**
-     * The ghost pipe's color: white, at the 0x50 alpha LP1 forced on it.
+     * The ghost pipe's color: white, at 0x50 alpha.
      */
     private static final int GHOST_COLOR = 0x50FFFFFF;
 
     /**
      * Back-face-culled translucent entity render type for the ghost pipe.
      *
-     * <p>1.21.3 removed {@code RenderType.entityTranslucentCull}. Its surviving sibling
-     * {@code entityTranslucent} is <em>not</em> a drop-in replacement: the only difference between
-     * the two was {@code setCullState(NO_CULL)}, so switching to it draws the tube's back faces
-     * through its front faces and the semi-transparent preview comes out blotchy. This rebuilds the
-     * culled variant, identical to vanilla's {@code entity_translucent} minus the NO_CULL shard.
-     * The dedicated {@code entity_translucent_cull} shader program is gone too, but culling is GL
-     * state rather than anything the program did, so the plain translucent one is the same shader.</p>
+     * <p>Vanilla's {@code entityTranslucent} without culling would draw the tube's back faces
+     * through its front faces, and the preview comes out blotchy.</p>
      */
     private static final Function<Identifier, RenderType> GHOST_PIPE_RENDER_TYPE = Util.memoize(
         texture -> RenderType.create(
             "lp_entity_translucent_cull",
-            // 1.21.11 folded RenderStateShard and CompositeState into RenderSetup: the shards are
-            // now named builder steps, and the two booleans that used to be
-            // positional arguments of create() moved in here as well.
             RenderSetup.nonOitBuilder(LPRenderTypes.GHOST_ENTITY_PIPELINE)
                 .affectsCrumbling()
                 .sortOnUpload()
@@ -120,8 +112,8 @@ public class RenderTickHandler {
     }
 
     /**
-     * Draws the HUD targeting cross right after the vanilla crosshair, as LP1 did. The crosshair
-     * layer's Post event only fires when the crosshair was drawn, which is the check LP1 made.
+     * Draws the HUD targeting cross right after the vanilla crosshair. The crosshair layer's Post
+     * event only fires when the crosshair was drawn.
      */
     @SubscribeEvent
     public void renderGuiLayer(RenderGuiLayerEvent.Post event) {
@@ -136,11 +128,8 @@ public class RenderTickHandler {
     private final SubmitNodeStorage ghostStorage = new SubmitNodeStorage();
 
     /**
-     * 26.2 removed {@code MultiBufferSource}: geometry is submitted to a storage and a
-     * {@code FeatureRenderDispatcher} frame draws it. The level renderer holds the dispatcher's one
-     * frame open across every stage inside the level, so drawing our own storages has to wait for
-     * {@code AfterLevel}. By then the level renderer has popped the camera's model-view matrix,
-     * which is put back for the duration.
+     * Draws our own storages in {@code AfterLevel}, once the level renderer has closed its feature
+     * frame. The camera's model-view matrix is put back for the duration.
      */
     @SubscribeEvent
     public void renderWorldLast(RenderLevelStageEvent.AfterLevel event) {
@@ -186,8 +175,8 @@ public class RenderTickHandler {
             return;
         }
 
-        // LP1 drew the pipe highlight model at the target position, with the plain white pipe
-        // texture, see-through.
+        // The pipe highlight model at the target position, with the plain white pipe texture,
+        // see-through.
         poseStack.pushPose();
         Vec3 cam = mc.gameRenderer.mainCamera().position();
         Vec3i offset = orientation != null ? orientation.getOffset() : Vec3i.ZERO;
@@ -196,11 +185,7 @@ public class RenderTickHandler {
             pos.getY() + offset.getY() - cam.y + 0.001,
             pos.getZ() + offset.getZ() - cam.z + 0.001);
 
-        // The tube preview tracks the player's facing. The removed legacy branch reached the
-        // same geometry through rotations that CCLProxy converted from radians a second time, so
-        // every orientation of a tube came out nearly identical — a curve did not appear to swing
-        // left or right, and the S-curve, which is the gain model rolled a quarter turn about Z,
-        // looked exactly like a gain.
+        // The tube preview tracks the player's facing.
         ObjMesh tube = TubeMeshes.forPipe(pipe, orientation).mesh();
         ObjMesh ghost = tube.isEmpty() ? PipeModelStore.parts().highlight() : tube;
         ghostStorage.submitCustomGeometry(poseStack, GHOST_PIPE_RENDER_TYPE.apply(GHOST_PIPE_TEXTURE),

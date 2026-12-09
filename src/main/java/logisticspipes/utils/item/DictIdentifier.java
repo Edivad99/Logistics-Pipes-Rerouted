@@ -9,15 +9,14 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 /**
- * Identity for a single item tag (the 1.20.1 replacement for an OreDictionary entry).
+ * Identity for a single item tag.
  *
- * <p>The old OreDictionary-based code referred to entries by {@code int} id. We preserve that
- * shape — so {@link DictItemIdentifier} can keep using {@link java.util.BitSet} — and map each
- * {@link TagKey} to a stable id on first sight.
+ * <p>Each {@link TagKey} gets a stable {@code int} id on first sight, so {@link DictItemIdentifier}
+ * can use a {@link java.util.BitSet}.
  *
  * <p>Name format is the tag's full location ({@code "forge:ingots/iron"}). Category is the tag's
  * namespace + path prefix up to the last {@code '/'}, so {@code "forge:ingots/iron"} has category
- * {@code "forge:ingots"}, mirroring the old {@code "ingotIron" -> "ingot"} grouping.
+ * {@code "forge:ingots"}.
  */
 public class DictIdentifier {
 

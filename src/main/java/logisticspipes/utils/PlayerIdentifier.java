@@ -72,11 +72,7 @@ public class PlayerIdentifier {
     }
 
     /**
-     * Reads the identifier stored under {@code key}.
-     *
-     * <p>The two fields used to be flattened into the parent tag as {@code <prefix>_id} and
-     * {@code <prefix>_name}. A {@link ValueInput} addresses children by key rather than by string
-     * concatenation, so they are nested under one child now.</p>
+     * Reads the identifier stored under {@code key}, with its two fields nested under that child.
      */
     public static PlayerIdentifier deserialize(ValueInput input, String key) {
         ValueInput child = input.childOrEmpty(key);

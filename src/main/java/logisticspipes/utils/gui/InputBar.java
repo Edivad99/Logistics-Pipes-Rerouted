@@ -52,9 +52,7 @@ public class InputBar extends EditBox {
         setMaxLength(numberOnly ? NUMBER_MAX_LENGTH : 128);
     }
 
-    /**
-     * 26.2 dropped NeoForge's {@code EditBox#setFilter}; the overrides below stand in for it.
-     */
+    /** The input filter, applied by the overrides below. */
     private boolean accepts(String text) {
         if (!numberOnly) {
             return true;
@@ -129,8 +127,7 @@ public class InputBar extends EditBox {
             if (k == InputConstants.MOUSE_BUTTON_RIGHT) {
                 setValue("");
             } else {
-                // handleClick is LP's own entry point, called from screens that have already
-                // consumed the click; EditBox now wants the 1.21.9 event, so build one here.
+                // Called from screens that have already consumed the click, so build the event here.
                 mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(k, 0)), false);
             }
         }
@@ -141,7 +138,7 @@ public class InputBar extends EditBox {
      * @return Boolean, true if key was handled.
      */
     public boolean handleKey(char c, int i) {
-        return charTyped(new CharacterEvent(c)); // was: textboxKeyTyped(c, i) in 1.12.2
+        return charTyped(new CharacterEvent(c));
     }
 
     public void setInteger(int newValue) {

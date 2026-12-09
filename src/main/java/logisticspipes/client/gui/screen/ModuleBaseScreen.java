@@ -33,7 +33,7 @@ public abstract class ModuleBaseScreen<T extends AbstractContainerMenu>
     @Override
     public boolean charTyped(CharacterEvent event) {
         char typedChar = (char) event.codepoint();
-        int keyCode = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int keyCode = 0 /* CharacterEvent carries no modifiers */;
         if (module == null) {
             return super.charTyped(event);
         }

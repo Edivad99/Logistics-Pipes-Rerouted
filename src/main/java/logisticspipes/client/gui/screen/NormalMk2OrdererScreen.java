@@ -80,7 +80,7 @@ public class NormalMk2OrdererScreen extends NormalOrdererScreen<OrdererMk2Menu> 
 
     @Override
     public void specialItemRendering(ItemIdentifier item, int x, int y) {
-        // ThaumCraft integration not ported to 1.20.1
+        // Thaumcraft integration: not implemented.
     }
 
     @Override

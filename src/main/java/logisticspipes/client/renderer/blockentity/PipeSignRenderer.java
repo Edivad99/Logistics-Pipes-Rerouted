@@ -32,10 +32,7 @@ import logisticspipes.utils.item.ItemIdentifierStack;
  */
 final class PipeSignRenderer {
 
-    /**
-     * Opaque black. These calls used to pass a bare 0: Font#drawInBatch forced a zero alpha byte
-     * to opaque, so 0 meant black. 1.21.6 removed that fixup and 0 now means invisible.
-     */
+    /** Opaque black: a zero alpha byte would make the text invisible. */
     private static final int TEXT_COLOR = 0xFF000000;
     /**
      * Depth left to an item drawn on a sign, as a fraction of its width. See {@link #submitItem}.

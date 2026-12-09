@@ -21,8 +21,7 @@ import logisticspipes.world.level.block.LPBlocks;
  *
  * <p>Ordering matters and is why the work is split across two events: the parts are
  * assembled in {@link ModelEvent.BakingCompleted}, by which point the texture atlases exist
- * and {@code TextureRegistrar} has already bound the sprites during the stitch. The 1.12.2
- * path had no equivalent hook — it read the OBJ files at mod init, long before either.</p>
+ * and {@code TextureRegistrar} has already bound the sprites during the stitch.</p>
  */
 public final class PipeModelRegistration {
 
@@ -36,8 +35,6 @@ public final class PipeModelRegistration {
 
     @SubscribeEvent
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        // 1.21.5 rekeyed the baking result's block models by BlockState rather than by
-        // ModelResourceLocation, which was removed along with BakedModel.
         Map<BlockState, BlockStateModel> models = event.getBakingResult().blockStateModels();
 
         // Every blockstate variant has to be replaced, not just one. The pipe block declares

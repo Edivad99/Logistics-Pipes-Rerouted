@@ -11,11 +11,7 @@ import logisticspipes.interfaces.ITubeRenderOrientation;
 /**
  * The tube geometry queries the multi-block tubes need for collision.
  *
- * <p>These used to read the renderers' {@code IModel3D} maps directly
- * ({@code GainTubeRenderer.tubeGain.get(...).bounds()} and friends), which tied the collision
- * shape — server-relevant behavior — to the client-only rendering path. Routing them through
- * {@link TubeModels} instead means the legacy renderers can be removed without taking
- * collision with them.</p>
+ * <p>Read from {@link TubeModels}, so collision does not depend on the renderers.</p>
  */
 public final class TubeCollision {
 

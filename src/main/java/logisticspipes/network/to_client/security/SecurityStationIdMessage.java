@@ -19,8 +19,7 @@ import logisticspipes.world.level.block.entity.LogisticsSecurityBlockEntity;
 /**
  * The identity a security station goes by, for the GUI to display.
  *
- * <p>Empty when the station has none yet. The old packet had no way to say that and wrote the two
- * halves of the UUID unconditionally, so a station without one threw on the sending side.
+ * <p>Empty when the station has none yet.
  */
 public record SecurityStationIdMessage(BlockPos pos, Optional<UUID> id) implements CustomPacketPayload {
 

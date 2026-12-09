@@ -27,10 +27,8 @@ import logisticspipes.client.model.mesh.ObjParser;
 /**
  * Runs the part assembly against the real {@code pipe_model_moved.obj}.
  *
- * <p>The old {@code LogisticsNewRenderPipe.loadModels()} threw a {@code RuntimeException} whenever a
- * part family came up with the wrong count, and that was the only check anywhere that the group
- * lookups were correct. Those counts are asserted here instead, so a regression in the token
- * indices fails the build rather than the game.
+ * <p>The part counts are asserted here, so a regression in the token indices fails the build
+ * rather than the game.
  */
 class PipeModelPartsLoaderTest {
 
@@ -107,8 +105,7 @@ class PipeModelPartsLoaderTest {
 
     @Test
     void theThreeTurnsOfACornerMapToDistinctMeshes() throws IOException {
-        // Corner_I_<corner>, _1 and _2 are separate geometry; picking the variant by turn is
-        // what the original did by reading the character after the group name.
+        // Corner_I_<corner>, _1 and _2 are separate geometry, picked by turn.
         PipeModelParts parts = loadParts();
 
         Map<PipeTurn, ObjMesh> byTurn = new HashMap<>();

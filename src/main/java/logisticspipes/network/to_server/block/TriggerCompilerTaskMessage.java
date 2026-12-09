@@ -16,10 +16,6 @@ import logisticspipes.world.level.block.entity.LogisticsProgramCompilerBlockEnti
 
 /**
  * The player set a program compiler to work.
- *
- * <p>The kind of task is named rather than spelled: it used to travel as one of the strings
- * "category", "program" or "flash", which the compiler matched in two separate switches, the second
- * of which threw {@code UnsupportedOperationException} on anything else.
  */
 public record TriggerCompilerTaskMessage(BlockPos pos, Identifier category, CompilerTask task)
     implements CustomPacketPayload {

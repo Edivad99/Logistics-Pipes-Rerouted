@@ -23,9 +23,8 @@ import logisticspipes.utils.PlayerIdentifier;
 /**
  * The player saved a channel in the channel manager.
  *
- * <p>Creating and editing are one message: the form is the same, and which of the two it is comes
- * down to whether the channel already has an identifier. They used to be two packets, the edit one
- * extending the create one so that its own fields were written after the parent's.
+ * <p>Creating and editing are one message: which of the two it is comes down to whether the
+ * channel already has an identifier.
  *
  * @param channel  the channel being edited, empty when creating a new one
  * @param security the security station that guards the channel, empty when it is not secured
@@ -69,8 +68,7 @@ public record SaveChannelMessage(Optional<UUID> channel, String name, AccessRigh
         if (!message.name.equals(channel.getName())) {
             manager.updateChannelName(id, message.name);
         }
-        // Compared with Objects.equals: the old condition mixed equals with a reference comparison
-        // on the same pair of nullable ids, so it was true whenever both were null.
+        // Objects.equals, since either id may be null.
         if (!channel.getRights().equals(message.rights)
             || !Objects.equals(channel.getResponsibleSecurityID(), security)) {
             manager.updateChannelRights(id, message.rights, security);

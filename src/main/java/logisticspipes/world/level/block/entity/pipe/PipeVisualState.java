@@ -71,7 +71,7 @@ public class PipeVisualState {
         BlockPos pos = blockPos;
         BlockEntity tile = worldIn.getBlockEntity(pos);
         if (tile instanceof LogisticsGenericPipeBlockEntity) {
-            // MCMultiPart not available on 1.20.1 — hasParts is always false (former dummy behavior).
+            // No MCMultiPart integration, so there are never parts.
             boolean hasParts = false;
             if (savedStateHasMCMultiParts != hasParts) {
                 savedStateHasMCMultiParts = hasParts;

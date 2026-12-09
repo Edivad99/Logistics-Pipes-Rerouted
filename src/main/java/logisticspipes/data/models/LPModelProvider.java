@@ -140,9 +140,8 @@ public class LPModelProvider extends ModelProvider {
     }
 
     /**
-     * The sign creator shows which sign type is selected. Was a base model carrying {@code overrides}
-     * that swapped in one model per mode; 1.21.4 expresses that as a {@code minecraft:range_dispatch}
-     * over the {@link CreatorMode} property, with the fallback standing in for mode 0.
+     * The sign creator shows which sign type is selected: a {@code minecraft:range_dispatch} over the
+     * {@link CreatorMode} property, with the fallback standing in for mode 0.
      */
     private static void signCreator(ItemModelGenerators itemModels) {
         final String[] modes = { "crafting", "item_amount" };
@@ -165,8 +164,7 @@ public class LPModelProvider extends ModelProvider {
     }
 
     /**
-     * The fluid container swaps to a filled model when it holds something. Was a numeric predicate
-     * plus a model override; a boolean {@code minecraft:condition} says the same thing in 1.21.4.
+     * The fluid container swaps to a filled model when it holds something.
      *
      * <p>The filled model lays a stencil over the empty container, and only the stencil takes the
      * fluid's tint.
@@ -190,9 +188,8 @@ public class LPModelProvider extends ModelProvider {
      * Items whose {@code models/item/*.json} is hand-written and must not be regenerated: their
      * texture does not follow the {@code item/<name>} convention {@code generateFlatItem} assumes.
      *
-     * <p>They still need a definition in {@code assets/<ns>/items/}: 1.21.4 resolves every item
-     * through one, and an item without it logs "No model loaded for default item ID" and renders as
-     * the missing model, however good its {@code models/item} entry is.</p>
+     * <p>They still need a definition in {@code assets/<ns>/items/}, or they render as the missing
+     * model.</p>
      */
     private static final List<Supplier<Item>> HAND_WRITTEN_MODEL_ITEMS = List.of(LPItems.PARTS::get);
 

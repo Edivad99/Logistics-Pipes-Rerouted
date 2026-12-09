@@ -258,7 +258,7 @@ public class SecurityStationScreen extends LogisticsBaseGuiScreen<SecurityStatio
     @Override
     public boolean charTyped(CharacterEvent event) {
         char c = (char) event.codepoint();
-        int i = 0 /* CharacterEvent carries no modifiers in 26.1.2 */;
+        int i = 0 /* CharacterEvent carries no modifiers */;
         if (searchBar.isFocused()) {
             if ((c == 13) || (i == 1) || (i == 28)) {
                 searchBar.setFocused(false);

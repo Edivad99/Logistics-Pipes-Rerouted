@@ -27,8 +27,7 @@ public class DictItemIdentifier {
                 "Cannot make stack from item " + itemIdent.toString() + " -- item creates and empty stack!");
             return null;
         }
-        // 1.20.1 replacement for OreDictionary.getOreIDs: walk the item's tag keys and
-        // assign each TagKey a stable int id via DictIdentifier.
+        // Each of the item's tags gets a stable int id via DictIdentifier.
         for (TagKey<Item> tag : stack.typeHolder().tags().toList()) {
             DictIdentifier ident = DictIdentifier.getForTag(tag);
             ids.set(ident.getId());

@@ -26,14 +26,9 @@ import logisticspipes.client.model.mesh.UvTransform;
 /**
  * Produces the baked quads for one pipe configuration.
  *
- * <p>Port of {@code LogisticsNewRenderPipe.fillObjectsToRenderList}, which built a list of
- * {@code RenderEntry} (mesh + operations + texture) that the block entity renderer then
- * walked every frame. Here the same decisions run once per distinct
- * {@link PipeGeometryKey} and produce {@link BakedQuad}s that the chunk mesh owns.</p>
- *
- * <p>Everything the original read from the mutable render state, the pipe and the
- * surrounding world now comes from the key, so this class is pure and can run on the chunk
- * build threads.</p>
+ * <p>Runs once per distinct {@link PipeGeometryKey} and produces {@link BakedQuad}s that the
+ * chunk mesh owns. Everything comes from the key, so this class is pure and can run on the
+ * chunk build threads.</p>
  */
 public final class PipeQuadBaker {
 
@@ -168,10 +163,7 @@ public final class PipeQuadBaker {
      * Stretches a pipe end along its axis so it meets a neighbouring block whose collision
      * box does not reach the block boundary — a slab, a fence post, a chest lid.
      *
-     * <p>The original cached these in a static {@code HashMap} keyed by (mesh, bound). The
-     * cache is gone: the whole quad list is cached by {@link PipeGeometryKey} one level up,
-     * which subsumes it, and a plain {@code HashMap} could not be read from the chunk build
-     * threads anyway.</p>
+     * <p>Not cached here: the whole quad list is cached by {@link PipeGeometryKey}.</p>
      */
     private static ObjMesh stretchToNeighbour(ObjMesh mesh, Direction dir, double bound) {
         AABB bounds = mesh.bounds();
@@ -303,8 +295,7 @@ public final class PipeQuadBaker {
     private static void bakeMounts(List<BakedQuad> quads, PipeModelParts parts, PipeSprites sprites,
         PipeGeometryKey key, List<PipeMount> candidates) {
         // A mount can only sit against a face that is solid and unconnected. With no world
-        // (the item form) no side is solid, so every candidate drops — the original spelled
-        // this out as mountCanidates.clear().
+        // (the item form) no side is solid, so every candidate drops.
         for (Direction dir : Direction.values()) {
             if (!key.isSolidSide(dir)) {
                 candidates.removeIf(mount -> mount.dir == dir);

@@ -31,12 +31,8 @@ public final class MeshTransforms {
      * Rotation of {@code angleRadians} about the axis {@code (ax, ay, az)} through the
      * <em>origin</em>.
      *
-     * <p>Matches CodeChickenLib's {@code new Rotation(angle, x, y, z)}, which is what the
-     * 1.12.2 tube renderers were written against. Note that the intermediate port
-     * ({@code CCLProxy.getRotation(double, int, int, int)}) diverged from that on two
-     * counts: it ran {@code Math.toRadians} over an argument the callers already supply in
-     * radians, and it rotated about (0.5, 0.5, 0.5). Both are corrected here, so the HS
-     * tube orientations rotate by the intended quarter turns.</p>
+     * <p>Matches CodeChickenLib's {@code new Rotation(angle, x, y, z)}, which the tube models
+     * are authored against.</p>
      */
     public static Matrix4f rotation(double angleRadians, double ax, double ay, double az) {
         return new Matrix4f().rotation((float) angleRadians, (float) ax, (float) ay, (float) az);
@@ -47,13 +43,9 @@ public final class MeshTransforms {
      * about the Y axis through the origin, mapping {@code (x, z)} to
      * {@code (x·cos − z·sin, x·sin + z·cos)}.
      *
-     * <p>Note the handedness: this is the <em>opposite</em> sense to {@link #rotation}, hence
-     * the negated angle against JOML's right-handed {@code rotationY}. That is not an
-     * oversight — {@code LogisticsNewSolidBlockWorldRenderer.computeRotated} follows each of
-     * these with a {@link #translation} that only brings the result back into the unit cube
-     * under this convention (e.g. {@code sideOrientation(1)} then {@code translate(1, 0, 0)}
-     * maps the unit cube to x ∈ [-1, 0] and back to [0, 1]; the opposite sense would leave it
-     * at x ∈ [1, 2]).</p>
+     * <p>This is the <em>opposite</em> sense to {@link #rotation}, hence the negated angle:
+     * {@code SolidBlockModelParts} follows each of these with a {@link #translation} that only
+     * brings the result back into the unit cube under this convention.</p>
      */
     public static Matrix4f sideOrientation(int meta) {
         return new Matrix4f().rotationY((float) (-meta * Math.PI / 2.0));

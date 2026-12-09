@@ -3,11 +3,8 @@ package logisticspipes.client.model.mesh;
 /**
  * An affine transform in UV space: {@code u' = u * scaleU + offsetU}.
  *
- * <p>Replaces the CodeChickenLib-era operation objects {@code LPUVScale},
- * {@code LPUVTranslation}, {@code LPUVTransformationList} and {@code LPUvOp}, which
- * modelled the same thing as a tagged union walked per vertex per frame. Composition
- * is closed under this form, so an arbitrary chain collapses into a single record at
- * bake time instead of being re-walked for every vertex.</p>
+ * <p>Composition is closed under this form, so an arbitrary chain collapses into a single
+ * record at bake time.</p>
  */
 public record UvTransform(float scaleU, float scaleV, float offsetU, float offsetV) {
 
