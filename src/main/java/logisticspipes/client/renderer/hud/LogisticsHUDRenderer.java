@@ -16,7 +16,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -49,9 +48,6 @@ public class LogisticsHUDRenderer {
     private double lastXPos = 0;
     private double lastYPos = 0;
     private double lastZPos = 0;
-
-    private int progress = 0;
-    private long last = 0;
 
     private final ArrayList<IHeadUpDisplayBlockRendererProvider> providers = new ArrayList<>();
 
@@ -275,24 +271,6 @@ public class LogisticsHUDRenderer {
             poseStack.popPose();
         }
 
-        poseStack.pushPose();
-        HitResult box = mc.hitResult;
-        if (box != null && box.getType() == HitResult.Type.BLOCK) {
-            if (Minecraft.getInstance().hasControlDown()) {
-                progress = Math.min(
-                    progress + (2 * Math.max(1, (int) Math.floor((System.currentTimeMillis() - last) / 50.0D))), 100);
-            } else {
-                progress = Math.max(
-                    progress - (2 * Math.max(1, (int) Math.floor((System.currentTimeMillis() - last) / 50.0D))), 0);
-            }
-            if (progress != 0) {
-                // HUD world-space info panel — requires NEI/info provider not yet ported to 1.20.1
-            }
-        } else if (!Minecraft.getInstance().hasControlDown()) {
-            progress = 0;
-        }
-        poseStack.popPose();
-
         //Render Laser
         // Drawing over the world without writing depth is declared once by
         // LPRenderTypes.OVERLAY; 1.21.5 removed RenderSystem.disableDepthTest/enableBlend and
@@ -363,7 +341,6 @@ public class LogisticsHUDRenderer {
             }
             laserBuffers.endBatch(LPRenderTypes.OVERLAY);
         }
-        last = System.currentTimeMillis();
     }
 
     private int[] getLaserColor(float i, EnumSet<PipeRoutingConnectionType> flags) {
