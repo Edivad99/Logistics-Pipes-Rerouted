@@ -16,7 +16,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import com.google.common.collect.MapMaker;
-import com.mojang.serialization.Codec;
 import lombok.Getter;
 import lombok.Setter;
 import org.jspecify.annotations.Nullable;
@@ -67,14 +66,6 @@ public abstract class LPTravelingItem {
      * The ids whose content the clients have already been sent.
      */
     public static final SlidingWindowBitSet clientSideKnownIDs = new SlidingWindowBitSet(20);
-
-    /**
-     * Saves a direction by name, and still reads the number LP saved it as before, so items left
-     * in pipes in an older world keep their way.
-     */
-    // TODO: 26.3: use Direction.CODEC alone and drop the conversion from the old numbers.
-    private static final Codec<Direction> DIRECTION_CODEC =
-        Codec.withAlternative(Direction.CODEC, Direction.LEGACY_ID_CODEC);
 
     private static int nextFreeId = 0;
 
@@ -243,8 +234,8 @@ public abstract class LPTravelingItem {
         public void deserialize(ValueInput input) {
             setPosition(input.getFloatOr("position", 0.0f));
             setSpeed(input.getFloatOr("speed", 0.0f));
-            this.input = input.read("input", DIRECTION_CODEC).orElse(null);
-            this.output = input.read("output", DIRECTION_CODEC).orElse(null);
+            this.input = input.read("input", Direction.CODEC).orElse(null);
+            this.output = input.read("output", Direction.CODEC).orElse(null);
             info.deserialize(input);
         }
 
@@ -252,8 +243,8 @@ public abstract class LPTravelingItem {
         public void serialize(ValueOutput output) {
             output.putFloat("position", getPosition());
             output.putFloat("speed", getSpeed());
-            output.storeNullable("input", DIRECTION_CODEC, this.input);
-            output.storeNullable("output", DIRECTION_CODEC, this.output);
+            output.storeNullable("input", Direction.CODEC, this.input);
+            output.storeNullable("output", Direction.CODEC, this.output);
             info.serialize(output);
         }
 
