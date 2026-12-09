@@ -3,6 +3,7 @@ package logisticspipes.utils.gui.extension;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import lombok.AccessLevel;
@@ -10,6 +11,12 @@ import lombok.Getter;
 import lombok.Setter;
 
 public abstract class GuiExtension {
+
+    private static final float MILLIS_PER_TICK = 50;
+    /** How long one animation step takes. */
+    private static final float MILLIS_PER_STEP = 5;
+    /** Caps a long frame, so a stall does not make the extension jump. */
+    private static final double MAX_STEPS = 20;
 
     @Getter
     @Setter(value = AccessLevel.PACKAGE)
@@ -22,7 +29,7 @@ public abstract class GuiExtension {
     private int currentYPos = 0;
     private int targetYPos = 0;
     private boolean init = true;
-    private long lastTime;
+    private float pendingMillis;
     private List<Integer> slotList = new ArrayList<>();
     private List<Integer> buttonList = new ArrayList<>();
 
@@ -32,19 +39,16 @@ public abstract class GuiExtension {
 
     public abstract void renderForeground(GuiGraphicsExtractor guiGraphics, int left, int top);
 
-    public final void update(int xPos, int yPos) {
+    /**
+     * Moves one frame further towards {@code (xPos, yPos)} and towards the open or closed size.
+     * Steps are whole pixels, so real time is saved up until it covers at least one.
+     */
+    public final void update(int xPos, int yPos, DeltaTracker deltaTracker) {
+        pendingMillis += deltaTracker.getRealtimeDeltaTicks() * MILLIS_PER_TICK;
         double d = 0;
-        if (lastTime > 0) {
-            long time = System.currentTimeMillis();
-            d = (time - lastTime) * 1.0 / 5;
-            if (d < 1) {
-                d = 0;
-            } else {
-                lastTime = time;
-            }
-            d = Math.min(d, 20.0);
-        } else {
-            lastTime = System.currentTimeMillis();
+        if (pendingMillis >= MILLIS_PER_STEP) {
+            d = Math.min(pendingMillis / MILLIS_PER_STEP, MAX_STEPS);
+            pendingMillis = 0;
         }
         currentXPos = xPos;
         if (yPos > currentYPos + 1 * d && !init) {

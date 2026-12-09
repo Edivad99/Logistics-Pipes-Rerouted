@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.world.inventory.Slot;
@@ -33,71 +34,33 @@ public class GuiExtensionController {
         this.side = side;
     }
 
-    public void render(GuiGraphicsExtractor guiGraphics, int xPos, int yPos) {
+    /**
+     * Advances the extensions' animation and settles which one is open, before the frame is drawn.
+     * {@code xPos} is the edge of the gui the extensions hang off, {@code yPos} its top.
+     */
+    public void update(int xPos, int yPos, DeltaTracker deltaTracker) {
         yPos += 4;
         if (currentlyExtended == null) {
             for (GuiExtension extension : extensions) {
                 extension.setExtending(false);
-                int left;
-                int right;
-                if (side == GuiSide.LEFT) {
-                    left = xPos - extension.getCurrentWidth();
-                    right = xPos + 15;
-                } else {
-                    left = xPos - 15;
-                    right = xPos + extension.getCurrentWidth();
-                }
-                int bottom = yPos + extension.getCurrentHeight();
-                extension.update(left, yPos);
-                LPGuiGraphics.drawGuiBackGround(guiGraphics, left, yPos, right, bottom, 0, true, true,
-                    side != GuiSide.RIGHT, true, side != GuiSide.LEFT);
-                extension.renderForeground(guiGraphics, left + (side == GuiSide.RIGHT ? 20 : 0), yPos);
-                yPos = bottom;
+                int height = extension.getCurrentHeight();
+                extension.update(left(extension, xPos), yPos, deltaTracker);
+                yPos += height;
             }
         } else {
-            if (currentlyExtended.isExtending()) {
-                int left;
-                int right;
-                if (side == GuiSide.LEFT) {
-                    left = xPos - currentlyExtended.getCurrentWidth();
-                    right = xPos + 15;
-                } else {
-                    left = xPos - 15;
-                    right = xPos + currentlyExtended.getCurrentWidth();
-                }
-                int bottom = currentlyExtended.getCurrentYPos() + currentlyExtended.getCurrentHeight();
-                currentlyExtended.update(left, yPos);
-                LPGuiGraphics.drawGuiBackGround(guiGraphics, left, currentlyExtended.getCurrentYPos(), right, bottom, 0,
-                    true, true, side != GuiSide.RIGHT, true, side != GuiSide.LEFT);
-                currentlyExtended.renderForeground(guiGraphics, left + (side == GuiSide.RIGHT ? 20 : 0),
-                    currentlyExtended.getCurrentYPos());
-            } else {
+            if (!currentlyExtended.isExtending()) {
+                // Retracting: slide back to its own place in the column.
                 for (GuiExtension extension : extensions) {
                     if (extension == currentlyExtended) {
                         break;
                     }
                     extension.setExtending(false);
-                    int bottom = yPos + extension.getCurrentHeight();
-                    yPos = bottom;
+                    yPos += extension.getCurrentHeight();
                 }
-                int left;
-                int right;
-                if (side == GuiSide.LEFT) {
-                    left = xPos - currentlyExtended.getCurrentWidth();
-                    right = xPos + 15;
-                } else {
-                    left = xPos - 15;
-                    right = xPos + currentlyExtended.getCurrentWidth();
-                }
-                int bottom = currentlyExtended.getCurrentYPos() + currentlyExtended.getCurrentHeight();
-                currentlyExtended.update(left, yPos);
-                LPGuiGraphics.drawGuiBackGround(guiGraphics, left, currentlyExtended.getCurrentYPos(), right, bottom, 0,
-                    true, true, side != GuiSide.RIGHT, true, side != GuiSide.LEFT);
-                currentlyExtended.renderForeground(guiGraphics, left + (side == GuiSide.RIGHT ? 20 : 0),
-                    currentlyExtended.getCurrentYPos());
-                if (currentlyExtended.isFullyRetracted()) {
-                    currentlyExtended = null;
-                }
+            }
+            currentlyExtended.update(left(currentlyExtended, xPos), yPos, deltaTracker);
+            if (!currentlyExtended.isExtending() && currentlyExtended.isFullyRetracted()) {
+                currentlyExtended = null;
             }
         }
         if (currentlyExtended != null && extensionsToRemove.contains(currentlyExtended)) {
@@ -105,6 +68,34 @@ public class GuiExtensionController {
         }
         extensions.removeAll(extensionsToRemove);
         extensionsToRemove.clear();
+    }
+
+    /** Draws the extensions where {@link #update} left them. */
+    public void render(GuiGraphicsExtractor guiGraphics, int xPos, int yPos) {
+        yPos += 4;
+        if (currentlyExtended == null) {
+            for (GuiExtension extension : extensions) {
+                int bottom = yPos + extension.getCurrentHeight();
+                drawExtension(guiGraphics, extension, xPos, yPos, bottom);
+                yPos = bottom;
+            }
+        } else {
+            drawExtension(guiGraphics, currentlyExtended, xPos, currentlyExtended.getCurrentYPos(),
+                currentlyExtended.getCurrentYPos() + currentlyExtended.getCurrentHeight());
+        }
+    }
+
+    private void drawExtension(GuiGraphicsExtractor guiGraphics, GuiExtension extension, int xPos, int top,
+        int bottom) {
+        int left = left(extension, xPos);
+        int right = side == GuiSide.LEFT ? xPos + 15 : xPos + extension.getCurrentWidth();
+        LPGuiGraphics.drawGuiBackGround(guiGraphics, left, top, right, bottom, 0, true, true,
+            side != GuiSide.RIGHT, true, side != GuiSide.LEFT);
+        extension.renderForeground(guiGraphics, left + (side == GuiSide.RIGHT ? 20 : 0), top);
+    }
+
+    private int left(GuiExtension extension, int xPos) {
+        return side == GuiSide.LEFT ? xPos - extension.getCurrentWidth() : xPos - 15;
     }
 
     public void addExtension(GuiExtension extension) {

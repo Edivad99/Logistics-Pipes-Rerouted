@@ -2,6 +2,7 @@ package logisticspipes.client.gui.popup;
 
 import java.util.Collections;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
@@ -15,6 +16,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import logisticspipes.Translations;
 import logisticspipes.network.to_server.security.SetSecurityStationCCIdMessage;
 import logisticspipes.utils.Color;
+import logisticspipes.utils.gui.CursorBlink;
 import logisticspipes.utils.gui.LPGuiGraphics;
 import logisticspipes.utils.gui.SmallGuiButton;
 import logisticspipes.utils.gui.SubGuiScreen;
@@ -28,8 +30,7 @@ public class GuiEditCCAccessTable extends SubGuiScreen {
     private String searchInput2 = "";
     private boolean editSearch = false;
     private boolean editSearchB = false;
-    private boolean displayCursor = true;
-    private long oldSystemTime = 0;
+    private final CursorBlink cursorBlink = new CursorBlink();
     private int lastClickedX = 0;
     private int lastClickedY = 0;
     private int lastClickedK = 0;
@@ -64,6 +65,12 @@ public class GuiEditCCAccessTable extends SubGuiScreen {
         SmallGuiButton next = new SmallGuiButton(5, guiLeft + 130, guiTop + 4, 10, 10, ">");
         next.setPressListener(b -> handleBtn(5));
         addRenderableWidget(next);
+    }
+
+    @Override
+    public void update(DeltaTracker deltaTracker) {
+        super.update(deltaTracker);
+        cursorBlink.update(deltaTracker);
     }
 
     @Override
@@ -110,11 +117,7 @@ public class GuiEditCCAccessTable extends SubGuiScreen {
             int lineX =
                 guiLeft + 75 + minecraft.font.width(searchInput1) - (minecraft.font.width(searchInput1 + searchInput2)
                     / 2);
-            if (System.currentTimeMillis() - oldSystemTime > 500) {
-                displayCursor = !displayCursor;
-                oldSystemTime = System.currentTimeMillis();
-            }
-            if (displayCursor) {
+            if (cursorBlink.isVisible()) {
                 guiGraphics.fill(lineX, bottom - 27, lineX + 1, bottom - 16, Color.getValue(Color.WHITE));
             }
         }

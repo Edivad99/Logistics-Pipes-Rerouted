@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
@@ -25,6 +26,7 @@ import logisticspipes.Translations;
 import logisticspipes.interfaces.IDiskProvider;
 import logisticspipes.network.to_server.block.SaveDiskContentMessage;
 import logisticspipes.utils.Color;
+import logisticspipes.utils.gui.CursorBlink;
 import logisticspipes.utils.gui.IItemSearch;
 import logisticspipes.utils.gui.ItemTooltip;
 import logisticspipes.utils.gui.LPGuiGraphics;
@@ -56,8 +58,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
     private String name2 = "";
     private String Search1 = "";
     private String Search2 = "";
-    private boolean displayCursor = false;
-    private long oldSystemTime = 0;
+    private final CursorBlink cursorBlink = new CursorBlink();
     private @Nullable ItemTooltip tooltip;
 
     public GuiAddMacro(IDiskProvider diskProvider, String macroName) {
@@ -332,6 +333,12 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
     }
 
     @Override
+    public void update(DeltaTracker deltaTracker) {
+        super.update(deltaTracker);
+        cursorBlink.update(deltaTracker);
+    }
+
+    @Override
     protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, false);
         guiGraphics.text(minecraft.font, "Add Macro", guiLeft + minecraft.font.width("Add Macro") / 2, guiTop + 6,
@@ -378,11 +385,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
 
         if (editSearch) {
             int lineX = guiLeft + 55 + minecraft.font.width(Search1);
-            if (System.currentTimeMillis() - oldSystemTime > 500) {
-                displayCursor = !displayCursor;
-                oldSystemTime = System.currentTimeMillis();
-            }
-            if (displayCursor) {
+            if (cursorBlink.isVisible()) {
                 guiGraphics.fill(lineX, guiTop + 120, lineX + 1, guiTop + 131, Color.getValue(Color.WHITE));
             }
         }
@@ -401,11 +404,7 @@ public class GuiAddMacro extends SubGuiScreen implements IItemSearch {
 
         if (editName) {
             int lineX = guiLeft + 41 + minecraft.font.width(name1);
-            if (System.currentTimeMillis() - oldSystemTime > 500) {
-                displayCursor = !displayCursor;
-                oldSystemTime = System.currentTimeMillis();
-            }
-            if (displayCursor) {
+            if (cursorBlink.isVisible()) {
                 guiGraphics.fill(lineX, bottom - 11, lineX + 1, bottom - 22, Color.getValue(Color.WHITE));
             }
         }

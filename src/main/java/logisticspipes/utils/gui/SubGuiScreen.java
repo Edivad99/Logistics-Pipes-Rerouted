@@ -1,5 +1,6 @@
 package logisticspipes.utils.gui;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -143,6 +144,15 @@ public abstract class SubGuiScreen extends Screen implements ISubGuiController, 
     @Override
     public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         // Background is drawn by extractGuiBackground() — suppress Screen's renderMenuBackground overlay
+    }
+
+    /** Nested popups are not widgets of this screen, so pass the frame update on by hand. */
+    @Override
+    public void update(DeltaTracker deltaTracker) {
+        super.update(deltaTracker);
+        if (subGui != null) {
+            subGui.update(deltaTracker);
+        }
     }
 
     @Override

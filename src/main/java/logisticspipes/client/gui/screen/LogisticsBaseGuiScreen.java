@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Queue;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -230,11 +231,25 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
         renderExtensions(guiGraphics);
     }
 
+    /**
+     * Moves the side extensions and shows or hides the buttons they control before the frame is
+     * drawn, so extraction only reads that state.
+     */
+    @Override
+    public void update(DeltaTracker deltaTracker) {
+        super.update(deltaTracker);
+        extensionControllerLeft.update(leftPos, topPos, deltaTracker);
+        extensionControllerRight.update(leftPos + panelWidth, topPos, deltaTracker);
+        checkButtons();
+        if (subGui != null) {
+            subGui.update(deltaTracker);
+        }
+    }
+
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         currentDrawScreenMouseX = guiGraphics.mouseX();
         currentDrawScreenMouseY = guiGraphics.mouseY();
-        checkButtons();
         if (subGui != null) {
             // The mouse is hidden from the screen underneath, so nothing there highlights or shows a
             // tooltip while the popup has the pointer.

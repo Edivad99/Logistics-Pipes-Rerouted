@@ -2,6 +2,7 @@ package logisticspipes.client.gui.popup;
 
 import java.util.Objects;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
@@ -20,6 +21,7 @@ import logisticspipes.network.to_server.block.SaveDiskContentMessage;
 import logisticspipes.network.to_server.block.SetDiskNameMessage;
 import logisticspipes.network.to_server.orderer.RequestDiskMacroMessage;
 import logisticspipes.utils.Color;
+import logisticspipes.utils.gui.CursorBlink;
 import logisticspipes.utils.gui.LPGuiGraphics;
 import logisticspipes.utils.gui.SmallGuiButton;
 import logisticspipes.utils.gui.SubGuiScreen;
@@ -31,8 +33,7 @@ public class GuiDiskPopup extends SubGuiScreen {
     private final IDiskProvider diskProvider;
     private final TextListDisplay textList;
     private boolean editName = false;
-    private boolean displayCursor = false;
-    private long oldSystemTime = 0;
+    private final CursorBlink cursorBlink = new CursorBlink();
     private String name1;
     private String name2;
 
@@ -136,6 +137,12 @@ public class GuiDiskPopup extends SubGuiScreen {
     }
 
     @Override
+    public void update(DeltaTracker deltaTracker) {
+        super.update(deltaTracker);
+        cursorBlink.update(deltaTracker);
+    }
+
+    @Override
     protected void extractGuiBackground(GuiGraphicsExtractor guiGraphics) {
         LPGuiGraphics.drawGuiBackGround(guiGraphics, guiLeft, guiTop, right, bottom, 0.0f, true);
         guiGraphics.text(minecraft.font, "Disk", xCenter - (minecraft.font.width("Disk") / 2), guiTop + 10, 0xFFFFFFFF,
@@ -158,11 +165,7 @@ public class GuiDiskPopup extends SubGuiScreen {
 
         if (editName) {
             int lineX = guiLeft + 15 + minecraft.font.width(name1);
-            if (System.currentTimeMillis() - oldSystemTime > 500) {
-                displayCursor = !displayCursor;
-                oldSystemTime = System.currentTimeMillis();
-            }
-            if (displayCursor) {
+            if (cursorBlink.isVisible()) {
                 guiGraphics.fill(lineX, guiTop + 31, lineX + 1, guiTop + 42, Color.getValue(Color.WHITE));
             }
         }
