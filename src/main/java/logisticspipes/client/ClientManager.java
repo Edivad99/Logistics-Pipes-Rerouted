@@ -8,6 +8,7 @@ import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEven
 import net.neoforged.neoforge.common.NeoForge;
 
 import logisticspipes.LPConstants;
+import logisticspipes.client.debug.LPDebugScreenEntries;
 import logisticspipes.client.gui.screen.LPMenuScreens;
 import logisticspipes.client.gui.tooltip.ClientModuleInventoryTooltip;
 import logisticspipes.client.gui.tooltip.ModuleTooltipPlacement;
@@ -50,6 +51,7 @@ public class ClientManager {
         LPRangeSelectItemModelProperties.register(modEventBus);
         LPConditionalItemModelProperties.register(modEventBus);
         LPItemTintSources.register(modEventBus);
+        LPDebugScreenEntries.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(new RenderTickHandler());
         NeoForge.EVENT_BUS.register(ModuleTooltipPlacement.class);

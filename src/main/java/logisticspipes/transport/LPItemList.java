@@ -73,6 +73,10 @@ public class LPItemList implements Iterable<LPTravelingItem> {
         items.put(item.getId(), item);
     }
 
+    public int size() {
+        return items.size();
+    }
+
     @Nullable LPTravelingItem get(int id) {
         return items.get(id);
     }

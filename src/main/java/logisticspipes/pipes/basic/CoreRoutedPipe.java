@@ -811,6 +811,10 @@ public abstract class CoreRoutedPipe extends CoreUnroutedPipe
         return router;
     }
 
+    public @Nullable IRouter getRouterIfCreated() {
+        return router;
+    }
+
     public abstract @Nullable LogisticsModule getLogisticsModule();
 
     @Override
