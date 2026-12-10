@@ -1,6 +1,6 @@
 package logisticspipes.world.item.crafting;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import net.neoforged.bus.api.IEventBus;
@@ -12,7 +12,7 @@ import logisticspipes.LPConstants;
 public class LPRecipeSerializers {
 
     private static final DeferredRegister<RecipeSerializer<?>> deferredRegister =
-        DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, LPConstants.ID);
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, LPConstants.ID);
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ProgrammerRecipe>> PROGRAMMER_RECIPE =
         deferredRegister.register("programmer_recipe", ProgrammerRecipe::createSerializer);

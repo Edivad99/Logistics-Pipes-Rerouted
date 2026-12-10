@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,6 +34,9 @@ import logisticspipes.world.level.block.entity.LogisticsGenericSubMultiBlockBloc
 
 public class HSTubeCurve extends CoreMultiBlockPipe {
 
+    private static final StreamCodec<FriendlyByteBuf, CurveOrientation> ORIENTATION_CODEC =
+        NeoForgeStreamCodecs.enumCodec(CurveOrientation.class);
+
     @Getter
     private CurveOrientation orientation;
 
@@ -40,12 +46,12 @@ public class HSTubeCurve extends CoreMultiBlockPipe {
 
     @Override
     public void writeState(FriendlyByteBuf buffer) {
-        buffer.writeNullable(orientation, FriendlyByteBuf::writeEnum);
+        buffer.writeNullable(orientation, ORIENTATION_CODEC);
     }
 
     @Override
     public void readState(FriendlyByteBuf buffer) {
-        final CurveOrientation read = buffer.readNullable(inner -> inner.readEnum(CurveOrientation.class));
+        final CurveOrientation read = buffer.readNullable(ORIENTATION_CODEC);
         if (read != null) {
             orientation = read;
         }

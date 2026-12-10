@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ProblemReporter;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -64,7 +64,7 @@ import logisticspipes.world.level.block.entity.LogisticsStatisticsBlockEntity;
 public class LPMenuTypes {
 
     private static final DeferredRegister<MenuType<?>> deferredRegister =
-        DeferredRegister.create(BuiltInRegistries.MENU, LPConstants.ID);
+        DeferredRegister.create(Registries.MENU, LPConstants.ID);
 
     public static void register(IEventBus modEventBus) {
         deferredRegister.register(modEventBus);
@@ -76,7 +76,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<AutoCraftingMenu>> AUTO_CRAFTING =
         deferredRegister.register("auto_crafting", () -> new MenuType<>(
-            (IContainerFactory<AutoCraftingMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<AutoCraftingMenu>) (containerId, inventory, buffer) -> {
                 final BlockPos pos = buffer.readBlockPos();
                 final BlockEntity entity = inventory.player.level().getBlockEntity(pos);
                 if (!(entity instanceof LogisticsCraftingTableBlockEntity crafter)) {
@@ -107,7 +107,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<FluidSupplierMenu>> FLUID_SUPPLIER =
         deferredRegister.register("fluid_supplier", () -> new MenuType<>(
-            (IContainerFactory<FluidSupplierMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<FluidSupplierMenu>) (containerId, inventory, buffer) -> {
                 final BlockPos pos = buffer.readBlockPos();
                 final BlockEntity entity = inventory.player.level().getBlockEntity(pos);
                 if (!(entity instanceof LogisticsGenericPipeBlockEntity container)
@@ -128,14 +128,14 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<HudSettingsMenu>> HUD_SETTINGS =
         deferredRegister.register("hud_settings", () -> new MenuType<>(
-            (IContainerFactory<HudSettingsMenu>) (containerId, inventory, buffer) ->
+            (ExtendedMenuSupplier<HudSettingsMenu>) (containerId, inventory, buffer) ->
                 new HudSettingsMenu(containerId, inventory, buffer.readVarInt()),
             FeatureFlags.DEFAULT_FLAGS));
 
 
     public static final DeferredHolder<MenuType<?>, MenuType<AdvancedExtractorMenu>> ADVANCED_EXTRACTOR =
         deferredRegister.register("advanced_extractor", () -> new MenuType<>(
-            (IContainerFactory<AdvancedExtractorMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<AdvancedExtractorMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final AsyncAdvancedExtractor module = target.resolve(inventory.player, AsyncAdvancedExtractor.class);
                 if (module == null) {
@@ -148,7 +148,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CraftingModuleMenu>> CRAFTING_MODULE =
         deferredRegister.register("crafting_module", () -> new MenuType<>(
-            (IContainerFactory<CraftingModuleMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<CraftingModuleMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final ModuleCrafter module = target.resolve(inventory.player, ModuleCrafter.class);
                 if (module == null) {
@@ -162,7 +162,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<SneakyDirectionMenu>> SNEAKY_DIRECTION =
         deferredRegister.register("sneaky_direction", () -> new MenuType<>(
-            (IContainerFactory<SneakyDirectionMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<SneakyDirectionMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final SneakyDirection module = target.resolve(inventory.player, SneakyDirection.class);
                 if (!(module instanceof LogisticsModule logisticsModule)) {
@@ -176,7 +176,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ActiveSupplierMenu>> ACTIVE_SUPPLIER =
         deferredRegister.register("active_supplier", () -> new MenuType<>(
-            (IContainerFactory<ActiveSupplierMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<ActiveSupplierMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final ModuleActiveSupplier module = target.resolve(inventory.player, ModuleActiveSupplier.class);
                 if (module == null) {
@@ -206,7 +206,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ItemAmountSignMenu>> ITEM_AMOUNT_SIGN =
         deferredRegister.register("item_amount_sign", () -> new MenuType<>(
-            (IContainerFactory<ItemAmountSignMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<ItemAmountSignMenu>) (containerId, inventory, buffer) -> {
                 final BlockPos pos = buffer.readBlockPos();
                 final BlockEntity entity = inventory.player.level().getBlockEntity(pos);
                 if (!(entity instanceof LogisticsGenericPipeBlockEntity container)
@@ -223,7 +223,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<OrdererMenu>> ORDERER =
         deferredRegister.register("orderer", () -> new MenuType<>(
-            (IContainerFactory<OrdererMenu>) (containerId, inventory, buffer) -> new OrdererMenu(
+            (ExtendedMenuSupplier<OrdererMenu>) (containerId, inventory, buffer) -> new OrdererMenu(
                 LPMenuTypes.ORDERER.get(), containerId, inventory,
                 RemotePipeTarget.STREAM_CODEC.decode(buffer)), FeatureFlags.DEFAULT_FLAGS));
 
@@ -237,7 +237,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ChassisMenu>> CHASSIS =
         deferredRegister.register("chassis", () -> new MenuType<>(
-            (IContainerFactory<ChassisMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<ChassisMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final ChassisModule module = target.resolve(inventory.player, ChassisModule.class);
                 if (module == null) {
@@ -248,7 +248,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ItemSinkMenu>> ITEM_SINK =
         deferredRegister.register("item_sink", () -> new MenuType<>(
-            (IContainerFactory<ItemSinkMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<ItemSinkMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final ModuleItemSink module = target.resolve(inventory.player, ModuleItemSink.class);
                 if (module == null) {
@@ -263,7 +263,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ProviderMenu>> PROVIDER =
         deferredRegister.register("provider", () -> new MenuType<>(
-            (IContainerFactory<ProviderMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<ProviderMenu>) (containerId, inventory, buffer) -> {
                 final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
                 final ModuleProvider module = target.resolve(inventory.player, ModuleProvider.class);
                 if (module == null) {
@@ -301,7 +301,7 @@ public class LPMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<StatisticsMenu>> STATISTICS =
         deferredRegister.register("statistics", () -> new MenuType<>(
-            (IContainerFactory<StatisticsMenu>) (containerId, inventory, buffer) -> {
+            (ExtendedMenuSupplier<StatisticsMenu>) (containerId, inventory, buffer) -> {
                 final BlockPos pos = buffer.readBlockPos();
                 final BlockEntity entity = inventory.player.level().getBlockEntity(pos);
                 if (!(entity instanceof LogisticsStatisticsBlockEntity table)) {
@@ -330,7 +330,7 @@ public class LPMenuTypes {
      */
     private static <M> MenuType<ModuleAnalysisMenu> analysisMenu(
         Supplier<MenuType<ModuleAnalysisMenu>> self, Class<M> moduleType) {
-        IContainerFactory<ModuleAnalysisMenu> containerFactory = (containerId, inventory, buffer) -> {
+        ExtendedMenuSupplier<ModuleAnalysisMenu> containerFactory = (containerId, inventory, buffer) -> {
             final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
             final M module = target.resolve(inventory.player, moduleType);
             if (!(module instanceof LogisticsModule logisticsModule)) {
@@ -348,7 +348,7 @@ public class LPMenuTypes {
      */
     private static <T extends AbstractContainerMenu, M> MenuType<T>
     moduleMenu(Class<M> moduleType, ModuleMenuFactory<T, M> factory) {
-        IContainerFactory<T> containerFactory = (containerId, inventory, buffer) -> {
+        ExtendedMenuSupplier<T> containerFactory = (containerId, inventory, buffer) -> {
             final ModuleTarget target = ModuleTarget.STREAM_CODEC.decode(buffer);
             final M module = target.resolve(inventory.player, moduleType);
             if (module == null) {
@@ -365,7 +365,7 @@ public class LPMenuTypes {
      */
     private static <T extends AbstractContainerMenu, P> MenuType<T>
     pipeMenu(Class<P> pipeType, CustomMenuFactory<T, P> factory) {
-        IContainerFactory<T> containerFactory = (containerId, inventory, buffer) -> {
+        ExtendedMenuSupplier<T> containerFactory = (containerId, inventory, buffer) -> {
             final BlockPos pos = buffer.readBlockPos();
             final BlockEntity entity = inventory.player.level().getBlockEntity(pos);
             if (entity instanceof LogisticsGenericPipeBlockEntity container && pipeType.isInstance(container.pipe)) {
@@ -379,7 +379,7 @@ public class LPMenuTypes {
 
     private static <T extends AbstractContainerMenu, E extends BlockEntity> MenuType<T>
     blockEntityMenu(Class<E> entityType, CustomMenuFactory<T, E> factory) {
-        IContainerFactory<T> containerFactory = (id, inventory, packetBuffer) -> {
+        ExtendedMenuSupplier<T> containerFactory = (id, inventory, packetBuffer) -> {
             BlockPos blockPos = packetBuffer.readBlockPos();
             BlockEntity entity = inventory.player.level().getBlockEntity(blockPos);
             if (entityType.isInstance(entity)) {

@@ -1,15 +1,15 @@
 package logisticspipes.client.renderer.blockentity;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import logisticspipes.LPConstants;
 import logisticspipes.world.level.block.entity.LPBlockEntityTypes;
 
 public class LPBlockEntityRenderers {
 
-    private static final DeferredClientRegister.BlockEntityRenderers deferredRegister =
-        new DeferredClientRegister.BlockEntityRenderers(LPConstants.ID);
+    private static final DependentDeferredRegister.BlockEntityRenderers deferredRegister =
+        DependentDeferredRegister.createBlockEntityRenderers(LPConstants.ID);
 
     private LPBlockEntityRenderers() {
     }

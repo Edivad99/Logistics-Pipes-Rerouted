@@ -1,6 +1,6 @@
 package logisticspipes.world.level.block.entity;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import net.neoforged.bus.api.IEventBus;
@@ -13,7 +13,7 @@ import logisticspipes.world.level.block.LPBlocks;
 public class LPBlockEntityTypes {
 
     private static final DeferredRegister<BlockEntityType<?>> deferredRegister =
-        DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, LPConstants.ID);
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, LPConstants.ID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LogisticsPowerJunctionBlockEntity>> POWER_JUNCTION =
         deferredRegister.register("power_junction",
             () -> new BlockEntityType<>(LogisticsPowerJunctionBlockEntity::new, LPBlocks.POWER_JUNCTION.get()));

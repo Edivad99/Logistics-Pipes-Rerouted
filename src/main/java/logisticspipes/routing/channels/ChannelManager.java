@@ -121,7 +121,7 @@ public final class ChannelManager {
         ).apply(instance, ChannelSavedData::new));
 
         public static final SavedDataType<ChannelSavedData> TYPE =
-            new SavedDataType<>(DATA_NAME, level -> new ChannelSavedData(), level -> CODEC);
+            new SavedDataType<>(DATA_NAME, ChannelSavedData::new, CODEC);
 
         @Getter
         List<ChannelInformation> channels = new ArrayList<>();

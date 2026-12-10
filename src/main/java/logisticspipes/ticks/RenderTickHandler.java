@@ -21,10 +21,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -116,8 +116,8 @@ public class RenderTickHandler {
      * event only fires when the crosshair was drawn.
      */
     @SubscribeEvent
-    public void renderGuiLayer(RenderGuiLayerEvent.Post event) {
-        if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)) {
+    public void renderHudLayer(RenderHudLayerEvent.Post event) {
+        if (event.getName().equals(VanillaHudLayers.CROSSHAIR)) {
             LogisticsHUDRenderer.instance().renderPlayerDisplay(event.getGuiGraphics());
         }
     }

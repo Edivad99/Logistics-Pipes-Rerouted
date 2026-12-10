@@ -1,7 +1,7 @@
 package logisticspipes.data.gametest;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,7 +28,7 @@ public final class LPTestBlocks {
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LPConstants.ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
-        DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, LPConstants.ID);
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, LPConstants.ID);
 
     /**
      * A fluid tank, which the fluid pipes need: vanilla's cauldron has no block entity to connect

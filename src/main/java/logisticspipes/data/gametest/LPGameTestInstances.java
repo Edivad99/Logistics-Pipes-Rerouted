@@ -3,7 +3,6 @@ package logisticspipes.data.gametest;
 import java.util.function.Function;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.gametest.framework.GameTestInstance;
@@ -62,7 +61,7 @@ public class LPGameTestInstances {
     private static final String PLATFORM = "platform_9x9";
 
     private static final DeferredRegister<MapCodec<? extends GameTestInstance>> TEST_INSTANCE_TYPES =
-        DeferredRegister.create(BuiltInRegistries.TEST_INSTANCE_TYPE, LPConstants.ID);
+        DeferredRegister.create(Registries.TEST_INSTANCE_TYPE, LPConstants.ID);
 
     public static void register(IEventBus modEventBus) {
         TEST_INSTANCE_TYPES.register(modEventBus);

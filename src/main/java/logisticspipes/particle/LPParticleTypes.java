@@ -2,7 +2,7 @@ package logisticspipes.particle;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -17,7 +17,7 @@ import logisticspipes.LPConstants;
 public class LPParticleTypes {
 
     private static final DeferredRegister<ParticleType<?>> deferredRegister =
-        DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, LPConstants.ID);
+        DeferredRegister.create(Registries.PARTICLE_TYPE, LPConstants.ID);
 
     public static void register(IEventBus modEventBus) {
         deferredRegister.register(modEventBus);

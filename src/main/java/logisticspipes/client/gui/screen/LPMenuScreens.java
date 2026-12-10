@@ -1,7 +1,7 @@
 package logisticspipes.client.gui.screen;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import logisticspipes.LPConstants;
 import logisticspipes.world.inventory.LPMenuTypes;
@@ -9,8 +9,8 @@ import logisticspipes.world.inventory.OrdererMenu;
 
 public class LPMenuScreens {
 
-    private static final DeferredClientRegister.MenuScreen deferredRegister =
-        new DeferredClientRegister.MenuScreen(LPConstants.ID);
+    private static final DependentDeferredRegister.MenuScreen deferredRegister =
+        DependentDeferredRegister.createMenuScreens(LPConstants.ID);
 
     private LPMenuScreens() {
     }

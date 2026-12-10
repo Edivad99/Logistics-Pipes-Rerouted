@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -13,6 +14,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
@@ -30,6 +33,9 @@ import logisticspipes.world.level.block.entity.LogisticsGenericSubMultiBlockBloc
 
 public class HSTubeGain extends CoreMultiBlockPipe {
 
+    private static final StreamCodec<FriendlyByteBuf, TubeGainOrientation> ORIENTATION_CODEC =
+        NeoForgeStreamCodecs.enumCodec(TubeGainOrientation.class);
+
     @Getter
     private TubeGainOrientation orientation;
     // Filled lazily and read from the chunk builder threads too, so it is built aside and swapped in whole.
@@ -41,12 +47,12 @@ public class HSTubeGain extends CoreMultiBlockPipe {
 
     @Override
     public void writeState(FriendlyByteBuf buffer) {
-        buffer.writeNullable(orientation, FriendlyByteBuf::writeEnum);
+        buffer.writeNullable(orientation, ORIENTATION_CODEC);
     }
 
     @Override
     public void readState(FriendlyByteBuf buffer) {
-        final TubeGainOrientation read = buffer.readNullable(inner -> inner.readEnum(TubeGainOrientation.class));
+        final TubeGainOrientation read = buffer.readNullable(ORIENTATION_CODEC);
         if (read != null) {
             orientation = read;
         }
