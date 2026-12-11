@@ -117,7 +117,8 @@ public class ItemSinkScreen extends ModuleBaseScreen<ItemSinkMenu> {
         for (int column = 0; column < 9; column++) {
             LPGuiGraphics.drawSlotBackground(guiGraphics, leftPos + FILTER_X + column * 18, topPos + FILTER_Y);
         }
-        LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + FILTER_X, topPos + PLAYER_INVENTORY_Y);
+        LPGuiGraphics.drawPlayerInventoryBackground(guiGraphics, leftPos + FILTER_X + 1,
+            topPos + PLAYER_INVENTORY_Y + 1);
     }
 
 
