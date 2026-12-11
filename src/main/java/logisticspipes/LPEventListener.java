@@ -274,9 +274,7 @@ public class LPEventListener {
 
     @SubscribeEvent
     public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity().level() instanceof ServerLevel) {
-            RouterManager.get().sendClientAuthorizationList(event.getEntity());
-        }
+        RouterManager.get().sendClientAuthorizationList(event.getEntity());
     }
 
     @SubscribeEvent

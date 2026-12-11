@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -246,10 +245,8 @@ public final class RouterManager {
         PacketDistributor.sendToAllPlayers(new SecurityAuthorizedListMessage(List.copyOf(authorized)));
     }
 
-    public void sendClientAuthorizationList(Player player) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            PacketDistributor.sendToPlayer(serverPlayer, new SecurityAuthorizedListMessage(List.copyOf(authorized)));
-        }
+    public void sendClientAuthorizationList(ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, new SecurityAuthorizedListMessage(List.copyOf(authorized)));
     }
 
     public void printAllRouters() {
