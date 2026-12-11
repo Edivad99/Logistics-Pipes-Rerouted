@@ -328,17 +328,17 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
 
     public String getModName() {
         if (modName == null) {
-            Identifier rl = BuiltInRegistries.ITEM.getResourceKey(item)
-                .map(ResourceKey::identifier).orElse(null);
-            if (rl != null) {
-                modName = ModList.get().getModContainerById(rl.getNamespace())
-                    .map(mc -> mc.getModInfo().getDisplayName())
-                    .orElse("UNKNOWN");
-            } else {
-                modName = "UNKNOWN";
-            }
+            String namespace = BuiltInRegistries.ITEM.getKey(item).getNamespace();
+            modName = modDisplayName(makeNormalStack(1).getCreatorModId())
+                .or(() -> modDisplayName(namespace))
+                .orElse(namespace);
         }
         return modName;
+    }
+
+    private static Optional<String> modDisplayName(String modId) {
+        return ModList.get().getModContainerById(modId)
+            .map(container -> container.getModInfo().getDisplayName());
     }
 
     public String getCreativeTabName() {

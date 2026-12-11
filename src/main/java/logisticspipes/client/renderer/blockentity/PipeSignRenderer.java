@@ -7,12 +7,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-
-import net.neoforged.fml.ModList;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -21,6 +18,7 @@ import logisticspipes.pipes.signs.CraftingPipeSign;
 import logisticspipes.pipes.signs.IPipeSign;
 import logisticspipes.pipes.signs.ItemAmountPipeSign;
 import logisticspipes.utils.TextUtil;
+import logisticspipes.utils.item.ItemIdentifier;
 import logisticspipes.utils.item.ItemIdentifierStack;
 
 /**
@@ -66,11 +64,12 @@ final class PipeSignRenderer {
             submitEmpty(font, poseStack, collector, packedLight);
             return;
         }
-        ItemStack stack = craftables.getFirst().makeNormalStack();
+        ItemIdentifierStack item = craftables.getFirst();
+        ItemStack stack = item.makeNormalStack();
         submitItem(stack, poseStack, collector, packedLight);
 
         beginText(poseStack);
-        submitModLine(stack, font, poseStack, collector, packedLight);
+        submitModLine(item.getItem(), font, poseStack, collector, packedLight);
         String satellite = sign.getPipe().getLogisticsModule().clientSideSatelliteNames.satelliteName();
         if (!satellite.isEmpty()) {
             submitLine("Sat: " + satellite, 1, font, poseStack, collector, packedLight);
@@ -90,7 +89,7 @@ final class PipeSignRenderer {
         submitItem(stack, poseStack, collector, packedLight);
 
         beginText(poseStack);
-        submitModLine(stack, font, poseStack, collector, packedLight);
+        submitModLine(item.getItem(), font, poseStack, collector, packedLight);
         submitLine("Amount:", 1, font, poseStack, collector, packedLight);
         submitLine(TextUtil.getThreeDigitFormattedNumber(sign.amount, false), 2, font, poseStack, collector,
             packedLight);
@@ -118,9 +117,9 @@ final class PipeSignRenderer {
      * The first line: the mod the item comes from. A long name is drawn smaller to fit,
      * down to {@link #MIN_MOD_NAME_SCALE}, and cut short past that.
      */
-    private static void submitModLine(ItemStack stack, Font font, PoseStack poseStack, SubmitNodeCollector collector,
+    private static void submitModLine(ItemIdentifier item, Font font, PoseStack poseStack, SubmitNodeCollector collector,
         int packedLight) {
-        String name = modName(stack);
+        String name = item.getModName();
         float scale = Math.clamp((float) MAX_TEXT_WIDTH / font.width(name), MIN_MOD_NAME_SCALE, 1.0F);
         String text = cut(name, font, MAX_TEXT_WIDTH / scale);
         poseStack.pushPose();
@@ -129,17 +128,6 @@ final class PipeSignRenderer {
         poseStack.scale(scale, scale, 1.0F);
         submitText(text, -font.width(text) / 2.0F, 0.0F, poseStack, collector, packedLight);
         poseStack.popPose();
-    }
-
-    /**
-     * The display name of the mod that registered {@code stack}'s item, or its namespace if no
-     * loaded mod claims it.
-     */
-    private static String modName(ItemStack stack) {
-        String namespace = BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace();
-        return ModList.get().getModContainerById(namespace)
-            .map(container -> container.getModInfo().getDisplayName())
-            .orElse(namespace);
     }
 
     /**
