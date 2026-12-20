@@ -186,6 +186,13 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
         return ItemIdentifier.getOrCreatePatched(new ItemKey(itemStack.getItem(), patch));
     }
 
+    private static HolderLookup.Provider registries() {
+        final var server = ServerLifecycleHooks.getCurrentServer();
+        return server != null
+            ? server.registryAccess()
+            : RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    }
+
     @Nullable
     private static Map<Item, String> getCreativeTabNameMap() {
         final var server = ServerLifecycleHooks.getCurrentServer();
@@ -199,11 +206,8 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
                 return ItemIdentifier.creativeTabNameByItem;
             }
             map = new HashMap<>();
-            final HolderLookup.Provider registries = server != null
-                ? server.registryAccess()
-                : RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
             CreativeModeTab.ItemDisplayParameters params =
-                new CreativeModeTab.ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), false, registries);
+                new CreativeModeTab.ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), false, registries());
             for (CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
                 // SEARCH aggregates every other tab's items and HOTBAR/INVENTORY are synthetic;
                 // only CATEGORY tabs correspond to LP1's per-item CreativeTabs#tabLabel.
@@ -329,17 +333,18 @@ public final class ItemIdentifier implements Comparable<ItemIdentifier> {
 
     public String getModName() {
         if (modName == null) {
-            Identifier rl = BuiltInRegistries.ITEM.getResourceKey(item)
-                .map(ResourceKey::identifier).orElse(null);
-            if (rl != null) {
-                modName = ModList.get().getModContainerById(rl.getNamespace())
-                    .map(mc -> mc.getModInfo().getDisplayName())
-                    .orElse("UNKNOWN");
-            } else {
-                modName = "UNKNOWN";
-            }
+            String namespace = BuiltInRegistries.ITEM.getKey(item).getNamespace();
+            modName = Optional.ofNullable(item.getCreatorModId(registries(), makeNormalStack(1)))
+                .flatMap(ItemIdentifier::modDisplayName)
+                .or(() -> modDisplayName(namespace))
+                .orElse(namespace);
         }
         return modName;
+    }
+
+    private static Optional<String> modDisplayName(String modId) {
+        return ModList.get().getModContainerById(modId)
+            .map(container -> container.getModInfo().getDisplayName());
     }
 
     public String getCreativeTabName() {
