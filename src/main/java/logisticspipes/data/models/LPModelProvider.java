@@ -37,7 +37,7 @@ import logisticspipes.world.item.LogisticsSolidBlockItem;
 public class LPModelProvider extends ModelProvider {
 
     public LPModelProvider(PackOutput output) {
-        super(output, LPConstants.ID);
+        super(output);
     }
 
     @Override

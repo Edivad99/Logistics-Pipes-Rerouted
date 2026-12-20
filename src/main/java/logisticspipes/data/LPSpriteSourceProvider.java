@@ -16,7 +16,7 @@ import logisticspipes.LPConstants;
 public class LPSpriteSourceProvider extends SpriteSourceProvider {
 
     public LPSpriteSourceProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, LPConstants.ID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -223,11 +223,11 @@ public class LogisticsPipes {
     }
 
     private void handleGatherData(GatherDataEvent.Client event) {
-        event.createProvider(LPParticleProvider::new);
-        event.createProvider(LPSpriteSourceProvider::new);
-        event.createProvider(LPModelProvider::new);
-        event.createProvider(LPLanguageProvider::new);
-        event.createProvider(LPBlockTagsProvider::new);
+        event.addProvider(LPParticleProvider::new);
+        event.addProvider(LPSpriteSourceProvider::new);
+        event.addProvider(LPModelProvider::new);
+        event.addProvider(LPLanguageProvider::new);
+        event.addProvider(LPBlockTagsProvider::new);
     }
 
     // NeoForge Events

@@ -39,7 +39,7 @@ public class LPLanguageProvider extends LanguageProvider {
     private final Set<String> keys = new HashSet<>();
 
     public LPLanguageProvider(PackOutput output) {
-        super(output, LPConstants.ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override
