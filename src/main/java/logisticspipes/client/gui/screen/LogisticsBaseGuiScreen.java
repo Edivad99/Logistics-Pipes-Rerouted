@@ -80,6 +80,7 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
     protected int panelHeight;
     @Nullable
     private SubGuiScreen subGui;
+    private boolean keyPressedInPopup;
     @Nullable
     private AbstractWidget selectedButton;
     private int currentDrawScreenMouseX;
@@ -591,19 +592,36 @@ public abstract class LogisticsBaseGuiScreen<T extends AbstractContainerMenu>
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        keyPressedInPopup = subGui != null;
         if (subGui != null) {
             return subGui.keyPressed(event);
         }
         // While a text field has the focus, swallow the key so the inventory hotkey ('e' by default)
-        // types into the field instead of closing the GUI. ESC still closes, like vanilla does.
+        // types into the field instead of closing the GUI. ESC still closes and Tab still moves the
+        // focus, like vanilla does.
         if (event.key() != InputConstants.KEY_ESCAPE) {
             EditBox editing = getEditingTextField();
             if (editing != null) {
-                editing.keyPressed(event);
-                return true;
+                if (event.key() != InputConstants.KEY_TAB) {
+                    editing.keyPressed(event);
+                    return true;
+                }
+                InputBar.releaseUntrackedFocus(editing, this);
             }
         }
         return super.keyPressed(event);
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        if (subGui != null) {
+            return subGui.keyReleased(event);
+        }
+        if (keyPressedInPopup) {
+            keyPressedInPopup = false;
+            return true;
+        }
+        return super.keyReleased(event);
     }
 
     @Nullable

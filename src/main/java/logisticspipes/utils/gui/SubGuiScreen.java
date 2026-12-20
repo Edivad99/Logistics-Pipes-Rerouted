@@ -9,6 +9,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
@@ -103,10 +104,21 @@ public abstract class SubGuiScreen extends Screen implements ISubGuiController, 
         }
         EditBox editing = InputBar.focusedAmong(children());
         if (editing != null) {
-            editing.keyPressed(event);
-            return true;
+            if (event.key() != InputConstants.KEY_TAB) {
+                editing.keyPressed(event);
+                return true;
+            }
+            InputBar.releaseUntrackedFocus(editing, this);
         }
         return super.keyPressed(event);
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        if (subGui != null) {
+            return subGui.keyReleased(event);
+        }
+        return super.keyReleased(event);
     }
 
     @Override

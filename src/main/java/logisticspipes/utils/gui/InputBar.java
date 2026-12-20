@@ -2,6 +2,7 @@ package logisticspipes.utils.gui;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -155,6 +156,12 @@ public class InputBar extends EditBox {
 
     public boolean isEmpty() {
         return getValue().isEmpty();
+    }
+
+    public static void releaseUntrackedFocus(EditBox box, Screen screen) {
+        if (screen.getFocused() != box) {
+            box.setFocused(false);
+        }
     }
 
     @Nullable
